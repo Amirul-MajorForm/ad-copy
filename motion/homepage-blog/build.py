@@ -130,6 +130,13 @@ summary = (f'<div class="sqs-block summary-v2-block" id="{BLOCK[1:]}"><div class
 if __name__ == "__main__":
     open(os.path.join(HERE, "filter-block.html"), "w").write(FILTER)
     open(os.path.join(HERE, "header.html"), "w").write(HEADER)
+    # one Code block with everything: the pills, "Read all articles" and the styles (a <style> in a Code block applies to the whole page)
+    styles = HEADER.split("-->", 1)[1].strip()
+    open(os.path.join(HERE, "code-block.html"), "w").write(
+        "<!-- MajorForm homepage blog: category pills, \"Read all articles\" and the styles for the blog Summary block below it.\n"
+        "     Paste into a Code block placed directly above the blog Summary block (replacing the wide navy button), Display Source off. No scripts.\n"
+        "     Summary block settings it needs: Design Grid, 12+ items, Primary metadata Categories, Secondary metadata Tags, metadata Above title. -->\n"
+        + FILTER.split("-->", 1)[1].strip() + "\n" + styles + "\n")
     open(os.path.join(HERE, "preview.html"), "w").write(
         "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Homepage Blog</title>"
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600&family=Space+Grotesk:wght@400;500&display=swap">'
