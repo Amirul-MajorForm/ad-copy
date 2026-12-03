@@ -34,6 +34,8 @@ tmp=$(mktemp -d); dir="$tmp/$prefix-live-autochat-$slug"
 mkdir "$dir"
 cp -R manifest.json background.js sheet.js popup.html popup.js README.md icons fonts "$dir/"
 cp "$defaults" "$dir/defaults.js"
+# The client's own toolbar icons (icon16/32/48/128.png), if it has any.
+if [ -d "clients/$slug/icons" ]; then cp clients/"$slug"/icons/icon*.png "$dir/icons/"; fi
 if [ "$platform" = tiktok ]; then cp content-tiktok.js "$dir/content.js"; else cp content.js "$dir/content.js"; fi
 
 node -e "
