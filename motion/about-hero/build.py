@@ -2,7 +2,7 @@
 
 Run: python3 build.py -> hero-block.html (paste into a Code block) and preview.html (review only)
 The video file is too big for a code block, so it's uploaded to Squarespace once (see VIDEO below) and played from there.
-It plays once, muted, and holds on its last frame: the whole team together. The poster (first frame) is embedded,
+It loops, muted. The poster (first frame) is embedded,
 so the hero shows straight away while the video loads.
 """
 import base64, os
@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VIDEO = "/s/majorform-team-2026.mp4"   # where Squarespace serves the file once uploaded through a link > File
 POSTER = "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(HERE, "poster.jpg"), "rb").read()).decode()
 
-H1 = "The Team Behind MajorForm"
+H1 = "Good Work Starts with Good People"
 LEDE = ("We work as an embedded partner to the brands we grow: one Singapore team with regional experience across "
         "strategy, content, media and data, focused on the outcomes you care about.")
 
@@ -43,18 +43,18 @@ def build():
     block = (
         "<!-- MajorForm About page hero: H1, intro and the team video. Paste into a Code block at the top of the About page, Display Source off.\n"
         "     No scripts. The video plays from " + VIDEO + ": upload majorform-team-2026.mp4 to Squarespace first (see the steps that came with this code).\n"
-        "     It plays once, muted, and stops on the whole team. To make it loop, add the word loop after playsinline. -->\n"
+        "     It plays on a loop, muted (browsers only autoplay muted video). -->\n"
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600&family=Space+Grotesk:wght@400;500&display=swap">\n'
         f"<style>{CSS.replace('%POSTER%', POSTER)}</style>\n"
         '<section class="mf-ah" aria-labelledby="mf-ah-title">\n'
         '  <div class="mf-ah__top">\n'
-        f'    <div><p class="mf-ah__eyebrow">About us</p><h1 id="mf-ah-title">{H1}</h1></div>\n'
+        f'    <div><p class="mf-ah__eyebrow">About MajorForm</p><h1 id="mf-ah-title">{H1}</h1></div>\n'
         f'    <div><p class="mf-ah__lede">{LEDE}</p><div class="mf-ah__btns">'
         '<a class="mf-ah__btn" href="https://www.majorform.co/contact">Talk to our strategists <span aria-hidden="true">&rarr;</span></a>'
         '<a class="mf-ah__btn mf-ah__btn--ghost" href="https://www.majorform.co/our-work">See our work</a></div></div>\n'
         "  </div>\n"
         '  <div class="mf-ah__video">\n'
-        f'    <video src="{VIDEO}" autoplay muted playsinline preload="auto" disablepictureinpicture aria-label="The MajorForm team walking into frame and posing together"></video>\n'
+        f'    <video src="{VIDEO}" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="The MajorForm team walking into frame and posing together"></video>\n'
         "  </div>\n"
         "</section>\n")
     open(os.path.join(HERE, "hero-block.html"), "w").write(block)
