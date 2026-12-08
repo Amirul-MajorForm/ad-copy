@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VIDEO = "/s/majorform-team-2026.mp4"   # where Squarespace serves the file once uploaded through a link > File
 POSTER = "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(HERE, "poster.jpg"), "rb").read()).decode()
 
-H1 = "Good Work Starts with Good People"
+H1 = "Fewer Decks. More Doing."
 LEDE = ("We work as an embedded partner to the brands we grow: one Singapore team with regional experience across "
         "strategy, content, media and data, focused on the outcomes you care about.")
 
