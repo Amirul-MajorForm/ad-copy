@@ -39,16 +39,8 @@ CSS = """
     animation: mf-ah-rise .9s cubic-bezier(.2, .8, .2, 1) both .1s; }
   .mf-ah__video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   @container (max-width: 600px) { .mf-ah__video { border-radius: 16px; } }
-  /* a small frosted chip on the video: a friendly hello, floating over the footage without hiding it */
-  .mf-ah__chip { position: absolute; left: 18px; bottom: 18px; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 9px 11px;
-    border-radius: 999px; font-size: 14px; font-weight: 500; letter-spacing: .01em; color: var(--deep);
-    background: rgba(255, 255, 255, .62); -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
-    border: 1px solid rgba(255, 255, 255, .55); box-shadow: 0 10px 24px -14px rgba(4, 32, 44, .5); animation: mf-ah-rise .7s cubic-bezier(.2, .8, .2, 1) both .9s; }
-  .mf-ah__chip i { width: 8px; height: 8px; border-radius: 50%; background: #2fbf71; box-shadow: 0 0 0 4px rgba(47, 191, 113, .18); }
-  @container (max-width: 600px) { .mf-ah__chip { left: 10px; bottom: 10px; font-size: 12px; padding: 7px 11px 7px 9px; } }
-  @media (prefers-reduced-transparency: reduce) { .mf-ah__chip { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
   /* reduced motion: no looping footage, just the whole team as a still */
-  @media (prefers-reduced-motion: reduce) { .mf-ah__video { background-image: url(%STILL%); } .mf-ah__video video { display: none; } .mf-ah__chip { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .mf-ah__video { background-image: url(%STILL%); } .mf-ah__video video { display: none; } }
   @keyframes mf-ah-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .mf-ah__video { animation: none; } .mf-ah__btn:active { transform: none; } }
 """
@@ -69,16 +61,63 @@ def build():
         "  </div>\n"
         '  <div class="mf-ah__video">\n'
         f'    <video src="{VIDEO}" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="The MajorForm team walking into frame and posing together"></video>\n'
-        '    <span class="mf-ah__chip" aria-hidden="true"><i></i>Say hi to the team</span>\n'
         "  </div>\n"
         "</section>\n")
     open(os.path.join(HERE, "hero-block.html"), "w").write(block)
+    team = team_block()
+    open(os.path.join(HERE, "team-block.html"), "w").write(team)
+    block = block + "<div style='height:96px'></div>" + team.replace('src="/s/', 'src="')
     # preview plays the local file
     prev = block.replace(f'src="{VIDEO}"', 'src="majorform-team-2026.mp4"')
     open(os.path.join(HERE, "preview.html"), "w").write(
         "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>About Hero</title>"
         "<body style='margin:0;background:#fff'><main style='max-width:1180px;margin:0 auto;padding:56px clamp(16px,4vw,40px)'>" + prev + "</main>")
     print(len(block) // 1024, "KB")
+
+TEAM = [("clarice", "Clarice", "Growth & Strategy", "#96d1aa"),
+        ("rachel", "Rachel", "Social Commerce", "#f8b6ba"),
+        ("zai", "Zai", "Performance Marketing", "#ffefae")]
+
+TEAM_CSS = """
+  .mf-at { --ink: #233551; --deep: #04202c; --text: #3d4350; --muted: #6b7180; container-type: inline-size;
+    font-family: "Space Grotesk", system-ui, sans-serif; color: var(--text); }
+  .mf-at * { box-sizing: border-box; }
+  .mf-at__top { display: grid; gap: 10px 48px; margin-bottom: 26px; }
+  @container (min-width: 860px) { .mf-at__top { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; } }
+  .mf-at__eyebrow { margin: 0 0 10px; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .mf-at h2 { margin: 0; color: var(--ink); font-family: var(--mf-h2-font, "DM Sans", "Helvetica Neue", Arial, sans-serif); font-weight: var(--mf-h2-weight, 600);
+    font-size: var(--mf-h2, clamp(30px, 4cqi, 46px)); line-height: 1.02; letter-spacing: var(--mf-h2-ls, -.035em); text-transform: none; text-wrap: balance; }
+  .mf-at__lede { margin: 0; font-size: 17px; line-height: 1.55; max-width: 44ch; text-wrap: pretty; }
+  /* three portrait cards; on phones they swipe sideways with the next one peeking in */
+  .mf-at__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  @container (max-width: 700px) { .mf-at__row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; } .mf-at__row::-webkit-scrollbar { display: none; } }
+  .mf-at__card { margin: 0; scroll-snap-align: start; }
+  .mf-at__clip { position: relative; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; background: #e9e8e6 var(--poster) center 30% / cover;
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; }
+  .mf-at__card:hover .mf-at__clip { transform: translateY(-4px); box-shadow: 0 24px 44px -26px rgba(4, 32, 44, .6); }
+  .mf-at__clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+  .mf-at figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px 4px 0; }
+  .mf-at__name { font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+  .mf-at__role { font-size: 13px; font-weight: 500; line-height: 1; padding: 7px 11px; border-radius: 999px; background: var(--c); color: var(--deep); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .mf-at__clip video { display: none; } .mf-at__clip { transition: none; } .mf-at__card:hover .mf-at__clip { transform: none; } }
+"""
+
+def team_block():
+    cards = ""
+    for key, name, role, c in TEAM:
+        poster = "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(HERE, f"{key}-poster.jpg"), "rb").read()).decode()
+        cards += (f'  <figure class="mf-at__card"><div class="mf-at__clip" style="--poster:url({poster})">'
+                  f'<video src="/s/majorform-{key}.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="{name}, {role}"></video></div>'
+                  f'<figcaption><span class="mf-at__name">{name}</span><span class="mf-at__role" style="--c:{c}">{role}</span></figcaption></figure>\n')
+    return ("<!-- MajorForm About page: the team, one looping portrait clip each. Paste into a Code block below the hero, Display Source off. No scripts.\n"
+            "     Upload majorform-clarice.mp4, majorform-rachel.mp4 and majorform-zai.mp4 to Squarespace first, the same way as the hero video. -->\n"
+            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600&family=Space+Grotesk:wght@400;500&display=swap">\n'
+            f"<style>{TEAM_CSS}</style>\n"
+            '<section class="mf-at" aria-labelledby="mf-at-title">\n'
+            '  <div class="mf-at__top"><div><p class="mf-at__eyebrow">Meet the team</p><h2 id="mf-at-title">The Humans Behind the Work</h2></div>'
+            '<p class="mf-at__lede">Different specialisms, one desk. These are the people you\'ll actually be working with.</p></div>\n'
+            f'  <div class="mf-at__row">\n{cards}  </div>\n</section>\n')
 
 if __name__ == "__main__":
     build()
