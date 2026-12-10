@@ -66,12 +66,13 @@ def build():
     open(os.path.join(HERE, "hero-block.html"), "w").write(block)
     team = team_block()
     open(os.path.join(HERE, "team-block.html"), "w").write(team)
+    open(os.path.join(HERE, "team-header.html"), "w").write(SYNC)
     block = block + "<div style='height:96px'></div>" + team.replace('src="/s/', 'src="')
     # preview plays the local file
     prev = block.replace(f'src="{VIDEO}"', 'src="majorform-team-2026.mp4"')
     open(os.path.join(HERE, "preview.html"), "w").write(
         "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>About Hero</title>"
-        "<body style='margin:0;background:#fff'><main style='max-width:1180px;margin:0 auto;padding:56px clamp(16px,4vw,40px)'>" + prev + "</main>")
+        "<body style='margin:0;background:#fff'><main style='max-width:1180px;margin:0 auto;padding:56px clamp(16px,4vw,40px)'>" + prev + "</main>" + SYNC)
     print(len(block) // 1024, "KB")
 
 TEAM = [("clarice", "Clarice", "Growth & Strategy", "#96d1aa"),
@@ -118,6 +119,32 @@ def team_block():
             '  <div class="mf-at__top"><div><p class="mf-at__eyebrow">Meet the team</p><h2 id="mf-at-title">The Humans Behind the Work</h2></div>'
             '<p class="mf-at__lede">Different specialisms, one desk. These are the people you\'ll actually be working with.</p></div>\n'
             f'  <div class="mf-at__row">\n{cards}  </div>\n</section>\n')
+
+SYNC = """<!-- MajorForm About page: keeps the three team clips in step. Paste into the About page's Page Settings > Advanced > Page Header Code Injection.
+     It waits until all three clips are ready, starts them together, and restarts them together each time, so they never drift apart.
+     (In the page header, not a code block, so the editor shows no "Embedded scripts" box.) -->
+<script>
+(function () {
+  function init() {
+    var vs = [].slice.call(document.querySelectorAll(".mf-at__clip video"));
+    if (vs.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var ready = 0, ended = 0, started = false;
+    function playAll() {
+      started = true; ended = 0;
+      vs.forEach(function (v) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    }
+    vs.forEach(function (v) {
+      v.loop = false; v.pause();
+      function onReady() { v.removeEventListener("canplaythrough", onReady); if (++ready === vs.length && !started) playAll(); }
+      if (v.readyState >= 4) onReady(); else v.addEventListener("canplaythrough", onReady);
+      v.addEventListener("ended", function () { if (++ended === vs.length) playAll(); });
+    });
+    setTimeout(function () { if (!started) playAll(); }, 4000);  // a slow connection never holds them back for long
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+"""
 
 if __name__ == "__main__":
     build()
