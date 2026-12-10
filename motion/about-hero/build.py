@@ -93,10 +93,10 @@ TEAM_CSS = """
   @container (max-width: 700px) { .mf-at__row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; gap: 14px;
     overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; } .mf-at__row::-webkit-scrollbar { display: none; } }
   .mf-at__card { margin: 0; scroll-snap-align: start; }
-  .mf-at__clip { position: relative; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; background: #e9e8e6 var(--poster) center 30% / cover;
+  .mf-at__clip { position: relative; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; background: #e9e8e6 var(--poster) center / cover;
     transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; }
   .mf-at__card:hover .mf-at__clip { transform: translateY(-4px); box-shadow: 0 24px 44px -26px rgba(4, 32, 44, .6); }
-  .mf-at__clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+  .mf-at__clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .mf-at figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px 4px 0; }
   .mf-at__name { font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
   .mf-at__role { font-size: 13px; font-weight: 500; line-height: 1; padding: 7px 11px; border-radius: 999px; background: var(--c); color: var(--deep); white-space: nowrap; }
