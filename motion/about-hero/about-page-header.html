@@ -1,37 +1,103 @@
 <!-- About page header (Page Settings > Advanced > Page Header Code Injection on /about). Replace everything in that box with this.
-     1. Your existing AboutPage schema, unchanged.
+     1. Your AboutPage schema, now also listing Clarice, Rachel and Zai as people who work for MajorForm.
      2. The team section script: reveals the team cards as they scroll into view and keeps the three clips in step. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "AboutPage",
-  "@id": "https://www.majorform.co/about/#aboutpage",
-  "name": "About MajorForm",
-  "description": "MajorForm is a Singapore-based digital marketing agency working as an embedded partner for regional and challenger brands. We specialise in performance marketing, social commerce, and content creation across Asia, Europe and North America.",
-  "url": "https://www.majorform.co/about",
-  "publisher": {
-    "@id": "https://www.majorform.co/#organization"
-  },
-  "mainEntity": {
-    "@id": "https://www.majorform.co/#organization"
-  },
-  "breadcrumb": {
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.majorform.co"
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": "https://www.majorform.co/about/#aboutpage",
+      "name": "About MajorForm",
+      "description": "MajorForm is a Singapore-based digital marketing agency working as an embedded partner for regional and challenger brands. We specialise in performance marketing, social commerce, and content creation across Asia, Europe and North America.",
+      "url": "https://www.majorform.co/about",
+      "publisher": {
+        "@id": "https://www.majorform.co/#organization"
       },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "About",
-        "item": "https://www.majorform.co/about"
-      }
-    ]
-  }
+      "mainEntity": {
+        "@id": "https://www.majorform.co/#organization"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.majorform.co"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://www.majorform.co/about"
+          }
+        ]
+      },
+      "mentions": [
+        {
+          "@id": "https://www.majorform.co/about/#clarice"
+        },
+        {
+          "@id": "https://www.majorform.co/about/#rachel"
+        },
+        {
+          "@id": "https://www.majorform.co/about/#zai"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.majorform.co/about/#clarice",
+      "name": "Clarice",
+      "jobTitle": "Growth & Strategy",
+      "description": "Clarice sees the bigger picture and the numbers behind it. She turns audience and channel insights into a clear growth plan, then keeps questioning where the next opportunity might be.",
+      "knowsAbout": [
+        "Growth strategy",
+        "Marketing strategy",
+        "Audience insights",
+        "Channel planning"
+      ],
+      "worksFor": {
+        "@id": "https://www.majorform.co/#organization"
+      },
+      "url": "https://www.majorform.co/about"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.majorform.co/about/#rachel",
+      "name": "Rachel",
+      "jobTitle": "Social Commerce",
+      "description": "Rachel keeps the shop side of social moving. Across TikTok Shop, Shopee and livestreams, she connects what customers see with the work behind the scenes that turns interest into orders.",
+      "knowsAbout": [
+        "Social commerce",
+        "TikTok Shop",
+        "Shopee",
+        "Livestream selling"
+      ],
+      "worksFor": {
+        "@id": "https://www.majorform.co/#organization"
+      },
+      "url": "https://www.majorform.co/about"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.majorform.co/about/#zai",
+      "name": "Zai",
+      "jobTitle": "Performance Marketing",
+      "description": "Zai gets into the details of what’s working across Meta, Google and TikTok. He builds, tests and adjusts campaigns, putting budget behind the opportunities with the strongest potential.",
+      "knowsAbout": [
+        "Performance marketing",
+        "Meta Ads",
+        "Google Ads",
+        "TikTok Ads"
+      ],
+      "worksFor": {
+        "@id": "https://www.majorform.co/#organization"
+      },
+      "url": "https://www.majorform.co/about"
+    }
+  ]
 }
 </script>
 
