@@ -1,0 +1,68 @@
+<!-- About page header (Page Settings > Advanced > Page Header Code Injection on /about). Replace everything in that box with this.
+     1. Your existing AboutPage schema, unchanged.
+     2. The team section script: reveals the team cards as they scroll into view and keeps the three clips in step. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": "https://www.majorform.co/about/#aboutpage",
+  "name": "About MajorForm",
+  "description": "MajorForm is a Singapore-based digital marketing agency working as an embedded partner for regional and challenger brands. We specialise in performance marketing, social commerce, and content creation across Asia, Europe and North America.",
+  "url": "https://www.majorform.co/about",
+  "publisher": {
+    "@id": "https://www.majorform.co/#organization"
+  },
+  "mainEntity": {
+    "@id": "https://www.majorform.co/#organization"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.majorform.co"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About",
+        "item": "https://www.majorform.co/about"
+      }
+    ]
+  }
+}
+</script>
+
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) document.documentElement.classList.add("mf-at-reveal");
+  function reveal() {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+    }, { threshold: 0.2 });
+    [].forEach.call(document.querySelectorAll(".mf-at__card"), function (c) { io.observe(c); });
+  }
+  function init() {
+    reveal();
+    var vs = [].slice.call(document.querySelectorAll(".mf-at__clip video"));
+    if (vs.length < 2 || reduce) return;
+    var ready = 0, ended = 0, started = false;
+    function playAll() {
+      started = true; ended = 0;
+      vs.forEach(function (v) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    }
+    vs.forEach(function (v) {
+      v.loop = false; v.pause();
+      function onReady() { v.removeEventListener("canplaythrough", onReady); if (++ready === vs.length && !started) playAll(); }
+      if (v.readyState >= 4) onReady(); else v.addEventListener("canplaythrough", onReady);
+      v.addEventListener("ended", function () { if (++ended === vs.length) playAll(); });
+    });
+    setTimeout(function () { if (!started) playAll(); }, 4000);  // a slow connection never holds them back for long
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
