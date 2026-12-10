@@ -11,9 +11,9 @@ VIDEO = "/s/majorform-team-2026.mp4"   # where Squarespace serves the file once 
 POSTER = "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(HERE, "poster.jpg"), "rb").read()).decode()
 STILL = "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(HERE, "team-still.jpg"), "rb").read()).decode()  # the whole team, for reduced motion
 
-H1 = "Good Ideas, Tested Fast."
-LEDE = ("We're a Singapore team that would rather be in your ad account than in another meeting about it. "
-        "Strategy, content, media and data sit at the same desk, so ideas go live quickly and the ones that don't work get dropped.")
+H1 = "The team that keeps asking what else is possible"
+LEDE = ("We bring curiosity to the brief and commercial focus to everything that follows. When something works, we look for "
+        "ways to take it further. When it doesn’t, we learn quickly and make the next move.")
 
 CSS = """
   .mf-ah { --ink: #233551; --deep: #04202c; --text: #3d4350; --muted: #6b7180; container-type: inline-size;
@@ -23,9 +23,9 @@ CSS = """
   @container (min-width: 860px) { .mf-ah__top { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; } }
   .mf-ah__eyebrow { margin: 0 0 10px; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
   .mf-ah h1 { margin: 0; color: var(--ink); font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif; font-weight: 600;
-    font-size: clamp(40px, 6.4cqi, 76px); line-height: .94; letter-spacing: -.045em; text-transform: none; text-wrap: balance; }
-  @container (max-width: 600px) { .mf-ah h1 { letter-spacing: -.035em; line-height: 1; } }
-  .mf-ah__lede { margin: 0 0 20px; font-size: 18px; line-height: 1.55; max-width: 44ch; text-wrap: pretty; }
+    font-size: clamp(36px, 5cqi, 60px); line-height: .98; letter-spacing: -.045em; text-transform: none; text-wrap: balance; }
+  @container (max-width: 600px) { .mf-ah h1 { letter-spacing: -.035em; line-height: 1.02; } }
+  .mf-ah__lede { margin: 0 0 20px; font-size: 18px; line-height: 1.4; max-width: 44ch; text-wrap: pretty; }
   .mf-ah__btns { display: flex; flex-wrap: wrap; gap: 10px; }
   .mf-ah__btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; font-size: 15px; font-weight: 500;
     text-decoration: none !important; border: 1px solid var(--deep); background: var(--deep); color: #fff !important; transition: background .3s, color .3s, border-color .3s; }
@@ -76,11 +76,11 @@ def build():
     print(len(block) // 1024, "KB")
 
 TEAM = [("clarice", "Clarice", "Growth & Strategy", "#96d1aa",
-         "Clarice maps out where growth will come from: the audiences, channels and numbers that matter, turned into a plan the whole team runs with."),
+         "Clarice sees the bigger picture and the numbers behind it. She turns audience and channel insights into a clear growth plan, then keeps questioning where the next opportunity might be."),
         ("rachel", "Rachel", "Social Commerce", "#f8b6ba",
-         "Rachel runs the shop side of social: TikTok Shop, Shopee and live selling campaigns that turn scrolling into orders."),
+         "Rachel keeps the shop side of social moving. Across TikTok Shop, Shopee and livestreams, she connects what customers see with the work behind the scenes that turns interest into orders."),
         ("zai", "Zai", "Performance Marketing", "#ffefae",
-         "Zai lives in the ad accounts, building and testing campaigns on Meta, Google and TikTok, and moving budget to whatever brings in sales.")]
+         "Zai gets into the details of what’s working across Meta, Google and TikTok. He builds, tests and adjusts campaigns, putting budget behind the opportunities with the strongest potential.")]
 
 TEAM_CSS = """
   .mf-at { --ink: #233551; --deep: #04202c; --text: #3d4350; --muted: #6b7180; container-type: inline-size;
@@ -91,7 +91,7 @@ TEAM_CSS = """
   .mf-at__eyebrow { margin: 0 0 10px; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
   .mf-at h2 { margin: 0; color: var(--ink); font-family: var(--mf-h2-font, "DM Sans", "Helvetica Neue", Arial, sans-serif); font-weight: var(--mf-h2-weight, 600);
     font-size: var(--mf-h2, clamp(30px, 4cqi, 46px)); line-height: 1.02; letter-spacing: var(--mf-h2-ls, -.035em); text-transform: none; text-wrap: balance; }
-  .mf-at__lede { margin: 0; font-size: 17px; line-height: 1.55; max-width: 44ch; text-wrap: pretty; }
+  .mf-at__lede { margin: 0; font-size: 17px; line-height: 1.4; max-width: 44ch; text-wrap: pretty; }
   /* three portrait cards; on phones they swipe sideways with the next one peeking in */
   .mf-at__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   @container (max-width: 700px) { .mf-at__row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; gap: 14px;
@@ -110,7 +110,7 @@ TEAM_CSS = """
   .mf-at__bio { flex-basis: 100%; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1); }
   .mf-at__bio > span { overflow: hidden; }
   .mf-at__bio > span > span { display: block; margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--c) 35%, #fff);
-    font-size: 14.5px; line-height: 1.5; color: var(--text); opacity: 0; transform: translateY(-8px); transition: opacity .3s, transform .45s cubic-bezier(.2, .8, .2, 1); }
+    font-size: 14.5px; line-height: 1.38; color: var(--text); opacity: 0; transform: translateY(-8px); transition: opacity .3s, transform .45s cubic-bezier(.2, .8, .2, 1); }
   .mf-at__card:hover .mf-at__bio, .mf-at__card:focus-within .mf-at__bio { grid-template-rows: 1fr; }
   .mf-at__card:hover .mf-at__bio > span > span, .mf-at__card:focus-within .mf-at__bio > span > span { opacity: 1; transform: none; transition-delay: .05s; }
   @media (hover: none) { .mf-at__bio { grid-template-rows: 1fr; } .mf-at__bio > span > span { opacity: 1; transform: none; } }
