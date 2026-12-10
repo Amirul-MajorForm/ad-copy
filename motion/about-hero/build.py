@@ -75,9 +75,12 @@ def build():
         "<body style='margin:0;background:#fff'><main style='max-width:1180px;margin:0 auto;padding:56px clamp(16px,4vw,40px)'>" + prev + "</main>" + SYNC)
     print(len(block) // 1024, "KB")
 
-TEAM = [("clarice", "Clarice", "Growth & Strategy", "#96d1aa"),
-        ("rachel", "Rachel", "Social Commerce", "#f8b6ba"),
-        ("zai", "Zai", "Performance Marketing", "#ffefae")]
+TEAM = [("clarice", "Clarice", "Growth & Strategy", "#96d1aa",
+         "Clarice maps out where growth will come from: the audiences, channels and numbers that matter, turned into a plan the whole team runs with."),
+        ("rachel", "Rachel", "Social Commerce", "#f8b6ba",
+         "Rachel runs the shop side of social: TikTok Shop, Shopee and live selling campaigns that turn scrolling into orders."),
+        ("zai", "Zai", "Performance Marketing", "#ffefae",
+         "Zai lives in the ad accounts, building and testing campaigns on Meta, Google and TikTok, and moving budget to whatever brings in sales.")]
 
 TEAM_CSS = """
   .mf-at { --ink: #233551; --deep: #04202c; --text: #3d4350; --muted: #6b7180; container-type: inline-size;
@@ -101,16 +104,33 @@ TEAM_CSS = """
   .mf-at figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px 4px 0; }
   .mf-at__name { font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
   .mf-at__role { font-size: 13px; font-weight: 500; line-height: 1; padding: 7px 11px; border-radius: 999px; background: var(--c); color: var(--deep); white-space: nowrap; }
-  @media (prefers-reduced-motion: reduce) { .mf-at__clip video { display: none; } .mf-at__clip { transition: none; } .mf-at__card:hover .mf-at__clip { transform: none; } }
+  .mf-at__card { outline: none; }
+  .mf-at__card:focus-visible .mf-at__clip { outline: 2px solid var(--ink); outline-offset: 3px; }
+  /* the bio slides open below the name on hover or keyboard focus */
+  .mf-at__bio { flex-basis: 100%; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1); }
+  .mf-at__bio > span { overflow: hidden; }
+  .mf-at__bio > span > span { display: block; margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--c) 35%, #fff);
+    font-size: 14.5px; line-height: 1.5; color: var(--text); opacity: 0; transform: translateY(-8px); transition: opacity .3s, transform .45s cubic-bezier(.2, .8, .2, 1); }
+  .mf-at__card:hover .mf-at__bio, .mf-at__card:focus-within .mf-at__bio { grid-template-rows: 1fr; }
+  .mf-at__card:hover .mf-at__bio > span > span, .mf-at__card:focus-within .mf-at__bio > span > span { opacity: 1; transform: none; transition-delay: .05s; }
+  @media (hover: none) { .mf-at__bio { grid-template-rows: 1fr; } .mf-at__bio > span > span { opacity: 1; transform: none; } }
+  /* scroll reveal: cards rise in one after another, the clip settles from a slight zoom (only when the page header script is present) */
+  .mf-at-reveal .mf-at__card { opacity: 0; transform: translateY(32px); transition: opacity .7s ease-out, transform .9s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * .14s); }
+  .mf-at-reveal .mf-at__card video { transform: scale(1.08); transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i) * .14s); }
+  .mf-at-reveal .mf-at__card.is-in { opacity: 1; transform: none; }
+  .mf-at-reveal .mf-at__card.is-in video { transform: none; }
+  @media (prefers-reduced-motion: reduce) { .mf-at__clip video { display: none; } .mf-at__clip { transition: none; } .mf-at__card:hover .mf-at__clip { transform: none; }
+    .mf-at__bio, .mf-at__bio > span > span { transition: none; } .mf-at-reveal .mf-at__card { opacity: 1; transform: none; transition: none; } }
 """
 
 def team_block():
     cards = ""
-    for key, name, role, c in TEAM:
+    for i, (key, name, role, c, bio) in enumerate(TEAM):
         poster = "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(HERE, f"{key}-poster.jpg"), "rb").read()).decode()
-        cards += (f'  <figure class="mf-at__card"><div class="mf-at__clip" style="--poster:url({poster})">'
+        cards += (f'  <figure class="mf-at__card" tabindex="0" style="--i:{i}"><div class="mf-at__clip" style="--poster:url({poster})">'
                   f'<video src="/s/majorform-{key}.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="{name}, {role}"></video></div>'
-                  f'<figcaption><span class="mf-at__name">{name}</span><span class="mf-at__role" style="--c:{c}">{role}</span></figcaption></figure>\n')
+                  f'<figcaption><span class="mf-at__name">{name}</span><span class="mf-at__role" style="--c:{c}">{role}</span>'
+                  f'<span class="mf-at__bio" style="--c:{c}"><span><span>{bio}</span></span></span></figcaption></figure>\n')
     return ("<!-- MajorForm About page: the team, one looping portrait clip each. Paste into a Code block below the hero, Display Source off. No scripts.\n"
             "     Upload majorform-clarice.mp4, majorform-rachel.mp4 and majorform-zai.mp4 to Squarespace first, the same way as the hero video. -->\n"
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600&family=Space+Grotesk:wght@400;500&display=swap">\n'
@@ -120,14 +140,25 @@ def team_block():
             '<p class="mf-at__lede">Different specialisms, one desk. These are the people you\'ll actually be working with.</p></div>\n'
             f'  <div class="mf-at__row">\n{cards}  </div>\n</section>\n')
 
-SYNC = """<!-- MajorForm About page: keeps the three team clips in step. Paste into the About page's Page Settings > Advanced > Page Header Code Injection.
-     It waits until all three clips are ready, starts them together, and restarts them together each time, so they never drift apart.
+SYNC = """<!-- MajorForm About page: team card reveal and clip sync. Paste into the About page's Page Settings > Advanced > Page Header Code Injection.
+     It reveals the team cards as they scroll into view, and keeps the three clips in step: it waits until all three are ready,
+     starts them together and restarts them together each time, so they never drift apart.
      (In the page header, not a code block, so the editor shows no "Embedded scripts" box.) -->
 <script>
 (function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) document.documentElement.classList.add("mf-at-reveal");
+  function reveal() {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+    }, { threshold: 0.2 });
+    [].forEach.call(document.querySelectorAll(".mf-at__card"), function (c) { io.observe(c); });
+  }
   function init() {
+    reveal();
     var vs = [].slice.call(document.querySelectorAll(".mf-at__clip video"));
-    if (vs.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (vs.length < 2 || reduce) return;
     var ready = 0, ended = 0, started = false;
     function playAll() {
       started = true; ended = 0;

@@ -1,11 +1,22 @@
-<!-- MajorForm About page: keeps the three team clips in step. Paste into the About page's Page Settings > Advanced > Page Header Code Injection.
-     It waits until all three clips are ready, starts them together, and restarts them together each time, so they never drift apart.
+<!-- MajorForm About page: team card reveal and clip sync. Paste into the About page's Page Settings > Advanced > Page Header Code Injection.
+     It reveals the team cards as they scroll into view, and keeps the three clips in step: it waits until all three are ready,
+     starts them together and restarts them together each time, so they never drift apart.
      (In the page header, not a code block, so the editor shows no "Embedded scripts" box.) -->
 <script>
 (function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) document.documentElement.classList.add("mf-at-reveal");
+  function reveal() {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+    }, { threshold: 0.2 });
+    [].forEach.call(document.querySelectorAll(".mf-at__card"), function (c) { io.observe(c); });
+  }
   function init() {
+    reveal();
     var vs = [].slice.call(document.querySelectorAll(".mf-at__clip video"));
-    if (vs.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (vs.length < 2 || reduce) return;
     var ready = 0, ended = 0, started = false;
     function playAll() {
       started = true; ended = 0;
