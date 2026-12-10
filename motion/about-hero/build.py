@@ -11,9 +11,9 @@ VIDEO = "/s/majorform-team-2026.mp4"   # where Squarespace serves the file once 
 POSTER = "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(HERE, "poster.jpg"), "rb").read()).decode()
 STILL = "data:image/jpeg;base64," + base64.b64encode(open(os.path.join(HERE, "team-still.jpg"), "rb").read()).decode()  # the whole team, for reduced motion
 
-H1 = "Fewer Decks. More Doing."
+H1 = "Good Ideas, Tested Fast."
 LEDE = ("We're a Singapore team that would rather be in your ad account than in another meeting about it. "
-        "Strategy, content, media and data sit at the same desk, so good ideas get tested fast and the rest get dropped.")
+        "Strategy, content, media and data sit at the same desk, so ideas go live quickly and the ones that don't work get dropped.")
 
 CSS = """
   .mf-ah { --ink: #233551; --deep: #04202c; --text: #3d4350; --muted: #6b7180; container-type: inline-size;
