@@ -67,7 +67,10 @@ def build():
     team = team_block()
     open(os.path.join(HERE, "team-block.html"), "w").write(team)
     open(os.path.join(HERE, "team-header.html"), "w").write(SYNC)
+    close = close_block()
+    open(os.path.join(HERE, "closing-block.html"), "w").write(close)
     block = block + "<div style='height:96px'></div>" + team.replace('src="/s/', 'src="')
+    block = block + "<div style='height:96px'></div><section style='margin-inline:calc(50% - 50vw);padding:80px calc(50vw - 50%);background:#2a2829'>" + close + "</section>"
     # preview plays the local file
     prev = block.replace(f'src="{VIDEO}"', 'src="majorform-team-2026.mp4"')
     open(os.path.join(HERE, "preview.html"), "w").write(
@@ -139,6 +142,54 @@ def team_block():
             '  <div class="mf-at__top"><div><p class="mf-at__eyebrow">Meet the team</p><h2 id="mf-at-title">The Humans Behind the Work</h2></div>'
             '<p class="mf-at__lede">Different specialisms, one desk. These are the people you\'ll actually be working with.</p></div>\n'
             f'  <div class="mf-at__row">\n{cards}  </div>\n</section>\n')
+
+CLOSE_LINKS = [("Performance marketing", "https://www.majorform.co/performance-marketing-majorform-singapore", "#96d1aa"),
+               ("Social media content", "https://www.majorform.co/social-media-management-singapore-2026", "#f8b6ba"),
+               ("Our work", "https://www.majorform.co/our-work", "#ffefae"),
+               ("Playbook for Growth Makers", "https://www.majorform.co/blog-1", "#96d1aa")]
+
+CLOSE_CSS = """
+  .mf-ac { --deep: #04202c; container-type: inline-size; font-family: "Space Grotesk", system-ui, sans-serif; color: rgba(255, 255, 255, .78);
+    display: grid; justify-items: center; text-align: center; gap: 14px; padding: 8px 0; }
+  .mf-ac * { box-sizing: border-box; }
+  .mf-ac__eyebrow { margin: 0; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+  .mf-ac h2 { margin: 0; color: #fff; font-family: var(--mf-h2-font, "DM Sans", "Helvetica Neue", Arial, sans-serif); font-weight: var(--mf-h2-weight, 600);
+    font-size: var(--mf-h2, clamp(30px, 4.4cqi, 48px)); line-height: 1.02; letter-spacing: var(--mf-h2-ls, -.035em); text-transform: none; text-wrap: balance; max-width: 18ch; }
+  .mf-ac h2 em { font-style: normal; color: #96d1aa; }
+  .mf-ac__sub { margin: 0; font-size: 17px; line-height: 1.4; max-width: 44ch; text-wrap: pretty; }
+  .mf-ac__btn { margin-top: 6px; display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; background: #96d1aa; color: var(--deep) !important;
+    font-size: 15px; font-weight: 500; text-decoration: none !important; transition: background .3s, transform .1s ease-out; }
+  .mf-ac__btn:hover, .mf-ac__btn:focus-visible { background: #fff; }
+  .mf-ac__btn:active { transform: scale(.97); }
+  .mf-ac__btn span { display: inline-block; transition: transform .25s; }
+  .mf-ac__btn:hover span { transform: translateX(4px); }
+  .mf-ac__mail { font-size: 14px; color: rgba(255, 255, 255, .7) !important; text-decoration: none !important; border-bottom: 1px solid rgba(255, 255, 255, .3); }
+  .mf-ac__mail:hover { color: #fff !important; border-color: #fff; }
+  .mf-ac__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .14); width: min(100%, 760px); }
+  .mf-ac__links p { width: 100%; margin: 0 0 4px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+  .mf-ac__links a { position: relative; overflow: hidden; isolation: isolate; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; padding: 8px 14px;
+    color: #fff !important; text-decoration: none !important; font-size: 14px; transition: color .3s, border-color .3s; }
+  .mf-ac__links a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c); transform: translateY(102%); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .mf-ac__links a:hover, .mf-ac__links a:focus-visible { color: var(--deep) !important; border-color: var(--c); }
+  .mf-ac__links a:hover::after, .mf-ac__links a:focus-visible::after { transform: none; }
+  .mf-ac a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .mf-ac * { transition: none !important; } }
+"""
+
+def close_block():
+    links = "".join(f'<a href="{u}" style="--c:{c}">{n}</a>' for n, u, c in CLOSE_LINKS)
+    return ("<!-- MajorForm About page: closing call to action, above the site footer. Paste into a Code block in the last section of the About page,\n"
+            "     Display Source off, and set that section's background to #2a2829 (the footer grey-black). No scripts. -->\n"
+            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600&family=Space+Grotesk:wght@400;500&display=swap">\n'
+            f"<style>{CLOSE_CSS}</style>\n"
+            '<section class="mf-ac" aria-labelledby="mf-ac-title">\n'
+            '  <p class="mf-ac__eyebrow">Work with us</p>\n'
+            '  <h2 id="mf-ac-title">Got a brief? We\u2019ve got <em>questions.</em></h2>\n'
+            '  <p class="mf-ac__sub">Tell us what you\u2019re working towards, and we\u2019ll come back with ideas on what else is possible.</p>\n'
+            '  <a class="mf-ac__btn" href="https://www.majorform.co/contact">Talk to our strategists <span aria-hidden="true">&rarr;</span></a>\n'
+            '  <a class="mf-ac__mail" href="mailto:contact@majorform.co">or email contact@majorform.co</a>\n'
+            f'  <div class="mf-ac__links"><p>Keep exploring</p>{links}</div>\n'
+            "</section>\n")
 
 SYNC = """<!-- MajorForm About page: team card reveal and clip sync. Paste into the About page's Page Settings > Advanced > Page Header Code Injection.
      It reveals the team cards as they scroll into view, and keeps the three clips in step: it waits until all three are ready,
