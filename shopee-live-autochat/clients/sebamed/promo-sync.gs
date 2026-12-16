@@ -209,14 +209,20 @@ function writeSales(sheet, result) {
     const r = data.findIndex((row, i) => i > 0 && !String(row[C.start]).trim() && !String(row[C.end]).trim());
     if (r > 0) { setFacts(r, result.everyday.facts); sheet.getRange(r + 1, C.auto + 1).setValue(mark(result.everyday.notes)); }
   }
-  // Sale rows, matched by dates (EXAMPLE rows are never touched).
+  // Sale rows, matched by their dates as written ("2026-12-11 20:00"), so the
+  // sheet's and the script's time zones can't make the same dates look different.
+  // EXAMPLE rows are never touched.
+  const sheetTz = sheet.getParent().getSpreadsheetTimeZone();
+  const extra = [];   // older copies of the same campaign added by this script
   for (const s of result.sales) {
-    const same = (i) => i > 0 && i < data.length && sameTime(data[i][C.start], s.start) && sameTime(data[i][C.end], s.end)
-      && !/^example/i.test(String(data[i][C.name]));
-    let r = -1;
-    for (let i = 1; i < data.length; i++) if (same(i) && String(data[i][C.auto]).startsWith(AUTO_MARK)) r = i;
-    if (r < 0) for (let i = 1; i < data.length; i++) if (same(i)) r = i;
-    if (r < 0) r = rows++;
+    const start = dateKey(s.start, tz), end = dateKey(s.end, tz);
+    const matches = [];
+    for (let i = 1; i < data.length; i++)
+      if (dateKey(data[i][C.start], sheetTz) === start && dateKey(data[i][C.end], sheetTz) === end
+        && !/^example/i.test(String(data[i][C.name]))) matches.push(i);
+    const r = matches.length ? matches[0] : rows++;
+    // Keep the first row for these dates; remove copies that this script added.
+    matches.slice(1).filter((i) => String(data[i][C.auto]).startsWith(AUTO_MARK)).forEach((i) => extra.push(i));
     sheet.getRange(r + 1, C.name + 1).setValue(s.name);
     sheet.getRange(r + 1, C.start + 1).setValue(Utilities.formatDate(s.start, tz, 'yyyy-MM-dd HH:mm'));
     sheet.getRange(r + 1, C.end + 1).setValue(Utilities.formatDate(s.end, tz, 'yyyy-MM-dd HH:mm'));
@@ -225,6 +231,7 @@ function writeSales(sheet, result) {
     if (C.check >= 0 && r >= 2 && !sheet.getRange(r + 1, C.check + 1).getFormula())
       sheet.getRange(r, C.check + 1).copyTo(sheet.getRange(r + 1, C.check + 1));
   }
+  extra.sort((a, b) => b - a).forEach((i) => sheet.deleteRow(i + 1));   // bottom-up, so row numbers stay right
   sheet.getRange(1, C.auto + 1).setNote(result.notes.length ? `${stamp}: ${result.notes.join('; ')}` : '');
 }
 
@@ -276,10 +283,17 @@ function norm(s) {
   return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
-function sameTime(cell, date) {
-  if (cell instanceof Date) return Math.abs(cell - date) < 60000;
-  const s = String(cell || '').trim();
-  if (!s) return false;
-  const d = new Date(s.replace(' ', 'T'));
-  return !isNaN(d) && Math.abs(d - date) < 60000;
+/**
+ * A date as "yyyy-MM-dd HH:mm" text. A Date is written out in the given time zone;
+ * text typed in the sheet ("2026-12-11 20:00", "11/12/2026 20:00:00") is reread as is.
+ */
+function dateKey(value, tz) {
+  if (value instanceof Date) return Utilities.formatDate(value, tz, 'yyyy-MM-dd HH:mm');
+  const s = String(value || '').trim();
+  const pad = (n) => String(n).padStart(2, '0');
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
+  if (m) return `${m[1]}-${pad(m[2])}-${pad(m[3])} ${pad(m[4] || 0)}:${pad(m[5] || 0)}`;
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);   // day first, as in Singapore
+  if (m) return `${m[3]}-${pad(m[2])}-${pad(m[1])} ${pad(m[4] || 0)}:${pad(m[5] || 0)}`;
+  return s;
 }

@@ -131,13 +131,18 @@ function writeCampaign(sheet, c) {
     sheet.getRange(1, C.auto + 1).setNote(`${stamp}: not updated, ${c.notes.join('; ')}`);
     return;
   }
-  // The row for these dates: an auto row first, else a team row with the same dates
-  // (taken over, so the campaign isn't listed twice). EXAMPLE rows are never touched.
-  const same = (r) => sameTime(data[r][C.start], c.start) && sameTime(data[r][C.end], c.end) && !/^example/i.test(String(data[r][C.name]));
-  let row = -1;
-  for (let r = 1; r < data.length; r++) if (same(r) && String(data[r][C.auto]).startsWith(AUTO_MARK)) row = r;
-  if (row < 0) for (let r = 1; r < data.length; r++) if (same(r)) row = r;
-  if (row < 0) row = data.length;   // new campaign: add a row at the end
+  // The row for these dates, matched by the dates as written ("2026-12-05 00:00") so
+  // the sheet's and the script's time zones can't make the same dates look different.
+  // A team row with the same dates is taken over, so the campaign isn't listed twice;
+  // later copies this script added are removed. EXAMPLE rows are never touched.
+  const tz = Session.getScriptTimeZone(), sheetTz = sheet.getParent().getSpreadsheetTimeZone();
+  const start = dateKey(c.start, tz), end = dateKey(c.end, tz);
+  const matches = [];
+  for (let r = 1; r < data.length; r++)
+    if (dateKey(data[r][C.start], sheetTz) === start && dateKey(data[r][C.end], sheetTz) === end
+      && !/^example/i.test(String(data[r][C.name]))) matches.push(r);
+  const row = matches.length ? matches[0] : data.length;   // new campaign: add a row at the end
+  const extra = matches.slice(1).filter((r) => String(data[r][C.auto]).startsWith(AUTO_MARK));
 
   const set = (key, value) => { if (C[key] >= 0) sheet.getRange(row + 1, C[key] + 1).setValue(value); };
   set('name', c.name);
@@ -150,6 +155,7 @@ function writeCampaign(sheet, c) {
   if (C.check >= 0 && row >= 2 && !sheet.getRange(row + 1, C.check + 1).getFormula()) {
     sheet.getRange(row, C.check + 1).copyTo(sheet.getRange(row + 1, C.check + 1));
   }
+  extra.reverse().forEach((r) => sheet.deleteRow(r + 1));   // bottom-up, so row numbers stay right
 }
 
 // ---- Helpers (no Google services: also tested outside Apps Script) ----------
@@ -237,10 +243,17 @@ function norm(s) {
   return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
-function sameTime(cell, date) {
-  if (cell instanceof Date) return Math.abs(cell - date) < 60000;
-  const s = String(cell || '').trim();
-  if (!s) return false;
-  const d = new Date(s.replace(' ', 'T'));
-  return !isNaN(d) && Math.abs(d - date) < 60000;
+/**
+ * A date as "yyyy-MM-dd HH:mm" text. A Date is written out in the given time zone;
+ * text typed in the sheet ("2026-12-11 20:00", "11/12/2026 20:00:00") is reread as is.
+ */
+function dateKey(value, tz) {
+  if (value instanceof Date) return Utilities.formatDate(value, tz, 'yyyy-MM-dd HH:mm');
+  const s = String(value || '').trim();
+  const pad = (n) => String(n).padStart(2, '0');
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
+  if (m) return `${m[1]}-${pad(m[2])}-${pad(m[3])} ${pad(m[4] || 0)}:${pad(m[5] || 0)}`;
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);   // day first, as in Singapore
+  if (m) return `${m[3]}-${pad(m[2])}-${pad(m[1])} ${pad(m[4] || 0)}:${pad(m[5] || 0)}`;
+  return s;
 }
