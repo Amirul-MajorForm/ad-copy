@@ -1,0 +1,236 @@
+"""Case study pages (majorform.co/our-work/...): one data sheet per case, rendered to Squarespace Code blocks.
+
+Run: python3 build.py [key ...]  -> <key>/01-hero.html ... , <key>/header.html (schema), <key>/page-settings.txt, <key>/preview.html
+None in a sheet means "not confirmed yet": the live blocks leave it out, the preview shows an orange placeholder, and build.py lists it.
+No scripts in any block, so the Squarespace editor shows their true size. Colours follow the Our Work page (Wada 271),
+with each client's own colour behind its product shots.
+"""
+import base64, html, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ASSETS = os.path.join(HERE, "..", "platform-pages", "assets")
+SITE = "https://www.majorform.co"
+CONTACT = SITE + "/contact"
+e = html.escape
+MINT, POME, TEAL, DEEP, NAVY = "#96d1aa", "#b71f57", "#099197", "#112f2c", "#233551"
+
+CASES = {
+  "oatside": {
+    "slug": "oatside-digital-marketing-majorform-2026",
+    "client": "OATSIDE",
+    "brand_colour": "#f3d23c",
+    "seo_title": "OATSIDE Case Study: Scaling Across APAC | MajorForm",
+    "seo_description": "How MajorForm runs full-funnel campaigns for OATSIDE across APAC on Meta, Shopee and Amazon Japan, with +30% ROAS on Meta and 18x+ ROAS on Amazon Japan.",
+    "eyebrow": "Case study",
+    "h1": "Scaling OATSIDE across APAC",
+    "intro": ("As OATSIDE's digital marketing partner, we run full-funnel campaigns across APAC, from large-scale product "
+              "launches to always-on e-commerce campaigns on Meta, Shopee and Amazon."),
+    "facts": [("Client", "OATSIDE"), ("Markets", None), ("Services", "Performance marketing, media consultancy, livestreaming"),
+              ("Channels", "Meta, Shopee, Amazon Japan"), ("Partner since", None)],
+    "art": {"base": "oatside-barista-pack.webp", "alt": "OATSIDE Barista Blend oat milk",
+            "layers": [("oatside-sticker-blue.webp", 79.59, 15.05, 20.41), ("oatside-sticker-green.webp", 0, 34.8, 23.47)]},
+    "callouts": [("CPAS ads", -12, 8), ("Geo-targeting", 62, 56), ("Shopee audiences", -8, 84)],
+    "results": [("+30%", "ROAS year on year on Meta", MINT), ("18\u00d7+", "ROAS on Amazon Japan", TEAL),
+                ("1.5K", "Amazon Japan orders in 3 months", POME), (None, "A Shopee result", DEEP)],
+    "challenge": None,
+    "approach_intro": "Each channel has its own job in the funnel, and each is judged on sales rather than clicks.",
+    "approach": [
+        ("Meta", MINT, ["CPAS ads that link Meta campaigns to OATSIDE's Shopee store", "Geo-targeting by market"], "+30% ROAS year on year"),
+        ("Shopee", "#f8b6ba", ["Targeting built on Shopee audiences", None], None),
+        ("Amazon Japan", "#78cdd0", ["Automatically targeted Sponsored Products campaigns for two OATSIDE listings",
+                                     "Analysis of the Japanese search terms that led to orders"], "18\u00d7+ ROAS from 1.5K orders in 3 months"),
+        ("Livestreaming", "#ffefae", [None], None),
+    ],
+    "quote": {"text": None, "who": None},
+    "services": [("Performance marketing", SITE + "/performance-marketing-majorform-singapore"), ("Meta Ads", SITE + "/meta-ads-agency-singapore"),
+                 ("Amazon Ads", SITE + "/amazon-ads-agency-singapore")],
+    "next": ("Blackmores", "Driving ROI on TikTok Shop with Blackmores", SITE + "/our-work/blackmores-tiktok-livestreaming-majorform-2026"),
+  },
+}
+
+_cache = {}
+def img(name):
+    if name not in _cache:
+        from io import BytesIO
+        from PIL import Image
+        im = Image.open(os.path.join(ASSETS, name)); im.thumbnail((700, 700)); buf = BytesIO(); im.save(buf, "WEBP", quality=85)
+        _cache[name] = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+    return _cache[name]
+
+class Gaps:
+    def __init__(self, preview): self.preview, self.missing = preview, []
+    def ok(self, v, what):
+        if v is None: self.missing.append(what); return False
+        return True
+    def ph(self, what): return f'<span class="mcs-gap">[needed: {e(what)}]</span>' if self.preview else ""
+
+FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600&family=Space+Grotesk:wght@400;500&display=swap">'
+BASE = """
+  .mcs { --ink: #233551; --text: #3d4350; --muted: #6b7180; --rule: rgba(35, 53, 81, .16); --deep: #112f2c; --mint: #96d1aa;
+    container-type: inline-size; font-family: "Space Grotesk", system-ui, sans-serif; color: var(--text); font-size: 16px; line-height: 1.5; }
+  .mcs * { box-sizing: border-box; }
+  .mcs h1, .mcs h2, .mcs h3, .mcs p, .mcs ul, .mcs dl, .mcs dd, .mcs figure, .mcs blockquote { margin: 0; }
+  .mcs .mcs-h2 { color: var(--ink); font-family: var(--mf-h2-font, "DM Sans", "Helvetica Neue", Arial, sans-serif); font-weight: var(--mf-h2-weight, 600);
+    font-size: var(--mf-h2, clamp(30px, 4cqi, 44px)); letter-spacing: var(--mf-h2-ls, -.03em); line-height: 1.04; text-transform: none; text-wrap: balance; }
+  .mcs .mcs-eyebrow { margin-bottom: 10px; font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .mcs .mcs-top { display: grid; gap: 12px 48px; margin-bottom: 26px; }
+  @container (min-width: 860px) { .mcs .mcs-top { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; } }
+  .mcs .mcs-lede { font-size: 17px; line-height: 1.45; max-width: 46ch; text-wrap: pretty; }
+  .mcs .mcs-btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: var(--deep); color: #fff !important;
+    font-size: 15px; font-weight: 500; text-decoration: none !important; border: 1px solid var(--deep); transition: background .3s, color .3s, border-color .3s, transform .1s; }
+  .mcs .mcs-btn:hover, .mcs .mcs-btn:focus-visible { background: var(--mint); border-color: var(--mint); color: var(--deep) !important; }
+  .mcs .mcs-btn:active { transform: scale(.97); }
+  .mcs a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .mcs .mcs-gap { color: #c2410c; font-weight: 500; }
+  @media (prefers-reduced-motion: reduce) { .mcs * { animation: none !important; transition: none !important; } }
+"""
+
+def wrap(name, css, inner, note, dark=None):
+    return (f"<!-- MajorForm case study: {note}\n     Paste into its own Squarespace Code block, with Display Source turned off. No scripts."
+            + (f"\n     Set this section's background to {dark}." if dark else "") + " -->\n"
+            f"{FONTS}\n<style>{BASE}{css}</style>\n<div class=\"mcs mcs--{name}\">{inner}</div>\n")
+
+HERO_CSS = """
+  .mcs--hero .mcs-in { display: grid; gap: 32px; }
+  @container (min-width: 900px) { .mcs--hero .mcs-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 56px; } }
+  .mcs--hero .mcs-crumbs { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--muted); }
+  .mcs--hero .mcs-crumbs a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .mcs--hero h1 { margin: 14px 0 16px; color: var(--ink); font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif; font-weight: 600;
+    font-size: clamp(38px, 5.6cqi, 66px); line-height: .96; letter-spacing: -.045em; text-transform: none; text-wrap: balance; }
+  .mcs--hero .mcs-lede { margin-bottom: 24px; font-size: 18px; }
+  .mcs--hero dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 20px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  .mcs--hero dt { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .mcs--hero dd { font-size: 15px; color: var(--ink); line-height: 1.35; }
+  /* the product floats on the client's colour, with callouts popping up in turn */
+  .mcs--hero .mcs-stage { position: relative; background: var(--bg); border-radius: 24px; min-height: 420px; display: grid; place-items: center; padding: 40px 28px; overflow: hidden; }
+  .mcs--hero .mcs-art { position: relative; width: min(56%, 260px); line-height: 0; }
+  .mcs--hero .mcs-art > img { width: 100%; height: auto; animation: mcs-float 5s ease-in-out infinite alternate; }
+  .mcs--hero .mcs-layer { position: absolute; height: auto; animation: mcs-wob 3.8s ease-in-out infinite alternate; }
+  .mcs--hero .mcs-layer:nth-of-type(2) { animation-duration: 4.4s; animation-direction: alternate-reverse; }
+  .mcs--hero .mcs-co { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; line-height: 1; font-size: 13px; font-weight: 500;
+    padding: 8px 13px; border-radius: 999px; background: var(--cb); color: var(--cf); box-shadow: 0 8px 20px -10px rgba(4, 32, 44, .55);
+    opacity: 0; animation: mcs-pop 7.8s cubic-bezier(.2, .8, .2, 1) infinite both; }
+  .mcs--hero .mcs-co::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .7; }
+  @keyframes mcs-float { from { transform: translateY(-6px) rotate(-1.5deg); } to { transform: translateY(8px) rotate(1.5deg); } }
+  @keyframes mcs-wob { from { transform: rotate(-8deg) translateY(-3px); } to { transform: rotate(8deg) translateY(4px); } }
+  @keyframes mcs-pop { 0%, 4% { opacity: 0; transform: translateY(8px) scale(.8); } 9%, 34% { opacity: 1; transform: none; } 40%, 100% { opacity: 0; transform: translateY(-6px) scale(.95); } }
+  @container (max-width: 600px) { .mcs--hero .mcs-stage { min-height: 340px; } .mcs--hero .mcs-co { font-size: 12px; } }
+  @media (prefers-reduced-motion: reduce) { .mcs--hero .mcs-co { opacity: 1; } }
+"""
+RES_CSS = """
+  .mcs--results .mcs-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .mcs--results .mcs-stat { border-radius: 10px; padding: 22px; min-height: 180px; display: grid; align-content: end; gap: 6px; background: var(--bg); color: var(--fg);
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .mcs--results .mcs-stat:hover { transform: translateY(-4px); }
+  .mcs--results .mcs-stat b { font: 600 clamp(44px, 5.4cqi, 64px)/.92 "DM Sans", sans-serif; letter-spacing: -.045em; }
+  .mcs--results .mcs-stat span { font-size: 14px; font-weight: 500; line-height: 1.3; }
+"""
+STORY_CSS = """
+  .mcs--story .mcs-challenge { display: grid; gap: 12px 48px; padding-bottom: 44px; margin-bottom: 44px; border-bottom: 1px solid var(--rule); }
+  @container (min-width: 860px) { .mcs--story .mcs-challenge { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+  .mcs--story .mcs-challenge > p { font-size: 20px; line-height: 1.45; color: var(--ink); max-width: 40ch; }
+  .mcs--story .mcs-cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+  .mcs--story .mcs-card { border-radius: 18px; background: #fff; border: 1px solid var(--rule); overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+  .mcs--story .mcs-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -20px rgba(17, 47, 44, .4); }
+  .mcs--story .mcs-card h3 { padding: 16px 20px; background: var(--c); color: var(--deep); font: 600 20px/1.1 "DM Sans", sans-serif; letter-spacing: -.02em; text-transform: none; }
+  .mcs--story .mcs-card ul { list-style: none; padding: 16px 20px 0; display: grid; gap: 10px; flex: 1; }
+  .mcs--story .mcs-card li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.4; }
+  .mcs--story .mcs-card li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+  .mcs--story .mcs-out { margin: 16px 20px 20px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 14px; font-weight: 500; color: var(--ink); }
+  .mcs.mcs--story blockquote { margin-top: 44px; padding: 32px; border-radius: 20px; background: #f4f6f8; }
+  .mcs--story blockquote p { font: 500 clamp(22px, 2.6cqi, 28px)/1.3 "DM Sans", sans-serif; color: var(--ink); letter-spacing: -.02em; }
+  .mcs--story blockquote footer { margin-top: 12px; font-size: 14px; color: var(--muted); }
+"""
+CLOSE_CSS = """
+  .mcs--close { display: grid; gap: 14px; justify-items: center; text-align: center; color: rgba(255, 255, 255, .78); }
+  .mcs--close .mcs-next { display: grid; gap: 6px; justify-items: center; width: min(100%, 760px); padding-bottom: 36px; margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, .14); text-decoration: none !important; color: inherit !important; }
+  .mcs--close .mcs-next small { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+  .mcs--close .mcs-next strong { font: 600 clamp(24px, 3cqi, 32px)/1.15 "DM Sans", sans-serif; color: #fff; letter-spacing: -.02em; }
+  .mcs--close .mcs-next span { font-size: 14px; border-bottom: 1px solid rgba(255, 255, 255, .35); }
+  .mcs--close .mcs-next:hover span { color: #fff; border-color: #fff; }
+  .mcs--close .mcs-h2 { color: #fff; }
+  .mcs--close .mcs-h2 em { font-style: normal; color: var(--mint); }
+  .mcs--close .mcs-btn { background: var(--mint); border-color: var(--mint); color: var(--deep) !important; }
+  .mcs--close .mcs-btn:hover { background: #fff; border-color: #fff; }
+  .mcs--close .mcs-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+  .mcs--close .mcs-pills p { width: 100%; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+  .mcs--close .mcs-pills a { border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; padding: 8px 14px; color: #fff !important; text-decoration: none !important; font-size: 14px;
+    transition: background .3s, color .3s, border-color .3s; }
+  .mcs--close .mcs-pills a:hover { background: var(--mint); border-color: var(--mint); color: var(--deep) !important; }
+"""
+FG = {MINT: NAVY, TEAL: "#ffffff", POME: "#ffffff", DEEP: "#ffffff"}
+
+def render(key, preview=False):
+    d = CASES[key]; g = Gaps(preview); url = f"{SITE}/our-work/{d['slug']}"
+    facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v) if g.ok(v, 'Fact: ' + k) else g.ph(k.lower())}</dd></div>"
+                    for k, v in d["facts"] if v is not None or preview or g.ok(v, 'Fact: ' + k))
+    a = d["art"]
+    layers = "".join(f'<img class="mcs-layer" src="{img(f)}" alt="" style="left:{x}%;top:{y}%;width:{w}%">' for f, x, y, w in a["layers"])
+    cc = [(DEEP, "#fff"), (POME, "#fff"), ("#fff", NAVY)]
+    cos = "".join(f'<span class="mcs-co" aria-hidden="true" style="left:{x}%;top:{y}%;--cb:{cc[i][0]};--cf:{cc[i][1]};animation-delay:{i * 2.6}s">{e(t)}</span>'
+                  for i, (t, x, y) in enumerate(d["callouts"]))
+    hero = (f'<div class="mcs-in"><div><nav class="mcs-crumbs" aria-label="Breadcrumb"><a href="{SITE}/">Home</a><span aria-hidden="true">/</span><a href="{SITE}/our-work">Our work</a>'
+            f'<span aria-hidden="true">/</span><span>{e(d["client"])}</span></nav><h1>{e(d["h1"])}</h1><p class="mcs-lede">{e(d["intro"])}</p><dl>{facts}</dl></div>'
+            f'<div class="mcs-stage" style="--bg:{d["brand_colour"]}"><div class="mcs-art"><img src="{img(a["base"])}" alt="{e(a["alt"])}">{layers}{cos}</div></div></div>')
+    stats = ""
+    for v, l, c in d["results"]:
+        if g.ok(v, "Result: " + l): stats += f'<div class="mcs-stat" style="--bg:{c};--fg:{FG[c]}"><b>{e(v)}</b><span>{e(l)}</span></div>'
+        elif preview: stats += f'<div class="mcs-stat" style="--bg:{c};--fg:{FG[c]}"><b>{g.ph("number")}</b><span>{e(l)}</span></div>'
+    results = f'<div class="mcs-top"><div><p class="mcs-eyebrow">Results</p><h2 class="mcs-h2">What the work delivered</h2></div></div><div class="mcs-grid">{stats}</div>'
+    ch = (f'<div class="mcs-challenge"><div><p class="mcs-eyebrow">The challenge</p><h2 class="mcs-h2">Where we started</h2></div><p>{e(d["challenge"])}</p></div>'
+          if g.ok(d["challenge"], "The challenge") else (f'<div class="mcs-challenge"><div><p class="mcs-eyebrow">The challenge</p><h2 class="mcs-h2">Where we started</h2></div><p>{g.ph("the challenge, in two or three sentences")}</p></div>' if preview else ""))
+    cards = ""
+    for name, c, pts, out in d["approach"]:
+        lis = "".join(f"<li>{e(p)}</li>" if g.ok(p, f"What we did on {name}") else (f"<li>{g.ph('what we did on ' + name)}</li>" if preview else "") for p in pts)
+        if not lis: continue
+        cards += f'<article class="mcs-card" style="--c:{c}"><h3>{e(name)}</h3><ul>{lis}</ul>' + (f'<p class="mcs-out">{e(out)}</p>' if out else "") + "</article>"
+    q = d["quote"]
+    quote = (f'<blockquote><p>\u201c{e(q["text"])}\u201d</p><footer>{e(q["who"])}</footer></blockquote>' if g.ok(q["text"], "Client quote")
+             else (f'<blockquote><p>{g.ph("a line from the OATSIDE team")}</p></blockquote>' if preview else ""))
+    story = (ch + f'<div class="mcs-top"><div><p class="mcs-eyebrow">What we did</p><h2 class="mcs-h2">One plan, channel by channel</h2></div>'
+             f'<p class="mcs-lede">{e(d["approach_intro"])}</p></div><div class="mcs-cards">{cards}</div>' + quote)
+    nx = d["next"]
+    pills = "".join(f'<a href="{u}">{e(n)}</a>' for n, u in d["services"])
+    close = (f'<a class="mcs-next" href="{nx[2]}"><small>Next case study</small><strong>{e(nx[1])}</strong><span>Read the {e(nx[0])} story \u2192</span></a>'
+             f'<h2 class="mcs-h2">Want results like <em>these?</em></h2><p>Tell us your goal and we\u2019ll show you how we\u2019d plan it.</p>'
+             f'<a class="mcs-btn" href="{CONTACT}">Talk to our strategists <span aria-hidden="true">&rarr;</span></a>'
+             f'<div class="mcs-pills"><p>Services in this case study</p>{pills}</div>')
+    blocks = {"hero": wrap("hero", HERO_CSS, hero, "hero with the headline, key facts and the product."),
+              "results": wrap("results", RES_CSS, results, "results."),
+              "story": wrap("story", STORY_CSS, story, "the challenge and what we did, channel by channel."),
+              "close": wrap("close", CLOSE_CSS, close, "next case study and call to action.", dark="#2a2829")}
+    return d, url, blocks, g.missing
+
+def build(key):
+    d, url, blocks, missing = render(key)
+    _, _, pblocks, _ = render(key, preview=True)
+    out = os.path.join(HERE, key); os.makedirs(out, exist_ok=True)
+    for i, (n, h) in enumerate(blocks.items()):
+        open(os.path.join(out, f"{i + 1:02d}-{n}.html"), "w").write(h)
+    results = [f"{v} {l}" for v, l, c in d["results"] if v]
+    schema = [{"@context": "https://schema.org", "@type": "Article", "@id": url + "#article", "headline": d["h1"], "description": d["seo_description"],
+               "url": url, "mainEntityOfPage": url, "about": {"@type": "Organization", "name": d["client"]},
+               "author": {"@id": SITE + "/#organization"}, "publisher": {"@id": SITE + "/#organization"}, "keywords": ", ".join(results + [s for s, _ in d["services"]])},
+              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+                  {"@type": "ListItem", "position": 2, "name": "Our work", "item": SITE + "/our-work"},
+                  {"@type": "ListItem", "position": 3, "name": d["client"], "item": url}]}]
+    probe = open(os.path.join(HERE, "..", "case-cards", "homepage-header.html")).read().split("-->", 1)[1].strip()
+    open(os.path.join(out, "header.html"), "w").write(
+        f"<!-- MajorForm {d['client']} case study header. Paste into Page Settings > Advanced > Page Header Code Injection on this page.\n"
+        "     Schema for the case study, and the script that matches block headings to your site's H2 size. -->\n"
+        '<script type="application/ld+json">\n' + json.dumps(schema, indent=2, ensure_ascii=False) + "\n</script>\n" + probe + "\n")
+    open(os.path.join(out, "page-settings.txt"), "w").write(f"URL slug:        /our-work/{d['slug']} (unchanged)\nSEO title:       {d['seo_title']}\nSEO description: {d['seo_description']}\n")
+    bands = {"close": "#2a2829"}
+    page = "".join((f"<section class='band' style='background:{bands[k]}'>{h}</section>" if k in bands else f"<div>{h}</div>") for k, h in pblocks.items())
+    open(os.path.join(out, "preview.html"), "w").write(
+        "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>" + e(d["client"]) + " case study</title>"
+        "<body style='margin:0;background:#fff;overflow-x:hidden'><main style='max-width:1180px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:80px'>"
+        + page + "</main><style>.band{margin-inline:calc(50% - 50vw);padding:80px calc(50vw - 50%)}</style>")
+    print(d["client"], "| blocks:", list(blocks), "| KB:", [len(h) // 1024 for h in blocks.values()])
+    print("  Still needed:\n    - " + "\n    - ".join(missing))
+
+if __name__ == "__main__":
+    for k in sys.argv[1:] or CASES: build(k)
