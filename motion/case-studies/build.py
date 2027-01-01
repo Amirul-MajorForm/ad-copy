@@ -235,13 +235,21 @@ HERO_CSS = """
   .mcs--hero .mcs-in > div:first-child { grid-area: txt; } .mcs--hero .mcs-in > dl { grid-area: facts; } .mcs--hero .mcs-stage { grid-area: stage; }
   /* the product panel stretches to the full height of the text beside it, so the two columns start and end together */
   @container (min-width: 900px) { .mcs--hero .mcs-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); grid-template-areas: "txt stage" "facts stage";
-    grid-template-rows: auto 1fr; align-items: start; gap: 0 56px; } .mcs--hero .mcs-in > dl { margin-top: 24px; }
+    grid-template-rows: auto 1fr; align-items: start; gap: 0 56px; } .mcs.mcs--hero .mcs-in > dl { margin-top: 32px !important; }
     .mcs--hero .mcs-stage { align-self: stretch; height: 100%; min-height: 0; } }
   .mcs--hero .mcs-crumbs { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--muted); }
   .mcs--hero .mcs-crumbs a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
   .mcs--hero h1 { margin: 14px 0 16px; color: var(--ink); font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif; font-weight: 600;
     font-size: clamp(36px, 4.8cqi, 58px); line-height: .98; letter-spacing: -.045em; text-transform: none; text-wrap: balance; }
-  .mcs--hero .mcs-lede { margin-bottom: 24px; font-size: 18px; }
+  .mcs--hero .mcs-lede { font-size: 18px; }
+  /* one spacing scale for the hero, set firmly so the site's own heading, paragraph and list margins can't change it:
+     breadcrumb 20 headline 16 intro 32 facts (24 above the first row, 20 between rows, 8 under each label) */
+  .mcs.mcs--hero .mcs-in > div:first-child > * { margin: 0 !important; }
+  .mcs.mcs--hero .mcs-in > div:first-child > h1 { margin-top: 20px !important; }
+  .mcs.mcs--hero .mcs-in > div:first-child > .mcs-lede { margin-top: 16px !important; }
+  .mcs.mcs--hero dl, .mcs.mcs--hero dt, .mcs.mcs--hero dd, .mcs.mcs--hero .mcs-pills, .mcs.mcs--hero .mcs-pills li { margin: 0 !important; }
+  .mcs.mcs--hero dl { padding-top: 24px; row-gap: 20px; }
+  .mcs.mcs--hero dt { margin-bottom: 8px !important; line-height: 1.2; }
   .mcs--hero dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 20px; padding-top: 20px; border-top: 1px solid var(--rule); }
   .mcs--hero dt { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
   .mcs--hero dd { font-size: 15px; color: var(--ink); line-height: 1.35; }
@@ -277,12 +285,12 @@ HERO_CSS = """
   @keyframes mcs-pop { 0%, 4% { opacity: 0; transform: translateY(8px) scale(.8); } 9%, 34% { opacity: 1; transform: none; } 40%, 100% { opacity: 0; transform: translateY(-6px) scale(.95); } }
   /* phones: smaller headline, a shorter product panel, and each group of pills in one row that swipes sideways */
   @container (max-width: 600px) {
-    .mcs--hero h1 { font-size: 34px; line-height: 1.02; margin: 10px 0 12px; }
+    .mcs--hero h1 { font-size: 34px; line-height: 1.02; }
     .mcs--hero .mcs-lede { font-size: 16px; margin-bottom: 0; }
     .mcs--hero .mcs-stage { min-height: 0; height: 280px; padding: 20px; border-radius: 18px; }
     .mcs--hero .mcs-art { width: min(44%, 170px); } .mcs--hero .mcs-art--stage { width: min(76%, 300px) !important; }
     .mcs--hero .mcs-co { font-size: 11px; padding: 6px 10px; }
-    .mcs--hero dl { grid-template-columns: 1fr 1fr; gap: 12px 16px; padding-top: 16px; }
+    .mcs--hero dl { grid-template-columns: 1fr 1fr; column-gap: 16px; }
     .mcs--hero dd { font-size: 14px; }
     .mcs--hero .mcs-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px;
       -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
