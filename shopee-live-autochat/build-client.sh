@@ -16,8 +16,17 @@ if [ -f "clients/$slug/frozen-at" ]; then
   rev=$(tr -d '[:space:]' < "clients/$slug/frozen-at")
   src=$(mktemp -d); out=$(cd "$out" && pwd)
   git archive "$rev" . | tar -x -C "$src"
-  "$src/build-client.sh" "$slug" "$out"
+  zip=$("$src/build-client.sh" "$slug" "$out" | tail -n 1)
   rm -rf "$src"
+  # Only the toolbar icons come from today: swap in clients/<slug>/icons, if any.
+  if [ -d "clients/$slug/icons" ]; then
+    stage=$(mktemp -d); folder=$(basename "$zip" .zip)
+    mkdir -p "$stage/$folder/icons"
+    cp clients/"$slug"/icons/icon*.png "$stage/$folder/icons/"
+    (cd "$stage" && zip -qr "$zip" "$folder/icons")
+    rm -rf "$stage"
+  fi
+  echo "$zip"
   exit 0
 fi
 
