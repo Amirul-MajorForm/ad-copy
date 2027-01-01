@@ -112,10 +112,10 @@ CASES = {
                                             "Used and tested Chinese-language creatives"], None),
     ],
     "services": [("Performance marketing", SITE + "/performance-marketing-majorform-singapore"), ("Search Ads", SITE + "/google-search-ads-agency-singapore"), ("Meta Ads", SITE + "/meta-ads-agency-singapore")],
-    "next": ("Flexar", "Driving app installs for Flexar in Singapore", SITE + "/our-work/app-install-digital-marketing-singapore-2026"),
+    "next": ("Flexar", "Driving app installs for Flexar in Singapore", SITE + "/our-work/flexar-app-install-digital-marketing-singapore-2026"),
   },
   "flexar": {
-    "slug": "app-install-digital-marketing-singapore-2026",
+    "slug": "flexar-app-install-digital-marketing-singapore-2026",
     "client": "Flexar",
     "brand_colour": "#afd472",
     "seo_title": "Flexar App Install Case Study: 34K+ Installs | MajorForm",

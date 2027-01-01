@@ -39,7 +39,7 @@ CASES = [
          u=W + "yogamovement-digital-marketing-majorform-2026", art=("img", "yoga-movement-app.webp", "bottom"),
          co=[("Brand Search", 4, 12), ("Local Search", 56, 34), ("Google Search", 4, 58)], feat=True),
     dict(b="Flexar", t="Driving app installs for Flexar in Singapore", tag="Google · TikTok", s="perf", v="34K+", l="app installs in 4 months",
-         u=W + "app-install-digital-marketing-singapore-2026", art=("img", "flexar-app.webp", "bottom"),
+         u=W + "flexar-app-install-digital-marketing-singapore-2026", art=("img", "flexar-app.webp", "bottom"),
          co=[("Google App Campaigns", 4, 14), ("TikTok App Promotion", 34, 44), ("AppsFlyer", 4, 70)], feat=True),
     dict(b="The Generation Clean", t="Brand films for The Generation Clean", tag="Video content", s="social", v=None, l="Content case study",
          u=W + "the-generation-clean-attitude-social-media-video-majorform-2026", art=("img", "attitude-shampoo.webp", "float"),

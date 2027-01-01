@@ -112,7 +112,7 @@ PAGE = {
     "results": [
         {"brand": "Flexar", "channel": "Google & TikTok", "value": "34K+", "label": "App installs across Android and iOS",
          "note": "Achieved in 4 months, with cost per install 44% below forecast.",
-         "url": None,  # no Flexar case study page yet: add its link here to show "Read the case study"
+         "url": "https://www.majorform.co/our-work/flexar-app-install-digital-marketing-singapore-2026",
          # the Flexar app's booking screen, from flexar.com.sg; cut off at the bottom so it sits on the panel's edge
          "image": "flexar-app.webp", "image_anchor": "bottom", "image_bg": "#afd472", "panel_logo": "flexar",
          "image_alt": "The Flexar car-sharing app showing nearby cars on a map",
