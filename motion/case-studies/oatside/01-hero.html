@@ -63,6 +63,10 @@
   .mcs--hero .mcs-layer--bob { animation: mcs-bob 4.4s ease-in-out infinite alternate; }
   .mcs--hero .mcs-layer--bob2 { animation: mcs-bob 5s ease-in-out infinite alternate-reverse; }
   .mcs--hero .mcs-stage--bottom { place-items: end center; padding-bottom: 0; }
+  /* a photo that fills the whole panel */
+  .mcs--hero .mcs-stage--cover { padding: 0; }
+  .mcs--hero .mcs-stage--cover .mcs-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mcs--hero .mcs-stage--cover .mcs-art > img:first-child { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; animation: none; }
   .mcs--hero .mcs-stage--bottom .mcs-art > img:first-child { animation: none; transition: transform .6s cubic-bezier(.2, .8, .2, 1); transform-origin: bottom center; }
   .mcs--hero .mcs-stage--bottom:hover .mcs-art > img:first-child { transform: translateY(-6px) scale(1.02); }
   @keyframes mcs-bob { from { transform: translateY(-6px) rotate(-1deg); } to { transform: translateY(8px) rotate(1deg); } }

@@ -144,18 +144,53 @@ CASES = {
                                     "Budget moved and campaigns optimised based on AppsFlyer data"], "\u221244% cost per install against forecast"),
     ],
     "services": [("App install ads", SITE + "/app-install-ads-agency-singapore"), ("Performance marketing", SITE + "/performance-marketing-majorform-singapore"), ("TikTok Ads", SITE + "/tiktok-ads-agency-singapore")],
+    "next": ("The Generation Clean", "Video content for every room with The Generation Clean", SITE + "/our-work/the-generation-clean-attitude-social-media-video-majorform-2026"),
+  },
+  "the-generation-clean": {
+    "slug": "the-generation-clean-attitude-social-media-video-majorform-2026",
+    "client": "The Generation Clean",
+    "brand_colour": "#e8dccb",
+    "seo_title": "The Generation Clean Video Content Case Study | MajorForm",
+    "seo_description": "How MajorForm concepted, storyboarded, shot and edited a series of videos for The Generation Clean, made for Instagram and Meta ads in Singapore.",
+    "eyebrow": "Case study",
+    "h1": "The Generation Clean: Video Content for Every Room of the Home",
+    "intro": ("How MajorForm planned, shot and edited a series of short videos showing The Generation Clean's safe, non-toxic "
+              "essentials at work around the home, for Instagram and Meta ads."),
+    "facts": [("Client", "The Generation Clean"), ("Partner since", "2026"),
+              ("Markets", ["Singapore"]),
+              ("Services", ["Video production", ("Meta Ads", SITE + "/meta-ads-agency-singapore")]),
+              ("Channels", ["Instagram", ("Meta ads", SITE + "/meta-ads-agency-singapore")])],
+    "art": {"base": "tgc-lineup.jpg", "alt": "The Generation Clean's range of home and baby essentials on a table", "cover": True, "layers": []},
+    "callouts": [("Brand film", 6, 10), ("Room by room", 58, 44), ("Meta ads", 8, 80)],
+    "results": [],
+    "videos_title": ("Six videos, room by room", "A brand film for the whole home, then one video for each part of it. Tap the speaker on any video for sound."),
+    "videos": [("tgc-brand-film", "Whole home", "Brand film"), ("tgc-all-purpose", "Kitchen and dining", "All-purpose cleaner"),
+               ("tgc-floor-cleaner", "Living room", "Floor cleaner"), ("tgc-stain-remover", "Laundry", "Stain remover"),
+               ("tgc-baby-shampoo", "Bathtime", "Baby shampoo"), ("tgc-personal-care", "Personal care", "Skin and body care")],
+    "challenge": ("The Generation Clean curates safe, non-toxic essentials for the home and family. They wanted a series of videos "
+                  "showing different products in use in different parts of the home."),
+    "approach_title": "From concept to final cut",
+    "approach_intro": "We handled the whole production, from the first idea to ads in the feed.",
+    "approach": [
+        ("Concept and storyboards", "#e8dccb", ["A series built around the rooms of the home", "A storyboard for each product in use"], None),
+        ("Shoot and edit", "#c9d4c0", ["Each product filmed in the room it's made for", "Edited in 9:16 for Instagram and Meta"], None),
+        ("Instagram and Meta ads", "#d9c3b0", ["Posted on The Generation Clean's Instagram", "Run as Meta ads"], None),
+    ],
+    "close_html": '<h2 class="mcs-h2">Want content like <em>this?</em></h2><p>Tell us what you want people to see, and we\u2019ll show you how we\u2019d film it.</p>',
+    "services": [("Meta Ads", SITE + "/meta-ads-agency-singapore")],
     "next": ("OATSIDE", "Scaling e-commerce across Asia Pacific with OATSIDE", SITE + "/our-work/oatside-digital-marketing-majorform-2026"),
   },
 }
 
 _cache = {}
-def img(name):
-    if name not in _cache:
+def img(name, size=700):
+    key = (name, size)
+    if key not in _cache:
         from io import BytesIO
         from PIL import Image
-        im = Image.open(os.path.join(ASSETS, name)); im.thumbnail((700, 700)); buf = BytesIO(); im.save(buf, "WEBP", quality=85)
-        _cache[name] = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
-    return _cache[name]
+        im = Image.open(os.path.join(ASSETS, name)); im.thumbnail((size, size)); buf = BytesIO(); im.save(buf, "WEBP", quality=85 if size > 400 else 72)
+        _cache[key] = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+    return _cache[key]
 
 def count_attrs(v):
     """Split a figure like +30% or 18x+ into the number and the text around it, for the count-up in the page header."""
@@ -273,6 +308,11 @@ HERO_CSS = """
   .mcs--hero .mcs-layer--bob { animation: mcs-bob 4.4s ease-in-out infinite alternate; }
   .mcs--hero .mcs-layer--bob2 { animation: mcs-bob 5s ease-in-out infinite alternate-reverse; }
   .mcs--hero .mcs-stage--bottom { place-items: end center; padding-bottom: 0; }
+  /* a photo that fills the whole panel */
+  .mcs--hero .mcs-stage--cover { padding: 0; }
+  .mcs--hero .mcs-stage--cover .mcs-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mcs--hero .mcs-stage--cover .mcs-art > img:first-child { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; animation: none; }
+  @container (max-width: 600px) { .mcs--hero .mcs-stage--cover { height: 360px; } }
   .mcs--hero .mcs-stage--bottom .mcs-art > img:first-child { animation: none; transition: transform .6s cubic-bezier(.2, .8, .2, 1); transform-origin: bottom center; }
   .mcs--hero .mcs-stage--bottom:hover .mcs-art > img:first-child { transform: translateY(-6px) scale(1.02); }
   @keyframes mcs-bob { from { transform: translateY(-6px) rotate(-1deg); } to { transform: translateY(8px) rotate(1deg); } }
@@ -309,6 +349,57 @@ RES_CSS = """
   .mcs--results .mcs-stat span { font-size: 14px; font-weight: 500; line-height: 1.3; }
   .mcs.mcs--results .mcs-note { margin-top: 12px; font-size: 13.5px; line-height: 1.45; color: var(--muted); max-width: 80ch; }
 """
+SND_SVG = ('<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+           '<path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="mcs-off" d="m16 9 5 6m0-6-5 6"/><path class="mcs-on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>')
+
+VID_CSS = """
+  .mcs--videos .mcs-reel { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; margin-right: calc(-1 * var(--edge, 0px));
+    scrollbar-width: thin; scrollbar-color: var(--rule) transparent; -webkit-overflow-scrolling: touch; }
+  /* about five and a half videos show on desktop, so the last one peeks in and says "swipe" */
+  .mcs--videos .mcs-vid { flex: 0 0 calc((100% - 5 * 14px) / 5.4); min-width: 150px; margin: 0; scroll-snap-align: start; }
+  @container (max-width: 600px) { .mcs--videos .mcs-vid { flex-basis: 62%; } }
+  .mcs--videos .mcs-ph { position: relative; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #e9e4dc; }
+  .mcs--videos video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .mcs--videos .mcs-chip { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .92);
+    color: var(--ink); font-size: 12px; font-weight: 500; line-height: 1.3; pointer-events: none; }
+  /* a small sound button; its tap area is larger than it looks */
+  .mcs.mcs--videos .mcs-snd { position: absolute; right: 8px; bottom: 8px; width: 26px; height: 26px; padding: 0; margin: 0; border: 0; border-radius: 50%;
+    display: grid; place-items: center; background: rgba(4, 32, 44, .5); color: #fff; cursor: pointer; backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px); transition: background .2s, transform .2s; }
+  .mcs.mcs--videos .mcs-snd[hidden] { display: none; }
+  .mcs--videos .mcs-snd::before { content: ""; position: absolute; inset: -9px; }
+  .mcs--videos .mcs-snd:hover { background: rgba(4, 32, 44, .8); transform: scale(1.08); }
+  .mcs--videos .mcs-snd:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .mcs--videos .mcs-snd .mcs-on, .mcs--videos .mcs-snd[aria-pressed="true"] .mcs-off { display: none; }
+  .mcs--videos .mcs-snd[aria-pressed="true"] .mcs-on { display: inline; }
+  .mcs--videos figcaption { margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--ink); }
+"""
+
+VIDEO_JS = """<script>
+/* Case study videos: each plays silently while it is on screen and pauses when it leaves. The small button turns on sound for one video at a time.
+   Without this script, or for visitors who turn off motion, the videos keep their normal play controls. */
+(function () {
+  function run() {
+    var vs = [].slice.call(document.querySelectorAll(".mcs-vid video"));
+    if (!vs.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    vs.forEach(function (v) {
+      var b = v.parentNode.querySelector(".mcs-snd");
+      v.removeAttribute("controls"); b.hidden = false;
+      b.addEventListener("click", function () {
+        var on = v.muted;
+        vs.forEach(function (x) { x.muted = true; x.parentNode.querySelector(".mcs-snd").setAttribute("aria-pressed", "false"); });
+        if (on) { v.muted = false; v.play(); b.setAttribute("aria-pressed", "true"); }
+      });
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { var p = en.target.play(); if (p) p.catch(function () {}); } else en.target.pause(); });
+    }, { threshold: 0.6 });
+    vs.forEach(function (v) { io.observe(v); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
+</script>"""
+
 STORY_CSS = """
   .mcs--story .mcs-challenge { display: grid; gap: 12px 48px; padding-bottom: 44px; margin-bottom: 44px; border-bottom: 1px solid var(--rule); }
   @container (min-width: 860px) { .mcs--story .mcs-challenge { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
@@ -374,7 +465,7 @@ def render(key, preview=False):
                   for i, (t, x, y) in enumerate(d["callouts"]))
     hero = (f'<div class="mcs-in"><div><nav class="mcs-crumbs" aria-label="Breadcrumb"><a href="{SITE}/">Home</a><span aria-hidden="true">/</span><a href="{SITE}/our-work">Our work</a>'
             f'<span aria-hidden="true">/</span><span>{e(d["client"])}</span></nav><h1>{e(d["h1"])}</h1><p class="mcs-lede">{e(d["intro"])}</p></div><dl>{facts}</dl>'
-            f'<div class="mcs-stage{" mcs-stage--bottom" if a.get("anchor") == "bottom" else ""}" style="--bg:{d["brand_colour"]}"><div class="mcs-art{" mcs-art--stage" if a.get("stage") else ""}" style="{"width:" + a["width"] if a.get("width") else ""}"><img src="{img(a["base"])}" alt="{e(a["alt"])}">{layers}{cos}</div></div></div>')
+            f'<div class="mcs-stage{" mcs-stage--bottom" if a.get("anchor") == "bottom" else ""}{" mcs-stage--cover" if a.get("cover") else ""}" style="--bg:{d["brand_colour"]}"><div class="mcs-art{" mcs-art--stage" if a.get("stage") else ""}" style="{"width:" + a["width"] if a.get("width") else ""}"><img src="{img(a["base"])}" alt="{e(a["alt"])}">{layers}{cos}</div></div></div>')
     stats = ""
     for v, l, c in d["results"]:
         if g.ok(v, "Result: " + l): stats += f'<div class="mcs-stat" style="--bg:{c};--fg:{FG[c]}"><b{count_attrs(v)}>{e(v)}</b><span>{e(l)}</span></div>'
@@ -388,16 +479,28 @@ def render(key, preview=False):
         lis = "".join(f"<li>{e(p)}</li>" if g.ok(p, f"What we did on {name}") else (f"<li>{g.ph('what we did on ' + name)}</li>" if preview else "") for p in pts)
         if not lis: continue
         cards += f'<article class="mcs-card" style="--c:{c}"><h3>{e(name)}</h3><ul>{lis}</ul>' + (f'<div class="mcs-out">{e(out)}</div>' if out else "") + "</article>"
-    story = (ch + f'<div class="mcs-top"><div><p class="mcs-eyebrow">What we did</p><h2 class="mcs-h2">One plan, channel by channel</h2></div>'
+    story = (ch + f'<div class="mcs-top"><div><p class="mcs-eyebrow">What we did</p><h2 class="mcs-h2">{e(d.get("approach_title", "One plan, channel by channel"))}</h2></div>'
              f'<p class="mcs-lede">{e(d["approach_intro"])}</p></div><div class="mcs-cards">{cards}</div>')
     nx = d["next"]
     pills = "".join(f'<a href="{u}">{e(n)}</a>' for n, u in d["services"])
     close = (f'<a class="mcs-next" href="{nx[2]}"><small>Next case study</small><strong>{e(nx[1])}</strong><span>Read the {e(nx[0])} story \u2192</span></a>'
-             f'<h2 class="mcs-h2">Want results like <em>these?</em></h2><p>Tell us your goal and we\u2019ll show you how we\u2019d plan it.</p>'
+             + d.get("close_html", '<h2 class="mcs-h2">Want results like <em>these?</em></h2><p>Tell us your goal and we\u2019ll show you how we\u2019d plan it.</p>') +
              f'<a class="mcs-btn" href="{CONTACT}">Talk to our strategists <span aria-hidden="true">&rarr;</span></a>'
              f'<div class="mcs-pills"><p>Services in this case study</p>{pills}</div>')
+    if d.get("videos"):
+        vids = ""
+        for name, room, label in d["videos"]:
+            src = ("v/" if preview else "/s/") + name + ".mp4"
+            vids += (f'<figure class="mcs-vid"><div class="mcs-ph"><video src="{src}" poster="{img(name + ".jpg", 360)}" controls muted loop playsinline preload="none" '
+                     f'aria-label="{e(label)} video"></video><span class="mcs-chip">{e(room)}</span>'
+                     f'<button type="button" class="mcs-snd" aria-label="Sound" aria-pressed="false" hidden>{SND_SVG}</button></div><figcaption>{e(label)}</figcaption></figure>')
+        vt = d["videos_title"]
+        mid = ("videos", wrap("videos", VID_CSS, f'<div class="mcs-top"><div><p class="mcs-eyebrow">The videos</p><h2 class="mcs-h2">{e(vt[0])}</h2></div>'
+                                             f'<p class="mcs-lede">{e(vt[1])}</p></div><div class="mcs-reel">{vids}</div>', "the videos, in a row you can swipe."))
+    else:
+        mid = ("results", wrap("results", RES_CSS, results, "results."))
     blocks = {"hero": wrap("hero", HERO_CSS, hero, "hero with the headline, key facts and the product."),
-              "results": wrap("results", RES_CSS, results, "results."),
+              mid[0]: mid[1],
               "story": wrap("story", STORY_CSS, story, "the challenge and what we did, channel by channel."),
               "close": wrap("close", CLOSE_CSS, close, "next case study and call to action.", dark="#2a2829")}
     return d, url, blocks, g.missing
@@ -419,15 +522,16 @@ def build(key):
     probe = open(os.path.join(HERE, "..", "case-cards", "homepage-header.html")).read().split("-->", 1)[1].strip()
     open(os.path.join(out, "header.html"), "w").write(
         f"<!-- MajorForm {d['client']} case study header. Paste into Page Settings > Advanced > Page Header Code Injection on this page.\n"
-        "     Schema for the case study, the script that matches block headings to your site's H2 size, and the results count-up. -->\n"
-        '<script type="application/ld+json">\n' + json.dumps(schema, indent=2, ensure_ascii=False) + "\n</script>\n" + probe + "\n" + COUNT_JS + "\n")
+        "     Schema for the case study, the script that matches block headings to your site's H2 size, and "
+        + ("the video player. -->\n" if d.get("videos") else "the results count-up. -->\n")
+        + '<script type="application/ld+json">\n' + json.dumps(schema, indent=2, ensure_ascii=False) + "\n</script>\n" + probe + "\n" + (VIDEO_JS if d.get("videos") else COUNT_JS) + "\n")
     open(os.path.join(out, "page-settings.txt"), "w").write(f"URL slug:        /our-work/{d['slug']} (unchanged)\nSEO title:       {d['seo_title']}\nSEO description: {d['seo_description']}\n")
     bands = {"close": "#2a2829"}
     page = "".join((f"<section class='band' style='background:{bands[k]}'>{h}</section>" if k in bands else f"<div>{h}</div>") for k, h in pblocks.items())
     open(os.path.join(out, "preview.html"), "w").write(
         "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>" + e(d["client"]) + " case study</title>"
         "<body style='margin:0;background:#fff;overflow-x:hidden'><main style='max-width:1180px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:80px'>"
-        + page + "</main><style>.band{margin-inline:calc(50% - 50vw);padding:80px calc(50vw - 50%)}</style>" + COUNT_JS)
+        + page + "</main><style>.band{margin-inline:calc(50% - 50vw);padding:80px calc(50vw - 50%)}</style>" + (VIDEO_JS if d.get("videos") else COUNT_JS))
     print(d["client"], "| blocks:", list(blocks), "| KB:", [len(h) // 1024 for h in blocks.values()])
     print("  Still needed:\n    - " + "\n    - ".join(missing) if missing else "  Nothing missing.")
 

@@ -63,6 +63,10 @@
   .mcs--hero .mcs-layer--bob { animation: mcs-bob 4.4s ease-in-out infinite alternate; }
   .mcs--hero .mcs-layer--bob2 { animation: mcs-bob 5s ease-in-out infinite alternate-reverse; }
   .mcs--hero .mcs-stage--bottom { place-items: end center; padding-bottom: 0; }
+  /* a photo that fills the whole panel */
+  .mcs--hero .mcs-stage--cover { padding: 0; }
+  .mcs--hero .mcs-stage--cover .mcs-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mcs--hero .mcs-stage--cover .mcs-art > img:first-child { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; animation: none; }
   .mcs--hero .mcs-stage--bottom .mcs-art > img:first-child { animation: none; transition: transform .6s cubic-bezier(.2, .8, .2, 1); transform-origin: bottom center; }
   .mcs--hero .mcs-stage--bottom:hover .mcs-art > img:first-child { transform: translateY(-6px) scale(1.02); }
   @keyframes mcs-bob { from { transform: translateY(-6px) rotate(-1deg); } to { transform: translateY(8px) rotate(1deg); } }
@@ -203,7 +207,7 @@
     transition: background .3s, color .3s, border-color .3s; }
   .mcs--close .mcs-pills a:hover { background: var(--mint); border-color: var(--mint); color: var(--deep) !important; }
 </style>
-<div class="mcs mcs--close"><a class="mcs-next" href="https://www.majorform.co/our-work/oatside-digital-marketing-majorform-2026"><small>Next case study</small><strong>Scaling e-commerce across Asia Pacific with OATSIDE</strong><span>Read the OATSIDE story →</span></a><h2 class="mcs-h2">Want results like <em>these?</em></h2><p>Tell us your goal and we’ll show you how we’d plan it.</p><a class="mcs-btn" href="https://www.majorform.co/contact">Talk to our strategists <span aria-hidden="true">&rarr;</span></a><div class="mcs-pills"><p>Services in this case study</p><a href="https://www.majorform.co/app-install-ads-agency-singapore">App install ads</a><a href="https://www.majorform.co/performance-marketing-majorform-singapore">Performance marketing</a><a href="https://www.majorform.co/tiktok-ads-agency-singapore">TikTok Ads</a></div></div>
+<div class="mcs mcs--close"><a class="mcs-next" href="https://www.majorform.co/our-work/the-generation-clean-attitude-social-media-video-majorform-2026"><small>Next case study</small><strong>Video content for every room with The Generation Clean</strong><span>Read the The Generation Clean story →</span></a><h2 class="mcs-h2">Want results like <em>these?</em></h2><p>Tell us your goal and we’ll show you how we’d plan it.</p><a class="mcs-btn" href="https://www.majorform.co/contact">Talk to our strategists <span aria-hidden="true">&rarr;</span></a><div class="mcs-pills"><p>Services in this case study</p><a href="https://www.majorform.co/app-install-ads-agency-singapore">App install ads</a><a href="https://www.majorform.co/performance-marketing-majorform-singapore">Performance marketing</a><a href="https://www.majorform.co/tiktok-ads-agency-singapore">TikTok Ads</a></div></div>
 </section></main><style>.band{margin-inline:calc(50% - 50vw);padding:80px calc(50vw - 50%)}</style><script>
 /* Results tiles: each number counts up from zero the first time its tile scrolls into view. Without this script the final numbers simply show. */
 (function () {
