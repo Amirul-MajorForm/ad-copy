@@ -20,7 +20,7 @@ CASES = {
     "client": "OATSIDE",
     "brand_colour": "#f3d23c",
     "seo_title": "OATSIDE Case Study: Scaling Across APAC | MajorForm",
-    "seo_description": "How MajorForm joined up media and commerce for OATSIDE across Asia Pacific: +30% ROAS on Meta, 3x growth on Shopee and 18x+ ROAS on Amazon Japan.",
+    "seo_description": "How MajorForm joined up media and commerce for OATSIDE across Asia Pacific: +30% ROAS on Meta, 3x ROAS on Shopee and 18x+ ROAS on Amazon Japan.",
     "eyebrow": "Case study",
     "h1": "Scaling OATSIDE across APAC",
     "intro": ("As OATSIDE's digital marketing partner, we run full-funnel campaigns across APAC, from large-scale product "
@@ -31,14 +31,14 @@ CASES = {
             "layers": [("oatside-sticker-blue.webp", 79.59, 15.05, 20.41), ("oatside-sticker-green.webp", 0, 34.8, 23.47)]},
     "callouts": [("CPAS ads", -12, 8), ("Geo-targeting", 62, 56), ("Shopee audiences", -8, 84)],
     "results": [("+30%", "ROAS year on year on Meta", MINT), ("18\u00d7+", "ROAS on Amazon Japan", TEAL),
-                ("1.5K", "Amazon Japan orders in 3 months", POME), ("3×", "Growth on Shopee", DEEP)],
+                ("1.5K", "Amazon Japan orders in 3 months", POME), ("3×", "ROAS on Shopee", DEEP)],
     "challenge": ("OATSIDE's media and commerce strategy was disjointed: ads and marketplace sales were planned separately, "
                   "so spend on one channel wasn't helping the other."),
     "approach_intro": "Each channel has its own job in the funnel, and each is judged on sales rather than clicks.",
     "approach": [
         ("Meta", MINT, ["CPAS ads that link Meta campaigns to OATSIDE's Shopee store", "Geo-targeting by market"], "+30% ROAS year on year"),
         ("Shopee", "#f8b6ba", ["Targeting built on Shopee's first-party audiences", "Restructured campaigns",
-                               "Focus on key geographies, such as Tier 1 cities"], "3× growth on Shopee"),
+                               "Focus on key geographies, such as Tier 1 cities"], "3× ROAS on Shopee"),
         ("Amazon Japan", "#78cdd0", ["Automatically targeted Sponsored Products campaigns for two OATSIDE listings",
                                      "Analysis of the Japanese search terms that led to orders"], "18\u00d7+ ROAS from 1.5K orders in 3 months"),
     ],
