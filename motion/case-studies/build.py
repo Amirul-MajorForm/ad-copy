@@ -184,14 +184,16 @@ STORY_CSS = """
   @container (min-width: 860px) { .mcs--story .mcs-challenge { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
   .mcs--story .mcs-challenge > p { font-size: 17px; line-height: 1.45; max-width: 46ch; text-wrap: pretty; }
   .mcs--story .mcs-cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
-  .mcs--story .mcs-card { border-radius: 18px; background: #fff; border: 1px solid var(--rule); overflow: hidden; display: flex; flex-direction: column;
+  .mcs--story .mcs-card { border-radius: 18px; background: #fff; border: 1px solid var(--rule); overflow: hidden; display: flex; flex-direction: column; padding-bottom: 20px;
     transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
   .mcs--story .mcs-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -20px rgba(17, 47, 44, .4); }
   .mcs--story .mcs-card h3 { padding: 16px 20px; background: var(--c); color: var(--deep); font: 600 20px/1.1 "DM Sans", sans-serif; letter-spacing: -.02em; text-transform: none; }
-  .mcs--story .mcs-card ul { list-style: none; padding: 16px 20px 0; display: grid; gap: 10px; flex: 1; }
+  .mcs.mcs--story .mcs-card ul { list-style: none; margin: 0; padding: 16px 20px 0; display: grid; gap: 10px; align-content: start; flex: 1; }
+  .mcs.mcs--story .mcs-card li { margin: 0; }
   .mcs--story .mcs-card li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.4; }
   .mcs--story .mcs-card li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
-  .mcs--story .mcs-out { margin: 16px 20px 20px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 14px; font-weight: 500; color: var(--ink); }
+  /* the result line: a div (not a paragraph) so the site's paragraph spacing can't push it against the card edge; it sits at the same height in every card */
+  .mcs.mcs--story .mcs-out { margin: 18px 20px 0; padding: 12px 0 0; border-top: 1px solid var(--rule); font-size: 14px; font-weight: 500; line-height: 1.3; color: var(--ink); }
   .mcs.mcs--story blockquote { margin-top: 44px; padding: 32px; border-radius: 20px; background: #f4f6f8; }
   .mcs--story blockquote p { font: 500 clamp(22px, 2.6cqi, 28px)/1.3 "DM Sans", sans-serif; color: var(--ink); letter-spacing: -.02em; }
   .mcs--story blockquote footer { margin-top: 12px; font-size: 14px; color: var(--muted); }
@@ -246,7 +248,7 @@ def render(key, preview=False):
     for name, c, pts, out in d["approach"]:
         lis = "".join(f"<li>{e(p)}</li>" if g.ok(p, f"What we did on {name}") else (f"<li>{g.ph('what we did on ' + name)}</li>" if preview else "") for p in pts)
         if not lis: continue
-        cards += f'<article class="mcs-card" style="--c:{c}"><h3>{e(name)}</h3><ul>{lis}</ul>' + (f'<p class="mcs-out">{e(out)}</p>' if out else "") + "</article>"
+        cards += f'<article class="mcs-card" style="--c:{c}"><h3>{e(name)}</h3><ul>{lis}</ul>' + (f'<div class="mcs-out">{e(out)}</div>' if out else "") + "</article>"
     story = (ch + f'<div class="mcs-top"><div><p class="mcs-eyebrow">What we did</p><h2 class="mcs-h2">One plan, channel by channel</h2></div>'
              f'<p class="mcs-lede">{e(d["approach_intro"])}</p></div><div class="mcs-cards">{cards}</div>')
     nx = d["next"]
