@@ -34,13 +34,15 @@ CASES = {
             "layers": [("oatside-sticker-blue.webp", 79.59, 15.05, 20.41), ("oatside-sticker-green.webp", 0, 34.8, 23.47)]},
     "callouts": [("CPAS ads", -12, 8), ("Geo-targeting", 62, 56), ("Shopee audiences", -8, 84)],
     "results": [("3\u00d7", "ROAS on Shopee", DEEP), ("+30%", "ROAS year on year on Google", MINT), ("18\u00d7+", "ROAS on Amazon Japan", TEAL)],
-    "challenge": ("OATSIDE's media and commerce strategy was disjointed: ads and marketplace sales were planned separately, "
-                  "so spend on one channel wasn't helping the other."),
+    "challenge": ("OATSIDE worked with local agencies and enablers in multiple markets, which led to a decentralised strategy with no "
+                  "regional headquarters view of e-commerce performance. They needed a partner to oversee optimisation within and across "
+                  "platforms to drive aggressive growth targets."),
     "approach_intro": "Each channel has its own job in the funnel, and each is judged on sales rather than clicks.",
     "approach": [
         ("Shopee CPAS campaign", "#f8b6ba", ["Targeting built on Shopee's first-party audiences", "Restructured campaigns to focus on Meta best practices",
                                              "Focus on key geographies, such as Tier 1 cities"], "3\u00d7 ROAS on Shopee"),
-        ("Google", MINT, ["Combination of Search and manual Shopping campaigns", "Focus on the brand and complementary products"], "+30% ROAS year on year"),
+        ("Google", MINT, ["Combination of Search and manual Shopping campaigns", "Focus on the brand and complementary products",
+                          "Cleanup of sitelinks and ad copy to follow best practices"], "+30% ROAS year on year"),
         ("Amazon Japan", "#78cdd0", ["Combination of Sponsored Products and Sponsored Display campaigns",
                                      "Automatically targeted Sponsored Products campaigns for two OATSIDE listings",
                                      "Analysis of the Japanese search terms that led to orders"], "18\u00d7+ ROAS on Amazon Japan"),
@@ -139,7 +141,7 @@ RES_CSS = """
 STORY_CSS = """
   .mcs--story .mcs-challenge { display: grid; gap: 12px 48px; padding-bottom: 44px; margin-bottom: 44px; border-bottom: 1px solid var(--rule); }
   @container (min-width: 860px) { .mcs--story .mcs-challenge { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
-  .mcs--story .mcs-challenge > p { font-size: 20px; line-height: 1.45; color: var(--ink); max-width: 40ch; }
+  .mcs--story .mcs-challenge > p { font-size: 17px; line-height: 1.45; max-width: 46ch; text-wrap: pretty; }
   .mcs--story .mcs-cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
   .mcs--story .mcs-card { border-radius: 18px; background: #fff; border: 1px solid var(--rule); overflow: hidden; display: flex; flex-direction: column;
     transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
