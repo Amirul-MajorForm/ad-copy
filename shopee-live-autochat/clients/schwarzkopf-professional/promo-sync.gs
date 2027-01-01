@@ -11,7 +11,9 @@
  * Inside a block, lines under "Mid Month:" or "Payday:", or under a heading that says
  * "PAYDAY ONLY" or "MID MONTH ONLY", go only to that sale. Sales already over are left
  * alone. A sale row is the same sale when it has the same dates, or the same name and
- * overlapping dates. The plugin then reads the sales sheet as usual.
+ * overlapping dates. Upcoming sale rows that the promo sheet doesn't list are removed
+ * (rows that have started, the Everyday row and EXAMPLE rows stay). The plugin then
+ * reads the sales sheet as usual.
  *
  * Extra messages: lines this script writes are remembered in a note on that cell and
  * replaced on each run; lines the team adds themselves are kept.
@@ -314,8 +316,21 @@ function writeSales(sheet, result) {
     if (C.check >= 0 && r >= 2 && !sheet.getRange(r + 1, C.check + 1).getFormula())
       sheet.getRange(r, C.check + 1).copyTo(sheet.getRange(r + 1, C.check + 1));
   }
+  // Upcoming sale rows the promo sheet doesn't list are removed, so the plugin never
+  // posts a sale the promo sheet doesn't have. Rows that have started, the Everyday
+  // row and EXAMPLE rows stay. Skipped while any dates in the promo sheet can't be read.
+  const removed = [];
+  if (!result.notes.some((n) => /couldn't read the dates/.test(n))) {
+    const nowKey = Utilities.formatDate(new Date(), sheetTz, 'yyyy-MM-dd HH:mm');
+    for (let i = 1; i < data.length; i++)
+      if (!used.has(i) && keys[i][0] && keys[i][0] > nowKey && !/^example/i.test(String(data[i][C.name]))) {
+        extraRows.push(i);
+        removed.push(`${data[i][C.name]} ${keys[i][0].slice(0, 10)}`);
+      }
+  }
   extraRows.sort((a, b) => b - a).forEach((i) => sheet.deleteRow(i + 1));   // bottom-up
-  sheet.getRange(1, C.auto + 1).setNote(result.notes.length ? `${stamp}: ${result.notes.join('; ')}` : '');
+  const headerNotes = [...result.notes, ...(removed.length ? [`removed rows not in the promo sheet: ${removed.join(', ')}`] : [])];
+  sheet.getRange(1, C.auto + 1).setNote(headerNotes.length ? `${stamp}: ${headerNotes.join('; ')}` : '');
 }
 
 // ---- Helpers (no Google services: also tested outside Apps Script) ----------
