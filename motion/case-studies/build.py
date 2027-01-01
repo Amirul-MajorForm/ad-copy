@@ -132,14 +132,15 @@ CASES = {
     "callouts": [("Google App Campaigns", 50, 16), ("TikTok App Promotion", -14, 58), ("AppsFlyer", 60, 80)],
     "results": [("34K+", "App installs across Android and iOS", DEEP), ("\u221244%", "Cost per install against forecast", "#afd472"),
                 ("4", "Months to reach 34K+ installs", MINT)],
-    "challenge": "Build an install base for a relaunched Singapore car-sharing app while keeping acquisition costs in check.",
+    "challenge": ("BlueCarSG had rebranded as Flexar and wanted to re-engage existing users and reach incremental new users to "
+                  "download its app. While our partner, Amplify, created the content, we amplified those creatives to drive performance for Flexar."),
     "approach_intro": "Separate campaigns for each platform and each app store, with AppsFlyer deciding where the budget went.",
     "approach": [
         ("Google App Campaigns", "#afd472", ["Dedicated Android and iOS acquisition campaigns",
                                              "Ads that showed how car-sharing fits into everyday trips"], None),
-        ("TikTok App Promotion", "#f8b6ba", ["Dedicated Android and iOS acquisition campaigns",
+        ("TikTok App Promotion", MINT, ["Dedicated Android and iOS acquisition campaigns",
                                              "Testing ads built around everyday trips"], None),
-        ("Measurement", "#78cdd0", ["AppsFlyer as the source of truth for performance",
+        ("Measurement", "#6fbf9b", ["AppsFlyer as the source of truth for performance",
                                     "Budget moved and campaigns optimised based on AppsFlyer data"], "\u221244% cost per install against forecast"),
     ],
     "services": [("App install ads", SITE + "/app-install-ads-agency-singapore"), ("Performance marketing", SITE + "/performance-marketing-majorform-singapore"), ("TikTok Ads", SITE + "/tiktok-ads-agency-singapore")],
