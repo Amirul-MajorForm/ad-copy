@@ -1,44 +1,48 @@
 /**
- * Shiseido Professional | Shopee Live Sales: auto-update from the "SP Promo" tab of
- * the Shiseido Professional (SP) - Product Summary sheet.
+ * Shiseido Professional | Shopee Live Sales: auto-update from the "Mechanic" tab of the
+ * [SG] Henkel Group Shopee Live x MajorForm x ClickAsia sheet.
  *
- * Every hour this reads the SP Promo tab, block by block (a block starts at a row
- * whose column B says "Mechanics"), and writes:
- *  - the BAU block into the Everyday row,
- *  - a dated block (e.g. "11 Dec 6pm - 14 Dec") into a sale row for those dates,
- *  - a monthly block (e.g. "Mid-month (14th - 17th)", "Payday (24th - 30th)") into a
- *    sale row for this month and next month.
+ * Every hour this reads the Shiseido Professional part of the Mechanic tab, where each
+ * column next to "Shopee" is one campaign headed by its name and dates, e.g.
+ * "1.1 (31 Dec 8pm - 3 Jan)", "Jan Payday (24 Jan 8pm - 27 Jan)", or "BAU", and writes:
+ *  - the BAU column into the Everyday row,
+ *  - each dated column into a sale row for those dates (campaigns already over are
+ *    left alone).
  * A sale row is the same sale when it has the same dates, or the same name and
- * overlapping dates (so a Payday row for 24-27 Dec becomes 24-30 Dec). The plugin
- * then reads the sales sheet as usual.
+ * overlapping dates. Upcoming sale rows that the Mechanic tab doesn't list are removed
+ * (rows that have started, the Everyday row and EXAMPLE rows stay). The plugin then
+ * reads the sales sheet as usual.
+ *
+ * Only the Shiseido Professional offer cells of the Mechanic tab are read: no other tab,
+ * and no hidden rows (the team hides rows that aren't in use).
  *
  * Extra messages: lines this script writes are remembered in a note on that cell and
  * replaced on each run; lines the team adds themselves are kept.
  *
  * Setup (once): in the sales sheet, Extensions > Apps Script, paste this file over the
- * empty Code.gs, save, pick "setup" in the function list, click Run and allow access.
+ * old code, save, pick "setup" in the function list, click Run and allow access.
  * After that it runs by itself every hour. To update straight away, use the sheet's
  * "Live Sales" menu > Update from promo sheet now.
  *
- * What the team keeps the same in the SP Promo tab:
- *  - "Mechanics" in column B of each block's first row;
- *  - the period in column A: dates ("11 Dec 6pm - 14 Dec"), monthly days in brackets
- *    ("Payday (24th - 30th)"), or "BAU";
- *  - the labels in column B (Live Flash, Live vouchers, Live Gift with Purchase (GWP),
- *    Live Spend & Win, Exclusive sets, Storewide Promotion) and the details in column C;
- *  - in Storewide Promotion, a "Vouchers:" list and a "GWP:" list, with
- *    "Any purchase get ..." / "Min spend $X get ..." lines.
- * Column D (host notes) is not read. Anything it can't read is listed in the sales
- * sheet's "Auto source" column.
+ * What the team keeps the same in the Mechanic tab:
+ *  - a "Shiseido Professional" cell, with "Shopee" below it and one column per campaign
+ *    to its right, each headed "Name (dates)" or "BAU";
+ *  - the labels in that column (Live Flash, Store Vouchers, Live Vouchers, Store GwP,
+ *    Live GwP, Live Spend and Wins, Heroes to push (Bundles), Other promo, ...);
+ *  - the next brand's name cell ends the Shiseido part.
+ * Anything it can't read is listed in the sales sheet's "Auto source" column.
  */
 
-const PROMO_SHEET_ID = '1p6-2zrbccTS6jvVDBfIpv4s0jVwt-5p9S8WfekLTVSw';
-const PROMO_TAB = 'SP Promo';
+const PROMO_SHEET_ID = '1ITlmxMSIbLvDR0s-Kh3tfHwlqESKGi5-e9pv6Dga9ec';
+const PROMO_TAB = 'Mechanic';
+const BRAND = 'Shiseido Professional';
+const PLATFORM = 'Shopee';
 const SALES_SHEET_ID = '1fFNZJTmtRWPHiuDYAXWD83tKJEZ9ll_uW2wn9T3JTVU';
 const AUTO_HEADER = 'Auto source';
 const AUTO_MARK = 'Auto: promo sheet';
 const MAX_CHARS = 150;      // Shopee comment limit
-const CELL_ROOM = 120;      // longest fact cell that still fits its message template
+// Longest text per cell that still fits its message (the sales sheet's Check column).
+const ROOM = { voucher: 100, gift: 130, gifttiers: 130, storewide: 125 };
 
 function onOpen() {
   SpreadsheetApp.getUi()
@@ -58,106 +62,102 @@ function setup() {
 function updateNow() {
   const promo = SpreadsheetApp.openById(PROMO_SHEET_ID).getSheetByName(PROMO_TAB);
   if (!promo) throw new Error(`No "${PROMO_TAB}" tab in the promo sheet.`);
-  const result = readPromo(promo.getDataRange().getDisplayValues(), new Date());
+  const grid = promo.getDataRange().getDisplayValues();
+  const hidden = grid.map((_, r) => promo.isRowHiddenByUser(r + 1));
+  const result = readPromo(grid, hidden, new Date());
   writeSales(SpreadsheetApp.openById(SALES_SHEET_ID).getSheets()[0], result);
 }
 
-// ---- Reading the SP Promo tab -----------------------------------------------
+// ---- Reading the Mechanic tab -----------------------------------------------
 
-/** grid: 2D array of cell text. Returns { everyday, sales: [{name,start,end,col}], notes }. */
-function readPromo(grid, now) {
+/** grid: 2D array of cell text; hidden: which rows are hidden. Returns { everyday, sales: [{name,start,end,col}], notes }. */
+function readPromo(grid, hidden, now) {
   const notes = [];
-  const heads = [];
-  grid.forEach((row, r) => { if (/^\s*mechanics\s*$/i.test(row[1] || '')) heads.push(r); });
-  if (!heads.length) throw new Error('No "Mechanics" rows in the SP Promo tab.');
+  // The brand cell, then the "Shopee" cell below it: labels sit under "Shopee", and
+  // each column to its right, up to the first empty header, is one campaign.
+  let br = -1, lc = -1;
+  grid.forEach((row, r) => row.forEach((v, c) => { if (br < 0 && norm(v) === norm(BRAND)) { br = r; lc = c; } }));
+  if (br < 0) throw new Error(`No "${BRAND}" cell in the ${PROMO_TAB} tab.`);
+  let pr = br + 1;
+  while (pr < grid.length && norm(grid[pr][lc]) !== norm(PLATFORM)) pr++;
+  if (pr >= grid.length) throw new Error(`No "${PLATFORM}" cell under "${BRAND}" in the ${PROMO_TAB} tab.`);
+  // The Shiseido part ends where the next brand starts: a label with "Shopee" under it.
+  let bottom = pr + 1;
+  while (bottom < grid.length && !(bottom + 1 < grid.length && norm(grid[bottom + 1][lc]) === norm(PLATFORM))) bottom++;
+
   let everyday = null;
   const sales = [];
-  heads.forEach((top, i) => {
-    const bottom = i + 1 < heads.length ? heads[i + 1] : grid.length;
-    const col = readBlock(grid, top + 1, bottom);
-    // The block's period: the first text in column A below its "Mechanics" row.
-    let period = '';
-    for (let r = top + 1; r < bottom && !period; r++) period = (grid[r][0] || '').trim();
-    if (!period) period = (grid[top][0] || '').trim();
-    if (/^bau\b/i.test(period)) { everyday = col; return; }
-    for (const line of period.split(/\r?\n/).map((l) => l.replace(/^[\s\-–•*]+/, '').trim()).filter(Boolean)) {
-      const kind = line.split('(')[0].trim();
-      const inBrackets = (line.match(/\(([^)]*)\)/) || [])[1];
-      const ranges = [];
-      if (inBrackets && !/[a-z]{3}/i.test(inBrackets.replace(/st|nd|rd|th|am|pm/gi, ''))) {
-        // Days without a month: this month and next month.
-        for (const m of [now.getMonth(), now.getMonth() + 1]) {
-          const r = parseDateRange(`${inBrackets} ${MONTHS[m % 12]}`, now);
-          if (r) ranges.push(r);
-        }
-      } else {
-        const r = parseDateRange(inBrackets || line, now);
-        if (r) ranges.push(r);
-      }
-      if (!ranges.length) { notes.push(`couldn't read the dates "${line}"`); continue; }
-      for (const r of ranges) {
-        if (r.end < now) continue;          // already over
-        sales.push({ name: saleName(inBrackets ? kind : '', r.start, r.end), start: r.start, end: r.end, col });
-      }
-    }
-  });
+  for (let c = lc + 1; c < grid[pr].length && String(grid[pr][c]).trim(); c++) {
+    const head = String(grid[pr][c]).replace(/\s+/g, ' ').trim();
+    const col = readColumn(grid, hidden, pr + 1, bottom, lc, c);
+    if (/^bau\b/i.test(head)) { everyday = col; continue; }
+    const kind = head.split('(')[0].trim();
+    const inBrackets = (head.match(/\(([^)]*)\)/) || [])[1];
+    const r = parseDateRange(inBrackets || head, now);
+    if (!r) { notes.push(`couldn't read the dates "${head}"`); continue; }
+    if (r.end < now) continue;            // already over
+    sales.push({ name: saleName(inBrackets ? kind : '', r.start, r.end), start: r.start, end: r.end, col });
+  }
   return { everyday, sales, notes };
 }
 
-/** One block (rows from..to) -> facts and extra messages for the plugin. */
-function readBlock(grid, from, to) {
+/** One campaign column (rows from..to, labels in labelCol) -> facts and extra messages. */
+function readColumn(grid, hidden, from, to, labelCol, c) {
   const facts = { voucher: '', winspend: '', winprize: '', gift: '', gifttiers: '', storewide: '' };
   const extra = [];
   const notes = [];
   const tiers = [];          // { amount, text }
-  let flash = '';
+  let flash = '', label = '';
   for (let r = from; r < to; r++) {
-    const label = (grid[r][1] || '').trim().toLowerCase();
-    const lines = cleanLines(grid[r][2] || '');
+    if (hidden[r]) continue;
+    label = String(grid[r][labelCol] || '').trim().toLowerCase() || label;   // merged label cells
+    const lines = cleanLines(grid[r][c] || '');
     if (!label || !lines.length) continue;
     if (/live\s*flash/.test(label)) flash = lines.join(' + ');
     else if (/live\s*voucher/.test(label)) facts.voucher = lines.join(' + ');
+    else if (/store\s*voucher|storewide\s*(discount|voucher)/.test(label)) readVouchers(lines, facts, extra);
     else if (/spend\s*(&|and)\s*win/.test(label)) readSpendWin(lines, facts, notes);
     else if (/live.*(gwp|gift)/.test(label)) readGifts(lines, facts, tiers, extra, ', live exclusive', notes);
-    else if (/exclusive\s*set|bundle/.test(label)) extra.push(...pack('✨ Exclusive sets: ', lines.map(setItem), '!'));
-    else if (/storewide|store\s*promo/.test(label)) readStorewide(lines, facts, tiers, extra, notes);
     else if (/gwp|gift/.test(label)) readGifts(lines, facts, tiers, extra, '', notes);
-    else notes.push(`skipped row "${grid[r][1].trim()}" (unknown label)`);
+    else if (/hero.*bundle|bundle/.test(label)) extra.push(...pack('✨ Sets to grab: ', lines.map(setItem), '!'));
+    else if (/hero/.test(label)) extra.push(...pack("🔥 Today's picks: ", lines.map(setItem), '!'));
+    else if (/other\s*promo|buy\s*more|flexi|exclusive\s*deal/.test(label)) extra.push(...pack('✨ ', lines, ' ✨'));
+    else if (/giveaway/.test(label)) continue;
+    else notes.push(`skipped row "${String(grid[r][labelCol]).trim() || label}" (unknown label)`);
   }
   if (flash) facts.voucher = facts.voucher ? `${facts.voucher} + ${flash}` : flash;
   // Spend tiers: as many as fit in Gift tiers, the rest as extra messages.
   tiers.sort((a, b) => a.amount - b.amount);
   const fit = [];
   for (const t of tiers) {
-    if ([...fit, t.text].join('. ').length <= CELL_ROOM) fit.push(t.text);
+    if ([...fit, t.text].join('. ').length <= ROOM.gifttiers) fit.push(t.text);
     else extra.push(...pack('🎁 MORE GIFTS: ', [t.text], ', while stocks last!'));
   }
   facts.gifttiers = fit.join('. ');
   return { facts, extra, notes };
 }
 
-/** "Storewide Promotion": a Vouchers list, then GWP lists (with a Timetic part). */
-function readStorewide(lines, facts, tiers, extra, notes) {
-  let section = '';
-  const vouchers = [], gifts = [];
+/** Store vouchers: as many as fit in the Storewide vouchers cell, the rest as extra messages. */
+function readVouchers(lines, facts, extra) {
+  let vouchers = [];
   for (const line of lines) {
-    if (/^vouchers?\s*:?$/i.test(line)) { section = 'v'; continue; }
-    if (/^(store\s*)?gwp\s*:?$/i.test(line)) { section = 'g'; continue; }
-    if (section === 'v') {
-      // A voucher for a set window, "(11 Dec 8pm - 12 Dec 2am)": left out once the window is over.
-      const when = (line.match(/\(([^)]*\d[^)]*(?:-|–|to)[^)]*)\)/) || [])[1];
-      const range = when && parseDateRange(when, new Date());
-      if (range && range.end < new Date()) continue;
-      vouchers.push(tidyVoucher(line));
-    }
-    else gifts.push(line);
+    // A voucher for a set window, "(10 Nov 8pm - 11 Nov 2am)": left out once the window is over.
+    const when = (line.match(/\(([^)]*\d[^)]*(?:-|–|to)[^)]*)\)/) || [])[1];
+    const range = when && parseDateRange(when, new Date());
+    if (range && range.end < new Date()) continue;
+    vouchers.push(tidyVoucher(line.replace(/\s*\([^)]*\d[^)]*(?:-|–|to)[^)]*\)/, '')));
   }
-  // As many as fit in the Storewide vouchers cell (125 characters), the rest as extra messages.
+  // "$5 off $30 for new buyers" + "$5 off $30 for followers" -> one voucher.
+  const nb = vouchers.findIndex((v) => / for new buyers$/.test(v));
+  const fo = vouchers.findIndex((v) => / for followers$/.test(v));
+  if (nb >= 0 && fo >= 0 && vouchers[nb].replace(/ for new buyers$/, '') === vouchers[fo].replace(/ for followers$/, '')) {
+    vouchers[nb] = vouchers[nb] + ' & followers';
+    vouchers = vouchers.filter((_, i) => i !== fo);
+  }
   const fit = [];
-  while (vouchers.length && [...fit, vouchers[0]].join(', ').length <= 125) fit.push(vouchers.shift());
+  while (vouchers.length && [...fit, vouchers[0]].join(', ').length <= ROOM.storewide) fit.push(vouchers.shift());
   facts.storewide = fit.join(', ');
   if (vouchers.length) extra.push(...pack('🛍️ MORE STOREWIDE VOUCHERS: ', vouchers, ''));
-  readGifts(gifts, facts, tiers, extra, '', notes);
 }
 
 /**
@@ -167,20 +167,20 @@ function readStorewide(lines, facts, tiers, extra, notes) {
  * naming a range ("Timetic Range") starts gifts for that range only.
  */
 function readGifts(lines, facts, tiers, extra, suffix, notes) {
-  let limit = '', range = '';
+  let limit = '', range = '', limitLeft = false, limitTier = '';
   const rangeGifts = [];
   for (let line of lines) {
     line = line.replace(/^\d+[.)]\s*/, '');
     const any = /^any\s+purchase/i.test(line) || /no min(imum)? spend/i.test(line);
     const min = line.match(/min(imum)?\.?\s*spend\s*(of\s*)?\$\s?(\d+)/i);
     if (!any && !min) {
-      if (/first\s+\d+\s+orders?/i.test(line)) limit = line.replace(/\s*starting\s*/i, ' ').replace(/\s+/g, ' ').trim();
+      if (/first\s+\d+\s+orders?/i.test(line)) { limit = line.replace(/\s*starting\s*/i, ' ').replace(/[:\s]+$/, '').replace(/\s+/g, ' ').trim(); limitLeft = true; }
       else if (/\brange\b/i.test(line)) range = line.replace(/\s*range\s*$/i, '').trim();
       else if (!/while\s+stocks?\s+lasts?/i.test(line)) notes.push(`skipped gift line "${line}"`);
       continue;
     }
     const worth = (line.match(/worth\s*\$\s?([\d.]+)/i) || [])[1];
-    let item = line.replace(/^(any\s+purchase|min(imum)?\.?\s*spend\s*(of\s*)?\$\s?\d+(\s+on\s+\w+)?)\s*[-–:]?\s*/i, '')
+    let item = line.replace(/^(any\s+purchase|no\s+min(imum)?\s+spend|min(imum)?\.?\s*spend\s*(of\s*)?\$\s?\d+(\s+on\s+\w+)?)\s*[-–:]?\s*/i, '')
       .replace(/^(get|free)\s+/i, '').replace(/^free\s+/i, '').replace(/^1\s*pcs?\s+/i, '')
       .replace(/\s*[-–]?\s*\(?worth\s*\$\s?[\d.]+\)?/i, '').replace(/\s*\(?while stocks? lasts?\)?/i, '')
       .replace(/\s+with\s+no\s+min(imum)?\s+spend/i, '').replace(/\s+-\s*$/, '').trim();
@@ -189,14 +189,16 @@ function readGifts(lines, facts, tiers, extra, suffix, notes) {
       rangeGifts.push(any ? `any ${range} purchase gets ${item}` : `spend $${min[3]} on ${range} gets ${item}`);
     } else if (any) {
       const text = `${item} with any purchase${limit ? `, ${limit.charAt(0).toLowerCase()}${limit.slice(1)}` : ''}${suffix}`;
-      if (!facts.gift) facts.gift = text;
+      if (!facts.gift && text.length <= ROOM.gift) facts.gift = text;
       else extra.push(...pack('🎁 FREE GIFT: ', [text], ', while stocks last!'));
     } else {
       tiers.push({ amount: Number(min[3]), text: `Spend $${min[3]}: ${item}${suffix}` });
+      if (limitLeft) limitTier = limit;     // "First 50 orders" over the spend tiers below it
     }
-    limit = '';
+    if (!limitTier) { limit = ''; limitLeft = false; }
   }
   if (rangeGifts.length) extra.push(...pack(`🎁 ${range} gifts: `, rangeGifts, '!'));
+  if (limitTier) extra.push(`🎁 Our spend gifts are for the ${limitTier.toLowerCase()} only, so check out early!`);
 }
 
 /** "Spend $80 during live & comment order ID / ... to win Sublimic X (purple range) worth $14". */
@@ -283,8 +285,21 @@ function writeSales(sheet, result) {
     if (C.check >= 0 && r >= 2 && !sheet.getRange(r + 1, C.check + 1).getFormula())
       sheet.getRange(r, C.check + 1).copyTo(sheet.getRange(r + 1, C.check + 1));
   }
+  // Upcoming sale rows the promo sheet doesn't list are removed, so the plugin never
+  // posts a sale the promo sheet doesn't have. Rows that have started, the Everyday
+  // row and EXAMPLE rows stay. Skipped while any dates in the promo sheet can't be read.
+  const removed = [];
+  if (!result.notes.some((n) => /couldn't read the dates/.test(n))) {
+    const nowKey = Utilities.formatDate(new Date(), sheetTz, 'yyyy-MM-dd HH:mm');
+    for (let i = 1; i < data.length; i++)
+      if (!used.has(i) && keys[i][0] && keys[i][0] > nowKey && !/^example/i.test(String(data[i][C.name]))) {
+        extraRows.push(i);
+        removed.push(`${data[i][C.name]} ${keys[i][0].slice(0, 10)}`);
+      }
+  }
   extraRows.sort((a, b) => b - a).forEach((i) => sheet.deleteRow(i + 1));   // bottom-up
-  sheet.getRange(1, C.auto + 1).setNote(result.notes.length ? `${stamp}: ${result.notes.join('; ')}` : '');
+  const headerNotes = [...result.notes, ...(removed.length ? [`removed rows not in the promo sheet: ${removed.join(', ')}`] : [])];
+  sheet.getRange(1, C.auto + 1).setNote(headerNotes.length ? `${stamp}: ${headerNotes.join('; ')}` : '');
 }
 
 // ---- Helpers (no Google services: also tested outside Apps Script) ----------
@@ -337,12 +352,13 @@ function cleanLines(text) {
   return String(text).replace(/[\u2060\u200b]/g, '').split(/\r?\n/)
     .map((l) => l.replace(/^[\s\-–•*]+/, '')
       .replace(/\s*\((?=[^)]*\b(collect|only starts|rmb|remember|shout)\b)[^)]*\)/gi, '').trim())
-    .filter((l) => l && !/^(n\/?a|-)$/i.test(l) && !/^\([^)]*\)$/.test(l));
+    .map((l) => l.replace(/^\d+(?:[.)]\s*|\s+)(?=[A-Za-z])/, '').trim())  // "1. ", "2)", "5 " list numbers, not "12% off"
+    .filter((l) => l && !/^(n\/?a|-|\d+[.)]?)$/i.test(l) && !/^\([^)]*\)$/.test(l) && !/^https?:\/\//i.test(l));
 }
 
 /** "11% off min spend $90 capped $10" -> "11% off min spend $90 (capped $10)"; buyer/follower labels in words. */
 function tidyVoucher(s) {
-  return s.replace(/,?\s*capped\s+(\$\d+)/i, ' (capped $1)')
+  return s.replace(/(\$\d+)\s+MS\b/, '$1').replace(/,?\s*capped\s+(\$\d+)/i, ' (capped $1)')
     .replace(/\s*-\s*always on\s*$/i, '')
     .replace(/\s*\(new buyer voucher\)/i, ' for new buyers')
     .replace(/\s*\(follower voucher\)/i, ' for followers')
@@ -351,7 +367,7 @@ function tidyVoucher(s) {
 
 /** "Sublimic" as the brand writes it. */
 function brand(s) {
-  return s.replace(/\bsublimic\b/gi, 'SUBLIMIC').replace(/\s+/g, ' ').trim();
+  return s.replace(/\bsublimic\b/gi, 'SUBLIMIC').replace(/\btimetic\b/gi, 'TIMETIC').replace(/\s+/g, ' ').trim();
 }
 
 /** Items into as few chat messages as fit, each "prefix item, item, ...suffix". */
