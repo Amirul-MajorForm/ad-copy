@@ -19,19 +19,22 @@ CASES = {
     "slug": "oatside-digital-marketing-majorform-2026",
     "client": "OATSIDE",
     "brand_colour": "#f3d23c",
-    "seo_title": "OATSIDE Case Study: Scaling Across APAC | MajorForm",
+    "seo_title": "OATSIDE E-commerce Case Study: Asia Pacific | MajorForm",
     "seo_description": "How MajorForm joined up media and commerce for OATSIDE across Asia Pacific: +30% ROAS on Meta, 3x ROAS on Shopee and 18x+ ROAS on Amazon Japan.",
     "eyebrow": "Case study",
-    "h1": "Scaling OATSIDE across APAC",
-    "intro": ("As OATSIDE's digital marketing partner, we run full-funnel campaigns across APAC, from large-scale product "
-              "launches to always-on e-commerce campaigns on Meta, Shopee and Amazon."),
-    "facts": [("Client", "OATSIDE"), ("Markets", "Asia Pacific: Singapore, Philippines, Malaysia, Indonesia, Thailand, Vietnam, South Korea and Japan"), ("Services", "Performance marketing, media consultancy"),
-              ("Channels", "Meta, Shopee, Amazon Japan"), ("Partner since", "2025")],
+    "h1": "OATSIDE: Scaling E-commerce Across Asia Pacific",
+    "intro": ("How MajorForm joined up OATSIDE's media and marketplace strategy across eight Asia Pacific markets, "
+              "lifting return on ad spend on Meta, Shopee and Amazon Japan."),
+    # a list shows as pills; (name, url) pills link to that page
+    "facts": [("Client", "OATSIDE"), ("Partner since", "2025"),
+              ("Markets", ["Singapore", "Philippines", "Malaysia", "Indonesia", "Thailand", "Vietnam", "South Korea", "Japan"]),
+              ("Services", [("Performance marketing", SITE + "/performance-marketing-majorform-singapore"), ("Media consultancy", None)]),
+              ("Channels", [("Meta", SITE + "/meta-ads-agency-singapore"), ("Shopee", None), ("Amazon Japan", SITE + "/amazon-ads-agency-singapore")])],
     "art": {"base": "oatside-barista-pack.webp", "alt": "OATSIDE Barista Blend oat milk",
             "layers": [("oatside-sticker-blue.webp", 79.59, 15.05, 20.41), ("oatside-sticker-green.webp", 0, 34.8, 23.47)]},
     "callouts": [("CPAS ads", -12, 8), ("Geo-targeting", 62, 56), ("Shopee audiences", -8, 84)],
     "results": [("+30%", "ROAS year on year on Meta", MINT), ("18\u00d7+", "ROAS on Amazon Japan", TEAL),
-                ("1.5K", "Amazon Japan orders in 3 months", POME), ("3×", "ROAS on Shopee", DEEP)],
+                ("3×", "ROAS on Shopee", DEEP)],
     "challenge": ("OATSIDE's media and commerce strategy was disjointed: ads and marketplace sales were planned separately, "
                   "so spend on one channel wasn't helping the other."),
     "approach_intro": "Each channel has its own job in the funnel, and each is judged on sales rather than clicks.",
@@ -40,9 +43,8 @@ CASES = {
         ("Shopee", "#f8b6ba", ["Targeting built on Shopee's first-party audiences", "Restructured campaigns",
                                "Focus on key geographies, such as Tier 1 cities"], "3× ROAS on Shopee"),
         ("Amazon Japan", "#78cdd0", ["Automatically targeted Sponsored Products campaigns for two OATSIDE listings",
-                                     "Analysis of the Japanese search terms that led to orders"], "18\u00d7+ ROAS from 1.5K orders in 3 months"),
+                                     "Analysis of the Japanese search terms that led to orders"], "18\u00d7+ ROAS on Amazon Japan"),
     ],
-    "quote": {"text": None, "who": None},
     "services": [("Performance marketing", SITE + "/performance-marketing-majorform-singapore"), ("Meta Ads", SITE + "/meta-ads-agency-singapore"),
                  ("Amazon Ads", SITE + "/amazon-ads-agency-singapore")],
     "next": ("Blackmores", "Driving ROI on TikTok Shop with Blackmores", SITE + "/our-work/blackmores-tiktok-livestreaming-majorform-2026"),
@@ -102,6 +104,14 @@ HERO_CSS = """
   .mcs--hero dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 20px; padding-top: 20px; border-top: 1px solid var(--rule); }
   .mcs--hero dt { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
   .mcs--hero dd { font-size: 15px; color: var(--ink); line-height: 1.35; }
+  .mcs--hero .mcs-wide { grid-column: 1 / -1; }
+  .mcs--hero .mcs-pills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .mcs--hero .mcs-pills span, .mcs--hero .mcs-pills a { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px; font-size: 13.5px; line-height: 1.1;
+    border: 1px solid var(--rule); color: var(--ink); background: #fff; text-decoration: none !important; }
+  .mcs--hero .mcs-pills a { border-color: rgba(17, 47, 44, .35); background: color-mix(in srgb, var(--mint) 22%, #fff); transition: background .25s, border-color .25s; }
+  .mcs--hero .mcs-pills a span { padding: 0; border: 0; background: none; font-size: 12px; transition: transform .25s; }
+  .mcs--hero .mcs-pills a:hover, .mcs--hero .mcs-pills a:focus-visible { background: var(--mint); border-color: var(--mint); }
+  .mcs--hero .mcs-pills a:hover span { transform: translateX(3px); }
   /* the product floats on the client's colour, with callouts popping up in turn */
   .mcs--hero .mcs-stage { position: relative; background: var(--bg); border-radius: 24px; min-height: 420px; display: grid; place-items: center; padding: 40px 28px; overflow: hidden; }
   .mcs--hero .mcs-art { position: relative; width: min(56%, 260px); line-height: 0; }
@@ -165,8 +175,15 @@ FG = {MINT: NAVY, TEAL: "#ffffff", POME: "#ffffff", DEEP: "#ffffff"}
 
 def render(key, preview=False):
     d = CASES[key]; g = Gaps(preview); url = f"{SITE}/our-work/{d['slug']}"
-    facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v) if g.ok(v, 'Fact: ' + k) else g.ph(k.lower())}</dd></div>"
-                    for k, v in d["facts"] if v is not None or preview or g.ok(v, 'Fact: ' + k))
+    def pill(x):
+        n, u = x if isinstance(x, tuple) else (x, None)
+        return (f'<li><a href="{e(u)}">{e(n)}<span aria-hidden="true"> \u2192</span></a></li>' if u else f'<li><span>{e(n)}</span></li>')
+    facts = ""
+    for k, v in d["facts"]:
+        if isinstance(v, list):
+            facts += f'<div class="mcs-wide"><dt>{e(k)}</dt><dd><ul class="mcs-pills">{"".join(pill(x) for x in v)}</ul></dd></div>'
+        elif g.ok(v, "Fact: " + k) or preview:
+            facts += f"<div><dt>{e(k)}</dt><dd>{e(v) if v else g.ph(k.lower())}</dd></div>"
     a = d["art"]
     layers = "".join(f'<img class="mcs-layer" src="{img(f)}" alt="" style="left:{x}%;top:{y}%;width:{w}%">' for f, x, y, w in a["layers"])
     cc = [(DEEP, "#fff"), (POME, "#fff"), ("#fff", NAVY)]
@@ -187,11 +204,8 @@ def render(key, preview=False):
         lis = "".join(f"<li>{e(p)}</li>" if g.ok(p, f"What we did on {name}") else (f"<li>{g.ph('what we did on ' + name)}</li>" if preview else "") for p in pts)
         if not lis: continue
         cards += f'<article class="mcs-card" style="--c:{c}"><h3>{e(name)}</h3><ul>{lis}</ul>' + (f'<p class="mcs-out">{e(out)}</p>' if out else "") + "</article>"
-    q = d["quote"]
-    quote = (f'<blockquote><p>\u201c{e(q["text"])}\u201d</p><footer>{e(q["who"])}</footer></blockquote>' if g.ok(q["text"], "Client quote")
-             else (f'<blockquote><p>{g.ph("a line from the OATSIDE team")}</p></blockquote>' if preview else ""))
     story = (ch + f'<div class="mcs-top"><div><p class="mcs-eyebrow">What we did</p><h2 class="mcs-h2">One plan, channel by channel</h2></div>'
-             f'<p class="mcs-lede">{e(d["approach_intro"])}</p></div><div class="mcs-cards">{cards}</div>' + quote)
+             f'<p class="mcs-lede">{e(d["approach_intro"])}</p></div><div class="mcs-cards">{cards}</div>')
     nx = d["next"]
     pills = "".join(f'<a href="{u}">{e(n)}</a>' for n, u in d["services"])
     close = (f'<a class="mcs-next" href="{nx[2]}"><small>Next case study</small><strong>{e(nx[1])}</strong><span>Read the {e(nx[0])} story \u2192</span></a>'
@@ -231,7 +245,7 @@ def build(key):
         "<body style='margin:0;background:#fff;overflow-x:hidden'><main style='max-width:1180px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:80px'>"
         + page + "</main><style>.band{margin-inline:calc(50% - 50vw);padding:80px calc(50vw - 50%)}</style>")
     print(d["client"], "| blocks:", list(blocks), "| KB:", [len(h) // 1024 for h in blocks.values()])
-    print("  Still needed:\n    - " + "\n    - ".join(missing))
+    print("  Still needed:\n    - " + "\n    - ".join(missing) if missing else "  Nothing missing.")
 
 if __name__ == "__main__":
     for k in sys.argv[1:] or CASES: build(k)
