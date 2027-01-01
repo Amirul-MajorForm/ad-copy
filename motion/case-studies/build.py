@@ -51,6 +51,34 @@ CASES = {
                  ("Amazon Ads", SITE + "/amazon-ads-agency-singapore")],
     "next": ("Blackmores", "Driving ROI on TikTok Shop with Blackmores", SITE + "/our-work/blackmores-tiktok-livestreaming-majorform-2026"),
   },
+  "blackmores": {
+    "slug": "blackmores-tiktok-livestreaming-majorform-2026",
+    "client": "Blackmores",
+    "brand_colour": "#f8b6ba",
+    "seo_title": "Blackmores TikTok Shop Case Study: +30% ROI | MajorForm",
+    "seo_description": "How MajorForm scaled affiliate creative and focused TikTok GMV Max on key SKUs, lifting Blackmores' ROI on TikTok Shop by 30%.",
+    "eyebrow": "Case study",
+    "h1": "Blackmores: Driving ROI on TikTok Shop",
+    "intro": ("How MajorForm scaled creative through affiliate content and focused TikTok GMV Max on key SKUs, "
+              "lifting Blackmores' return on investment on TikTok Shop."),
+    "facts": [("Client", "Blackmores"), ("Partner since", None),
+              ("Markets", None),
+              ("Services", [("Performance marketing", SITE + "/performance-marketing-majorform-singapore"), ("Social commerce", None)]),
+              ("Channels", [("TikTok Shop", SITE + "/tiktok-ads-agency-singapore")])],
+    "art": {"base": "blackmores-stage.png", "alt": "Blackmores Fish Oil 1000 and Omega Mini", "stage": True, "width": "min(92%, 420px)",
+            "layers": [("blackmores-omega-mini.webp", 14, 26, 30, "bob2", 1), ("blackmores-fish-oil.webp", 40, 3, 40, "bob", 2)]},
+    "callouts": [("GMV Max", 2, 14), ("ROI optimisation", 58, 66), ("Creative scaling", 0, 84)],
+    "results": [("+30%", "ROI from TikTok GMV Max", POME), (None, "A second result", MINT), (None, "A third result", DEEP)],
+    "challenge": "Inefficient spend and creative fatigue were wasting Blackmores' ad budget and keeping return on investment on TikTok Shop low.",
+    "approach_intro": "Fresher creative at scale, and budget focused where it earns the most.",
+    "approach": [
+        ("TikTok GMV Max", "#f8b6ba", ["ROI-focused GMV Max campaigns on Blackmores' key SKUs", None], "+30% ROI from GMV Max"),
+        ("Affiliate creative", MINT, ["Creative scaled through affiliate content to beat creative fatigue", None], None),
+        ("Livestreaming", "#78cdd0", [None], None),
+    ],
+    "services": [("Performance marketing", SITE + "/performance-marketing-majorform-singapore"), ("TikTok Ads", SITE + "/tiktok-ads-agency-singapore")],
+    "next": ("Yoga Movement", "Turning searches into class-pack sales for Yoga Movement", SITE + "/our-work/yogamovement-digital-marketing-majorform-2026"),
+  },
 }
 
 _cache = {}
@@ -159,8 +187,14 @@ HERO_CSS = """
   .mcs--hero .mcs-stage { position: relative; background: var(--bg); border-radius: 24px; min-height: 420px; display: grid; place-items: center; padding: 40px 28px; overflow: hidden; }
   .mcs--hero .mcs-art { position: relative; width: min(60%, 300px); line-height: 0; }
   .mcs--hero .mcs-art > img { width: 100%; height: auto; animation: mcs-float 5s ease-in-out infinite alternate; }
-  .mcs--hero .mcs-layer { position: absolute; height: auto; animation: mcs-wob 3.8s ease-in-out infinite alternate; }
-  .mcs--hero .mcs-layer:nth-of-type(2) { animation-duration: 4.4s; animation-direction: alternate-reverse; }
+  .mcs--hero .mcs-layer { position: absolute; height: auto; }
+  .mcs--hero .mcs-layer--wob { animation: mcs-wob 3.8s ease-in-out infinite alternate; }
+  .mcs--hero .mcs-layer--wob:nth-of-type(2) { animation-duration: 4.4s; animation-direction: alternate-reverse; }
+  /* products set on an empty canvas bob gently instead of wobbling */
+  .mcs--hero .mcs-art--stage > img:first-child { opacity: 0; animation: none; }
+  .mcs--hero .mcs-layer--bob { animation: mcs-bob 4.4s ease-in-out infinite alternate; }
+  .mcs--hero .mcs-layer--bob2 { animation: mcs-bob 5s ease-in-out infinite alternate-reverse; }
+  @keyframes mcs-bob { from { transform: translateY(-6px) rotate(-1deg); } to { transform: translateY(8px) rotate(1deg); } }
   .mcs--hero .mcs-co { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; line-height: 1; font-size: 13px; font-weight: 500;
     padding: 8px 13px; border-radius: 999px; background: var(--cb); color: var(--cf); box-shadow: 0 8px 20px -10px rgba(4, 32, 44, .55);
     opacity: 0; animation: mcs-pop 7.8s cubic-bezier(.2, .8, .2, 1) infinite both; }
@@ -230,13 +264,14 @@ def render(key, preview=False):
         elif g.ok(v, "Fact: " + k) or preview:
             facts += f"<div><dt>{e(k)}</dt><dd>{e(v) if v else g.ph(k.lower())}</dd></div>"
     a = d["art"]
-    layers = "".join(f'<img class="mcs-layer" src="{img(f)}" alt="" style="left:{x}%;top:{y}%;width:{w}%">' for f, x, y, w in a["layers"])
+    layers = "".join(f'<img class="mcs-layer mcs-layer--{L[4] if len(L) > 4 else "wob"}" src="{img(L[0])}" alt="" style="left:{L[1]}%;top:{L[2]}%;width:{L[3]}%'
+                     + (f';z-index:{L[5]}' if len(L) > 5 else "") + '">' for L in a["layers"])
     cc = [(DEEP, "#fff"), (POME, "#fff"), ("#fff", NAVY)]
     cos = "".join(f'<span class="mcs-co" aria-hidden="true" style="left:{x}%;top:{y}%;--cb:{cc[i][0]};--cf:{cc[i][1]};animation-delay:{i * 2.6}s">{e(t)}</span>'
                   for i, (t, x, y) in enumerate(d["callouts"]))
     hero = (f'<div class="mcs-in"><div><nav class="mcs-crumbs" aria-label="Breadcrumb"><a href="{SITE}/">Home</a><span aria-hidden="true">/</span><a href="{SITE}/our-work">Our work</a>'
             f'<span aria-hidden="true">/</span><span>{e(d["client"])}</span></nav><h1>{e(d["h1"])}</h1><p class="mcs-lede">{e(d["intro"])}</p><dl>{facts}</dl></div>'
-            f'<div class="mcs-stage" style="--bg:{d["brand_colour"]}"><div class="mcs-art"><img src="{img(a["base"])}" alt="{e(a["alt"])}">{layers}{cos}</div></div></div>')
+            f'<div class="mcs-stage" style="--bg:{d["brand_colour"]}"><div class="mcs-art{" mcs-art--stage" if a.get("stage") else ""}" style="{"width:" + a["width"] if a.get("width") else ""}"><img src="{img(a["base"])}" alt="{e(a["alt"])}">{layers}{cos}</div></div></div>')
     stats = ""
     for v, l, c in d["results"]:
         if g.ok(v, "Result: " + l): stats += f'<div class="mcs-stat" style="--bg:{c};--fg:{FG[c]}"><b{count_attrs(v)}>{e(v)}</b><span>{e(l)}</span></div>'

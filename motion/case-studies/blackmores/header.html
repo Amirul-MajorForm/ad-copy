@@ -1,0 +1,95 @@
+<!-- MajorForm Blackmores case study header. Paste into Page Settings > Advanced > Page Header Code Injection on this page.
+     Schema for the case study, the script that matches block headings to your site's H2 size, and the results count-up. -->
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://www.majorform.co/our-work/blackmores-tiktok-livestreaming-majorform-2026#article",
+    "headline": "Blackmores: Driving ROI on TikTok Shop",
+    "description": "How MajorForm scaled affiliate creative and focused TikTok GMV Max on key SKUs, lifting Blackmores' ROI on TikTok Shop by 30%.",
+    "url": "https://www.majorform.co/our-work/blackmores-tiktok-livestreaming-majorform-2026",
+    "mainEntityOfPage": "https://www.majorform.co/our-work/blackmores-tiktok-livestreaming-majorform-2026",
+    "about": {
+      "@type": "Organization",
+      "name": "Blackmores"
+    },
+    "author": {
+      "@id": "https://www.majorform.co/#organization"
+    },
+    "publisher": {
+      "@id": "https://www.majorform.co/#organization"
+    },
+    "keywords": "+30% ROI from TikTok GMV Max, Performance marketing, TikTok Ads"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.majorform.co/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Our work",
+        "item": "https://www.majorform.co/our-work"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Blackmores",
+        "item": "https://www.majorform.co/our-work/blackmores-tiktok-livestreaming-majorform-2026"
+      }
+    ]
+  }
+]
+</script>
+<script>
+(function () {
+  if (window.mfCaseH2) return; window.mfCaseH2 = true;
+  function measure() {
+    var host = document.querySelector(".sqs-block-content"); if (!host) return;
+    var probe = document.createElement("div"); probe.className = "sqs-html-content"; probe.style.cssText = "position:absolute;visibility:hidden;left:-9999px";
+    probe.innerHTML = "<h2>Ag</h2>"; host.appendChild(probe);
+    var cs = getComputedStyle(probe.firstChild), root = document.documentElement.style;
+    root.setProperty("--mf-h2", cs.fontSize); root.setProperty("--mf-h2-font", cs.fontFamily);
+    root.setProperty("--mf-h2-weight", cs.fontWeight); root.setProperty("--mf-h2-ls", cs.letterSpacing === "normal" ? "0" : cs.letterSpacing);
+    probe.remove();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", measure); else measure();
+  window.addEventListener("resize", measure);
+})();
+</script>
+<script>
+/* Results tiles: each number counts up from zero the first time its tile scrolls into view. Without this script the final numbers simply show. */
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  function run() {
+    var els = [].slice.call(document.querySelectorAll(".mcs-stat b[data-n]"));
+    if (!els.length) return;
+    function show(el, x) { el.textContent = el.dataset.pre + x.toFixed(+el.dataset.d) + el.dataset.suf; }
+    els.forEach(function (el) { show(el, 0); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, to = parseFloat(el.dataset.n), delay = els.indexOf(el) * 150, dur = 1400;
+        setTimeout(function () {
+          var t0 = performance.now();
+          (function tick(now) {
+            var k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+            show(el, to * ease);
+            if (k < 1) requestAnimationFrame(tick);
+          })(t0);
+        }, delay);
+      });
+    }, { threshold: 0.5 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
+</script>
