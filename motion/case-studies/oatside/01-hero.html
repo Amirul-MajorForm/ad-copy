@@ -21,11 +21,13 @@
   @media (prefers-reduced-motion: reduce) { .mcs * { animation: none !important; transition: none !important; } }
 
   .mcs--hero .mcs-in { display: grid; gap: 32px; }
-  @container (min-width: 900px) { .mcs--hero .mcs-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 56px; } }
+  /* the product panel stretches to the full height of the text beside it, so the two columns start and end together */
+  @container (min-width: 900px) { .mcs--hero .mcs-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: stretch; gap: 56px; }
+    .mcs--hero .mcs-stage { height: 100%; min-height: 0; } }
   .mcs--hero .mcs-crumbs { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--muted); }
   .mcs--hero .mcs-crumbs a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
   .mcs--hero h1 { margin: 14px 0 16px; color: var(--ink); font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif; font-weight: 600;
-    font-size: clamp(38px, 5.6cqi, 66px); line-height: .96; letter-spacing: -.045em; text-transform: none; text-wrap: balance; }
+    font-size: clamp(36px, 4.8cqi, 58px); line-height: .98; letter-spacing: -.045em; text-transform: none; text-wrap: balance; }
   .mcs--hero .mcs-lede { margin-bottom: 24px; font-size: 18px; }
   .mcs--hero dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 20px; padding-top: 20px; border-top: 1px solid var(--rule); }
   .mcs--hero dt { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
@@ -40,7 +42,7 @@
   .mcs--hero .mcs-pills a:hover span { transform: translateX(3px); }
   /* the product floats on the client's colour, with callouts popping up in turn */
   .mcs--hero .mcs-stage { position: relative; background: var(--bg); border-radius: 24px; min-height: 420px; display: grid; place-items: center; padding: 40px 28px; overflow: hidden; }
-  .mcs--hero .mcs-art { position: relative; width: min(56%, 260px); line-height: 0; }
+  .mcs--hero .mcs-art { position: relative; width: min(60%, 300px); line-height: 0; }
   .mcs--hero .mcs-art > img { width: 100%; height: auto; animation: mcs-float 5s ease-in-out infinite alternate; }
   .mcs--hero .mcs-layer { position: absolute; height: auto; animation: mcs-wob 3.8s ease-in-out infinite alternate; }
   .mcs--hero .mcs-layer:nth-of-type(2) { animation-duration: 4.4s; animation-direction: alternate-reverse; }
