@@ -149,7 +149,7 @@ CASES = {
   "the-generation-clean": {
     "slug": "the-generation-clean-attitude-social-media-video-majorform-2026",
     "client": "The Generation Clean",
-    "brand_colour": "#e8dccb",
+    "brand_colour": "#9c9ea3",
     "seo_title": "The Generation Clean Video Content Case Study | MajorForm",
     "seo_description": "How MajorForm concepted, storyboarded, shot and edited a series of videos for The Generation Clean, made for Instagram and Meta ads in Singapore.",
     "eyebrow": "Case study",
@@ -160,8 +160,8 @@ CASES = {
               ("Markets", ["Singapore"]),
               ("Services", ["Video production", ("Meta Ads", SITE + "/meta-ads-agency-singapore")]),
               ("Channels", ["Instagram", ("Meta ads", SITE + "/meta-ads-agency-singapore")])],
-    "art": {"base": "tgc-lineup.jpg", "alt": "The Generation Clean's range of home and baby essentials on a table", "cover": True, "layers": []},
-    "callouts": [("Brand film", 6, 10), ("Room by room", 58, 44), ("Meta ads", 8, 80)],
+    "art": {"base": "tgc-hero.jpg", "alt": "Laundry detergent, dishwashing liquid and all-purpose cleaner from The Generation Clean's range", "cover": True, "layers": []},
+    "callouts": [("Brand film", 6, 8), ("Room by room", 60, 22), ("Meta ads", 6, 60)],
     "results": [],
     "videos_title": ("Six videos, room by room", "A brand film for the whole home, then one video for each part of it. Tap the speaker on any video for sound."),
     "videos": [("tgc-brand-film", "Whole home", "Brand film"), ("tgc-all-purpose", "Kitchen and dining", "All-purpose cleaner"),
@@ -311,7 +311,7 @@ HERO_CSS = """
   /* a photo that fills the whole panel */
   .mcs--hero .mcs-stage--cover { padding: 0; }
   .mcs--hero .mcs-stage--cover .mcs-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .mcs--hero .mcs-stage--cover .mcs-art > img:first-child { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; animation: none; }
+  .mcs--hero .mcs-stage--cover .mcs-art > img:first-child { width: 100%; height: 100%; object-fit: cover; object-position: center; animation: none; }
   @container (max-width: 600px) { .mcs--hero .mcs-stage--cover { height: 360px; } }
   .mcs--hero .mcs-stage--bottom .mcs-art > img:first-child { animation: none; transition: transform .6s cubic-bezier(.2, .8, .2, 1); transform-origin: bottom center; }
   .mcs--hero .mcs-stage--bottom:hover .mcs-art > img:first-child { transform: translateY(-6px) scale(1.02); }
