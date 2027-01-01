@@ -62,6 +62,45 @@ def img(name):
         _cache[name] = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
     return _cache[name]
 
+def count_attrs(v):
+    """Split a figure like +30% or 18x+ into the number and the text around it, for the count-up in the page header."""
+    import re
+    m = re.match(r"^(\D*?)(\d+(?:\.\d+)?)(.*)$", v)
+    if not m: return ""
+    pre, num, suf = m.groups()
+    dec = len(num.split(".")[1]) if "." in num else 0
+    return f' data-n="{num}" data-d="{dec}" data-pre="{e(pre)}" data-suf="{e(suf)}"'
+
+COUNT_JS = """<script>
+/* Results tiles: each number counts up from zero the first time its tile scrolls into view. Without this script the final numbers simply show. */
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  function run() {
+    var els = [].slice.call(document.querySelectorAll(".mcs-stat b[data-n]"));
+    if (!els.length) return;
+    function show(el, x) { el.textContent = el.dataset.pre + x.toFixed(+el.dataset.d) + el.dataset.suf; }
+    els.forEach(function (el) { show(el, 0); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, to = parseFloat(el.dataset.n), delay = els.indexOf(el) * 150, dur = 1400;
+        setTimeout(function () {
+          var t0 = performance.now();
+          (function tick(now) {
+            var k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+            show(el, to * ease);
+            if (k < 1) requestAnimationFrame(tick);
+          })(t0);
+        }, delay);
+      });
+    }, { threshold: 0.5 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
+</script>"""
+
 class Gaps:
     def __init__(self, preview): self.preview, self.missing = preview, []
     def ok(self, v, what):
@@ -198,7 +237,7 @@ def render(key, preview=False):
             f'<div class="mcs-stage" style="--bg:{d["brand_colour"]}"><div class="mcs-art"><img src="{img(a["base"])}" alt="{e(a["alt"])}">{layers}{cos}</div></div></div>')
     stats = ""
     for v, l, c in d["results"]:
-        if g.ok(v, "Result: " + l): stats += f'<div class="mcs-stat" style="--bg:{c};--fg:{FG[c]}"><b>{e(v)}</b><span>{e(l)}</span></div>'
+        if g.ok(v, "Result: " + l): stats += f'<div class="mcs-stat" style="--bg:{c};--fg:{FG[c]}"><b{count_attrs(v)}>{e(v)}</b><span>{e(l)}</span></div>'
         elif preview: stats += f'<div class="mcs-stat" style="--bg:{c};--fg:{FG[c]}"><b>{g.ph("number")}</b><span>{e(l)}</span></div>'
     results = f'<div class="mcs-top"><div><p class="mcs-eyebrow">Results</p><h2 class="mcs-h2">What the work delivered</h2></div></div><div class="mcs-grid">{stats}</div>'
     ch = (f'<div class="mcs-challenge"><div><p class="mcs-eyebrow">The challenge</p><h2 class="mcs-h2">Where we started</h2></div><p>{e(d["challenge"])}</p></div>'
@@ -239,15 +278,15 @@ def build(key):
     probe = open(os.path.join(HERE, "..", "case-cards", "homepage-header.html")).read().split("-->", 1)[1].strip()
     open(os.path.join(out, "header.html"), "w").write(
         f"<!-- MajorForm {d['client']} case study header. Paste into Page Settings > Advanced > Page Header Code Injection on this page.\n"
-        "     Schema for the case study, and the script that matches block headings to your site's H2 size. -->\n"
-        '<script type="application/ld+json">\n' + json.dumps(schema, indent=2, ensure_ascii=False) + "\n</script>\n" + probe + "\n")
+        "     Schema for the case study, the script that matches block headings to your site's H2 size, and the results count-up. -->\n"
+        '<script type="application/ld+json">\n' + json.dumps(schema, indent=2, ensure_ascii=False) + "\n</script>\n" + probe + "\n" + COUNT_JS + "\n")
     open(os.path.join(out, "page-settings.txt"), "w").write(f"URL slug:        /our-work/{d['slug']} (unchanged)\nSEO title:       {d['seo_title']}\nSEO description: {d['seo_description']}\n")
     bands = {"close": "#2a2829"}
     page = "".join((f"<section class='band' style='background:{bands[k]}'>{h}</section>" if k in bands else f"<div>{h}</div>") for k, h in pblocks.items())
     open(os.path.join(out, "preview.html"), "w").write(
         "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>" + e(d["client"]) + " case study</title>"
         "<body style='margin:0;background:#fff;overflow-x:hidden'><main style='max-width:1180px;margin:0 auto;padding:40px clamp(16px,4vw,40px) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:80px'>"
-        + page + "</main><style>.band{margin-inline:calc(50% - 50vw);padding:80px calc(50vw - 50%)}</style>")
+        + page + "</main><style>.band{margin-inline:calc(50% - 50vw);padding:80px calc(50vw - 50%)}</style>" + COUNT_JS)
     print(d["client"], "| blocks:", list(blocks), "| KB:", [len(h) // 1024 for h in blocks.values()])
     print("  Still needed:\n    - " + "\n    - ".join(missing) if missing else "  Nothing missing.")
 
