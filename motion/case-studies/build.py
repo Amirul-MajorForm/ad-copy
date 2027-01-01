@@ -163,10 +163,13 @@ def wrap(name, css, inner, note, dark=None):
             f"{FONTS}\n<style>{BASE}{css}</style>\n<div class=\"mcs mcs--{name}\">{inner}</div>\n")
 
 HERO_CSS = """
-  .mcs--hero .mcs-in { display: grid; gap: 32px; }
+  /* three pieces: text, facts and the product. Desktop: text above facts on the left, product beside both. Phones: text, then product, then facts */
+  .mcs--hero .mcs-in { display: grid; gap: 28px; grid-template-areas: "txt" "stage" "facts"; }
+  .mcs--hero .mcs-in > div:first-child { grid-area: txt; } .mcs--hero .mcs-in > dl { grid-area: facts; } .mcs--hero .mcs-stage { grid-area: stage; }
   /* the product panel stretches to the full height of the text beside it, so the two columns start and end together */
-  @container (min-width: 900px) { .mcs--hero .mcs-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: stretch; gap: 56px; }
-    .mcs--hero .mcs-stage { height: 100%; min-height: 0; } }
+  @container (min-width: 900px) { .mcs--hero .mcs-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); grid-template-areas: "txt stage" "facts stage";
+    grid-template-rows: auto 1fr; align-items: start; gap: 0 56px; } .mcs--hero .mcs-in > dl { margin-top: 24px; }
+    .mcs--hero .mcs-stage { align-self: stretch; height: 100%; min-height: 0; } }
   .mcs--hero .mcs-crumbs { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--muted); }
   .mcs--hero .mcs-crumbs a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
   .mcs--hero h1 { margin: 14px 0 16px; color: var(--ink); font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif; font-weight: 600;
@@ -202,7 +205,21 @@ HERO_CSS = """
   @keyframes mcs-float { from { transform: translateY(-6px) rotate(-1.5deg); } to { transform: translateY(8px) rotate(1.5deg); } }
   @keyframes mcs-wob { from { transform: rotate(-8deg) translateY(-3px); } to { transform: rotate(8deg) translateY(4px); } }
   @keyframes mcs-pop { 0%, 4% { opacity: 0; transform: translateY(8px) scale(.8); } 9%, 34% { opacity: 1; transform: none; } 40%, 100% { opacity: 0; transform: translateY(-6px) scale(.95); } }
-  @container (max-width: 600px) { .mcs--hero .mcs-stage { min-height: 340px; } .mcs--hero .mcs-co { font-size: 12px; } }
+  /* phones: smaller headline, a shorter product panel, and each group of pills in one row that swipes sideways */
+  @container (max-width: 600px) {
+    .mcs--hero h1 { font-size: 34px; line-height: 1.02; margin: 10px 0 12px; }
+    .mcs--hero .mcs-lede { font-size: 16px; margin-bottom: 0; }
+    .mcs--hero .mcs-stage { min-height: 0; height: 280px; padding: 20px; border-radius: 18px; }
+    .mcs--hero .mcs-art { width: min(44%, 170px); } .mcs--hero .mcs-art--stage { width: min(76%, 300px) !important; }
+    .mcs--hero .mcs-co { font-size: 11px; padding: 6px 10px; }
+    .mcs--hero dl { grid-template-columns: 1fr 1fr; gap: 12px 16px; padding-top: 16px; }
+    .mcs--hero dd { font-size: 14px; }
+    .mcs--hero .mcs-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px;
+      -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+    .mcs--hero .mcs-pills::-webkit-scrollbar { display: none; }
+    .mcs--hero .mcs-pills li { flex: none; }
+    .mcs--hero .mcs-pills span, .mcs--hero .mcs-pills a { font-size: 13px; padding: 5px 10px; }
+  }
   @media (prefers-reduced-motion: reduce) { .mcs--hero .mcs-co { opacity: 1; } }
 """
 RES_CSS = """
@@ -270,7 +287,7 @@ def render(key, preview=False):
     cos = "".join(f'<span class="mcs-co" aria-hidden="true" style="left:{x}%;top:{y}%;--cb:{cc[i][0]};--cf:{cc[i][1]};animation-delay:{i * 2.6}s">{e(t)}</span>'
                   for i, (t, x, y) in enumerate(d["callouts"]))
     hero = (f'<div class="mcs-in"><div><nav class="mcs-crumbs" aria-label="Breadcrumb"><a href="{SITE}/">Home</a><span aria-hidden="true">/</span><a href="{SITE}/our-work">Our work</a>'
-            f'<span aria-hidden="true">/</span><span>{e(d["client"])}</span></nav><h1>{e(d["h1"])}</h1><p class="mcs-lede">{e(d["intro"])}</p><dl>{facts}</dl></div>'
+            f'<span aria-hidden="true">/</span><span>{e(d["client"])}</span></nav><h1>{e(d["h1"])}</h1><p class="mcs-lede">{e(d["intro"])}</p></div><dl>{facts}</dl>'
             f'<div class="mcs-stage" style="--bg:{d["brand_colour"]}"><div class="mcs-art{" mcs-art--stage" if a.get("stage") else ""}" style="{"width:" + a["width"] if a.get("width") else ""}"><img src="{img(a["base"])}" alt="{e(a["alt"])}">{layers}{cos}</div></div></div>')
     stats = ""
     for v, l, c in d["results"]:
