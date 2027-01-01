@@ -124,7 +124,7 @@ CASES = {
     "h1": "Flexar: Driving 34K+ App Installs in Singapore",
     "intro": ("How MajorForm ran Google App Campaigns and TikTok for Flexar's relaunched car-sharing app, reaching 34K+ installs "
               "in 4 months at a cost per install 44% below forecast."),
-    "facts": [("Client", "Flexar"), ("Partner since", None),
+    "facts": [("Client", "Flexar"), ("Partner since", "2026"),
               ("Markets", ["Singapore"]),
               ("Services", [("App install ads", SITE + "/app-install-ads-agency-singapore"), ("Performance marketing", SITE + "/performance-marketing-majorform-singapore")]),
               ("Channels", [("Google App Campaigns", SITE + "/app-install-ads-agency-singapore"), ("TikTok", SITE + "/tiktok-ads-agency-singapore")])],
