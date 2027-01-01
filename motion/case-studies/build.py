@@ -85,7 +85,7 @@ CASES = {
   "yoga-movement": {
     "slug": "yogamovement-digital-marketing-majorform-2026",
     "client": "Yoga Movement",
-    "brand_colour": "#fcb315",
+    "brand_colour": "#e6c98f",
     "seo_title": "Yoga Movement Case Study: Search, Meta and Hong Kong | MajorForm",
     "seo_description": "How MajorForm grew Yoga Movement's purchase completions from Google Search by 56%, cut cost per lead on Meta by 30% and expanded to Hong Kong.",
     "eyebrow": "Case study",
@@ -98,17 +98,17 @@ CASES = {
               ("Channels", [("Google Search", SITE + "/google-search-ads-agency-singapore"), ("Meta", SITE + "/meta-ads-agency-singapore")])],
     "art": {"base": "yoga-movement-app.webp", "alt": "The Yoga Movement app on two phones", "anchor": "bottom", "width": "min(88%, 440px)", "layers": []},
     "callouts": [("Google Search", 48, 6), ("Meta lead gen", 62, 40), ("Hong Kong", -4, 70)],
-    "results": [("+56%", "Tracked purchase completions from Google Search", MINT), ("\u221230%", "Cost per lead on Meta", TEAL),
-                ("2", "Markets, with Hong Kong added to Singapore", DEEP)],
+    "results": [("+56%", "Tracked purchase completions from Google Search", "#b9c6ad"), ("\u221230%", "Cost per lead on Meta", "#e0c08a"),
+                ("2", "Markets, with Hong Kong added to Singapore", "#3e4a3d")],
     "results_note": "Purchase completions from Google Search rose 56% year over year on 4% more media spend, comparing August to October 2026 with the same months of 2025.",
     "challenge": "Turn more searches for Yoga Movement and its studios into class-pack purchases while keeping media spend steady.",
     "approach_intro": "Search captured people already looking, Meta brought in new leads, and what worked in Singapore went to Hong Kong.",
     "approach": [
-        ("Google Search", "#fcb315", ["Branded, studio-location and generic searches in separate campaigns",
+        ("Google Search", "#e6c98f", ["Branded, studio-location and generic searches in separate campaigns",
                                       "Studio-specific ad copy and starter-pack offers"], "+56% purchase completions from Search"),
-        ("Meta lead gen", MINT, ["A combination of lead and traffic campaigns",
+        ("Meta lead gen", "#b9c6ad", ["A combination of lead and traffic campaigns",
                                  "Persona-based offers to drive cost per lead down"], "\u221230% cost per lead"),
-        ("Hong Kong expansion", "#78cdd0", ["Replicated the successful Singapore performance template in Hong Kong",
+        ("Hong Kong expansion", "#cdbfae", ["Replicated the successful Singapore performance template in Hong Kong",
                                             "Used and tested Chinese-language creatives"], None),
     ],
     "services": [("Performance marketing", SITE + "/performance-marketing-majorform-singapore"), ("Search Ads", SITE + "/google-search-ads-agency-singapore"), ("Meta Ads", SITE + "/meta-ads-agency-singapore")],
@@ -307,6 +307,13 @@ CLOSE_CSS = """
   .mcs--close .mcs-pills a:hover { background: var(--mint); border-color: var(--mint); color: var(--deep) !important; }
 """
 FG = {MINT: NAVY, TEAL: "#ffffff", POME: "#ffffff", DEEP: "#ffffff"}
+
+class _FG(dict):
+    """Text colour for a tile: the set value, else navy on light colours and white on dark ones."""
+    def __missing__(self, c):
+        r, g_, b = (int(c[i:i + 2], 16) / 255 for i in (1, 3, 5))
+        return NAVY if 0.2126 * r + 0.7152 * g_ + 0.0722 * b > 0.45 else "#ffffff"
+FG = _FG(FG)
 
 def render(key, preview=False):
     d = CASES[key]; g = Gaps(preview); url = f"{SITE}/our-work/{d['slug']}"
