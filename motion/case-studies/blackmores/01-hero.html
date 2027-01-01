@@ -54,6 +54,9 @@
   .mcs--hero .mcs-art--stage > img:first-child { opacity: 0; animation: none; }
   .mcs--hero .mcs-layer--bob { animation: mcs-bob 4.4s ease-in-out infinite alternate; }
   .mcs--hero .mcs-layer--bob2 { animation: mcs-bob 5s ease-in-out infinite alternate-reverse; }
+  .mcs--hero .mcs-stage--bottom { place-items: end center; padding-bottom: 0; }
+  .mcs--hero .mcs-stage--bottom .mcs-art > img:first-child { animation: none; transition: transform .6s cubic-bezier(.2, .8, .2, 1); transform-origin: bottom center; }
+  .mcs--hero .mcs-stage--bottom:hover .mcs-art > img:first-child { transform: translateY(-6px) scale(1.02); }
   @keyframes mcs-bob { from { transform: translateY(-6px) rotate(-1deg); } to { transform: translateY(8px) rotate(1deg); } }
   .mcs--hero .mcs-co { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; line-height: 1; font-size: 13px; font-weight: 500;
     padding: 8px 13px; border-radius: 999px; background: var(--cb); color: var(--cf); box-shadow: 0 8px 20px -10px rgba(4, 32, 44, .55);

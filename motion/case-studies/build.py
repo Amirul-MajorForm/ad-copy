@@ -82,6 +82,35 @@ CASES = {
     "services": [("Social commerce", SITE + "/social-commerce-majorform-singapore-2026"), ("Performance marketing", SITE + "/performance-marketing-majorform-singapore"), ("TikTok Ads", SITE + "/tiktok-ads-agency-singapore")],
     "next": ("Yoga Movement", "Turning searches into class-pack sales for Yoga Movement", SITE + "/our-work/yogamovement-digital-marketing-majorform-2026"),
   },
+  "yoga-movement": {
+    "slug": "yogamovement-digital-marketing-majorform-2026",
+    "client": "Yoga Movement",
+    "brand_colour": "#fcb315",
+    "seo_title": "Yoga Movement Google Search Case Study | MajorForm",
+    "seo_description": "How MajorForm grew Yoga Movement's tracked purchase completions from Google Search by 56% year on year, at a 33% lower cost per completion.",
+    "eyebrow": "Case study",
+    "h1": "Yoga Movement: Turning Searches into Class-Pack Sales",
+    "intro": ("How MajorForm ran Google Search for Yoga Movement and its studios in Singapore, lifting tracked purchase completions "
+              "by 56% year on year on 4% more media spend."),
+    "facts": [("Client", "Yoga Movement"), ("Partner since", None),
+              ("Markets", ["Singapore"]),
+              ("Services", [("Search Ads", SITE + "/google-search-ads-agency-singapore"), ("Performance marketing", SITE + "/performance-marketing-majorform-singapore")]),
+              ("Channels", [("Google Search", SITE + "/google-search-ads-agency-singapore")])],
+    "art": {"base": "yoga-movement-app.webp", "alt": "The Yoga Movement app on two phones", "anchor": "bottom", "width": "min(88%, 440px)", "layers": []},
+    "callouts": [("Google Search", 48, 6), ("Brand Search", 62, 40), ("Local Search", -4, 70)],
+    "results": [("+56%", "Tracked purchase completions from Google Search", MINT), ("\u221233%", "Cost per tracked purchase completion", TEAL),
+                ("+20%", "Search ad clicks", DEEP)],
+    "results_note": "Purchase completions rose from 481 to 750 year over year on 4% more media spend, comparing August to October 2026 with the same months of 2025.",
+    "challenge": "Turn more searches for Yoga Movement and its studios into class-pack purchases while keeping media spend steady.",
+    "approach_intro": "Branded, studio-location and generic searches each got their own campaign, so each could be bid and written for on its own terms.",
+    "approach": [
+        ("Brand Search", "#fcb315", ["A separate campaign for people searching for Yoga Movement by name"], None),
+        ("Local Search", MINT, ["A separate campaign for searches for studios by location", "Studio-specific ad copy"], None),
+        ("Generic search", "#78cdd0", ["A separate campaign for wider yoga searches", "Starter-pack offers to bring in new members"], None),
+    ],
+    "services": [("Search Ads", SITE + "/google-search-ads-agency-singapore"), ("Performance marketing", SITE + "/performance-marketing-majorform-singapore")],
+    "next": ("OATSIDE", "Scaling e-commerce across Asia Pacific with OATSIDE", SITE + "/our-work/oatside-digital-marketing-majorform-2026"),
+  },
 }
 
 _cache = {}
@@ -200,6 +229,9 @@ HERO_CSS = """
   .mcs--hero .mcs-art--stage > img:first-child { opacity: 0; animation: none; }
   .mcs--hero .mcs-layer--bob { animation: mcs-bob 4.4s ease-in-out infinite alternate; }
   .mcs--hero .mcs-layer--bob2 { animation: mcs-bob 5s ease-in-out infinite alternate-reverse; }
+  .mcs--hero .mcs-stage--bottom { place-items: end center; padding-bottom: 0; }
+  .mcs--hero .mcs-stage--bottom .mcs-art > img:first-child { animation: none; transition: transform .6s cubic-bezier(.2, .8, .2, 1); transform-origin: bottom center; }
+  .mcs--hero .mcs-stage--bottom:hover .mcs-art > img:first-child { transform: translateY(-6px) scale(1.02); }
   @keyframes mcs-bob { from { transform: translateY(-6px) rotate(-1deg); } to { transform: translateY(8px) rotate(1deg); } }
   .mcs--hero .mcs-co { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; line-height: 1; font-size: 13px; font-weight: 500;
     padding: 8px 13px; border-radius: 999px; background: var(--cb); color: var(--cf); box-shadow: 0 8px 20px -10px rgba(4, 32, 44, .55);
@@ -232,6 +264,7 @@ RES_CSS = """
   .mcs--results .mcs-stat:hover { transform: translateY(-4px); }
   .mcs--results .mcs-stat b { font: 600 clamp(44px, 5.4cqi, 64px)/.92 "DM Sans", sans-serif; letter-spacing: -.045em; }
   .mcs--results .mcs-stat span { font-size: 14px; font-weight: 500; line-height: 1.3; }
+  .mcs.mcs--results .mcs-note { margin-top: 12px; font-size: 13.5px; line-height: 1.45; color: var(--muted); max-width: 80ch; }
 """
 STORY_CSS = """
   .mcs--story .mcs-challenge { display: grid; gap: 12px 48px; padding-bottom: 44px; margin-bottom: 44px; border-bottom: 1px solid var(--rule); }
@@ -291,12 +324,13 @@ def render(key, preview=False):
                   for i, (t, x, y) in enumerate(d["callouts"]))
     hero = (f'<div class="mcs-in"><div><nav class="mcs-crumbs" aria-label="Breadcrumb"><a href="{SITE}/">Home</a><span aria-hidden="true">/</span><a href="{SITE}/our-work">Our work</a>'
             f'<span aria-hidden="true">/</span><span>{e(d["client"])}</span></nav><h1>{e(d["h1"])}</h1><p class="mcs-lede">{e(d["intro"])}</p></div><dl>{facts}</dl>'
-            f'<div class="mcs-stage" style="--bg:{d["brand_colour"]}"><div class="mcs-art{" mcs-art--stage" if a.get("stage") else ""}" style="{"width:" + a["width"] if a.get("width") else ""}"><img src="{img(a["base"])}" alt="{e(a["alt"])}">{layers}{cos}</div></div></div>')
+            f'<div class="mcs-stage{" mcs-stage--bottom" if a.get("anchor") == "bottom" else ""}" style="--bg:{d["brand_colour"]}"><div class="mcs-art{" mcs-art--stage" if a.get("stage") else ""}" style="{"width:" + a["width"] if a.get("width") else ""}"><img src="{img(a["base"])}" alt="{e(a["alt"])}">{layers}{cos}</div></div></div>')
     stats = ""
     for v, l, c in d["results"]:
         if g.ok(v, "Result: " + l): stats += f'<div class="mcs-stat" style="--bg:{c};--fg:{FG[c]}"><b{count_attrs(v)}>{e(v)}</b><span>{e(l)}</span></div>'
         elif preview: stats += f'<div class="mcs-stat" style="--bg:{c};--fg:{FG[c]}"><b>{g.ph("number")}</b><span>{e(l)}</span></div>'
-    results = f'<div class="mcs-top"><div><p class="mcs-eyebrow">Results</p><h2 class="mcs-h2">What the work delivered</h2></div></div><div class="mcs-grid">{stats}</div>'
+    results = (f'<div class="mcs-top"><div><p class="mcs-eyebrow">Results</p><h2 class="mcs-h2">What the work delivered</h2></div></div><div class="mcs-grid">{stats}</div>'
+               + (f'<div class="mcs-note">{e(d["results_note"])}</div>' if d.get("results_note") else ""))
     ch = (f'<div class="mcs-challenge"><div><p class="mcs-eyebrow">The challenge</p><h2 class="mcs-h2">Where we started</h2></div><p>{e(d["challenge"])}</p></div>'
           if g.ok(d["challenge"], "The challenge") else (f'<div class="mcs-challenge"><div><p class="mcs-eyebrow">The challenge</p><h2 class="mcs-h2">Where we started</h2></div><p>{g.ph("the challenge, in two or three sentences")}</p></div>' if preview else ""))
     cards = ""
