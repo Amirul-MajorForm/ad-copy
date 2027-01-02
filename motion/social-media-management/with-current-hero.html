@@ -1,0 +1,566 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Social media management page: option A, revised</title>
+<meta name="claude:search" content="Revised layout for MajorForm's Social Media Management page: video strip hero, services, a story-style work showcase, The Generation Clean case study, shoppable affiliate videos and a PawPal case study.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600&family=Space+Grotesk:wght@400;500&display=swap"><style>:root{color-scheme:light;--ink:#233551;--text:#3d4350;--muted:#6b7180;--rule:#e3e6ec;--mint:#96d1aa;--deep:#04202c;--pome:#b71f57;--sand:#f3ede4;--teal:#78cdd0;--pink:#f8b6ba}
+*{box-sizing:border-box;min-width:0} body{margin:0;font:16px/1.55 "Space Grotesk",system-ui,sans-serif;color:var(--text);background:#f4f5f7;overflow-x:clip}
+.intro{max-width:1180px;margin:0 auto;padding:40px 20px 8px} .intro h1{font:600 clamp(28px,4vw,40px)/1.05 "DM Sans",sans-serif;letter-spacing:-.03em;color:var(--ink);margin:0 0 8px}
+.opt{max-width:1180px;margin:24px auto 80px;padding:0 20px}
+.pg{background:#fff;border:1px solid var(--rule);border-radius:22px;overflow:hidden;padding:0 clamp(18px,4vw,48px)} .pg>section{padding:56px 0;border-bottom:1px solid var(--rule)} .pg>section:last-child{border-bottom:0}
+.eb{font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h1{font:600 clamp(36px,4.6vw,58px)/1 "DM Sans",sans-serif;letter-spacing:-.045em;color:var(--ink);margin:0 0 16px;text-wrap:balance}
+h2{font:600 clamp(26px,3vw,38px)/1.05 "DM Sans",sans-serif;letter-spacing:-.03em;color:var(--ink);margin:0 0 24px;text-wrap:balance} h3{font:600 20px/1.15 "DM Sans",sans-serif;color:var(--ink);margin:0 0 6px}
+.lede{font-size:18px;line-height:1.4;max-width:52ch;margin:0} .lede.sm{font-size:16px;line-height:1.4}
+.ctas{display:flex;gap:16px;align-items:center;margin:24px 0 20px;flex-wrap:wrap} .ctas.c{justify-content:center}
+.btn{background:var(--mint);color:var(--deep);font-weight:500;border-radius:999px;padding:12px 20px;display:inline-block} .lnk{color:var(--ink);font-weight:500;border-bottom:1px solid var(--ink);display:inline-block;margin-top:20px}
+.plats{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap} .plats.c{justify-content:center} .plats li{font-size:13px;border:1px solid var(--rule);border-radius:999px;padding:4px 11px;color:var(--ink);background:#fff}
+figure{margin:0;outline:0} .ph{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#ddd} .ph video{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;right:7px;bottom:7px;width:24px;height:24px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(4,32,44,.5);color:#fff;cursor:pointer;backdrop-filter:blur(6px);z-index:3} .snd::before{content:"";position:absolute;inset:-9px}
+.snd[aria-pressed=true]{background:var(--mint);color:var(--deep)}
+/* hover label */
+.hov{position:absolute;left:7px;top:7px;max-width:calc(100% - 14px);display:grid;gap:0;background:rgba(255,255,255,.94);border-radius:9px;padding:4px 8px;font-size:10.5px;line-height:1.15;color:var(--text);opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.hov b{color:var(--ink);font-weight:500;font-size:11.5px} figure:hover .hov,figure:focus-within .hov{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.hov{transition:none}}
+/* hero */
+.heroB{padding:0!important;margin:0 calc(-1*clamp(18px,4vw,48px))} .marq{overflow:hidden;padding:28px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:12px;width:max-content;animation:mq 70s linear infinite} .m{width:150px} .marq:hover .track{animation-play-state:paused} @keyframes mq{to{transform:translateX(-50%)}}
+.heroBtxt{text-align:center;padding:12px 20px 56px;max-width:760px;margin:0 auto} .heroBtxt .lede{margin:0 auto}
+.svcs{display:grid;gap:14px} @media(min-width:760px){.svcs{grid-template-columns:repeat(3,1fr)}} .svc{background:var(--sand);border-radius:18px;padding:22px} .svc .n{font:600 14px "DM Sans";color:var(--pome)} .svc p{margin:0;font-size:15px}
+.top{display:grid;gap:12px;margin-bottom:24px} @media(min-width:860px){.top{grid-template-columns:1fr 1fr;align-items:start}.top .lede{padding-top:22px}} .top h2{margin:0}
+/* work: story spans 2 cols x 2 rows, so it is exactly as tall as two small videos */
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.story{position:relative;border-radius:18px;overflow:hidden;background:#111;cursor:pointer;grid-column:span 2;aspect-ratio:9/16}
+@media(min-width:760px){.work{grid-template-columns:repeat(6,1fr)}.story{grid-row:span 2;aspect-ratio:auto}}
+.story video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story::after{content:"";position:absolute;inset:0 0 auto;height:90px;background:linear-gradient(rgba(0,0,0,.45),transparent);pointer-events:none}
+.sbars{position:absolute;left:10px;right:10px;top:10px;display:flex;gap:4px;z-index:2} .sbars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden} .sbars b{display:block;height:100%;width:0;background:#fff}
+.shead{position:absolute;left:12px;right:12px;top:22px;display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;z-index:2} .shead b{font-weight:500} .shead span:last-child{opacity:.8}
+.sav{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--deep);font:600 10px "DM Sans";box-shadow:0 0 0 2px #fff}
+.snd.big{width:30px;height:30px;right:12px;bottom:12px}
+/* case studies */
+.cshead{display:grid;gap:28px;align-items:center;margin-bottom:28px} @media(min-width:860px){.cshead{grid-template-columns:1fr 1fr}}
+.tgcimg{border-radius:20px;overflow:hidden;aspect-ratio:4/3} .tgcimg img{width:100%;height:100%;object-fit:cover;display:block}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin:24px 0 0;padding-top:20px;border-top:1px solid var(--rule)} .facts dt{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px} .facts dd{margin:0;color:var(--ink);font-weight:500}
+.rooms{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px} .room{flex:0 0 calc((100% - 60px)/6);min-width:150px;scroll-snap-align:start}
+.rm{position:absolute;left:8px;top:8px;font-size:11px;font-weight:500;background:#9c9ea3;color:#fff;border-radius:999px;padding:3px 9px}
+.shopv{background:var(--sand);margin:0 calc(-1*clamp(18px,4vw,48px));padding:56px clamp(18px,4vw,48px)!important}
+.shops{display:grid;gap:18px;grid-template-columns:repeat(3,1fr);max-width:880px;margin:0 auto} @media(max-width:640px){.shops{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.sp{flex:0 0 68%;scroll-snap-align:start}}
+.sp .ph{border-radius:22px;box-shadow:0 18px 40px rgba(4,32,44,.18)} .sp .snd{bottom:auto;top:10px}
+.tag{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);border-radius:12px;padding:8px;font-size:12px;line-height:1.2;color:var(--text)}
+.tag b{display:block;color:var(--ink);font-weight:500;font-size:13px} .tag small{font-size:11.5px;color:var(--muted)} .tag em{margin-left:auto;font-style:normal;font-weight:500;background:var(--pome);color:#fff;border-radius:8px;padding:6px 10px}
+.bag{color:var(--pome);width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--sand);flex:none}
+.pawgrid{display:grid;gap:32px;align-items:center} @media(min-width:860px){.pawgrid{grid-template-columns:1fr 1.15fr}}
+.eps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:8px;counter-reset:e} .eps li{counter-increment:e;display:flex;gap:12px;align-items:baseline;border-top:1px solid var(--rule);padding-top:10px} .eps li::before{content:"0" counter(e);font:600 13px "DM Sans";color:var(--pome)} .eps b{color:var(--ink);font-weight:500} .eps span{color:var(--muted);font-size:14.5px}
+.pawv{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:center;padding:20px;border-radius:24px;background:#f6e3d3}
+.p1{transform:rotate(-2deg)} .p2{z-index:1} .p3{transform:rotate(2deg)}
+.proc{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:p} @media(min-width:760px){.proc{grid-template-columns:repeat(3,1fr)}}
+.proc li{counter-increment:p;border-top:2px solid var(--mint);padding-top:14px;display:grid;gap:4px} .proc li::before{content:"0" counter(p);font:600 13px "DM Sans";color:var(--pome)} .proc b{font:600 20px "DM Sans";color:var(--ink)} .proc span{font-size:15px}
+.two{display:grid;gap:24px} @media(min-width:860px){.two{grid-template-columns:.8fr 1.2fr}}
+.faq details{border-top:1px solid var(--rule);padding:14px 0} .faq summary{font-weight:500;color:var(--ink);cursor:pointer} .faq p{margin:8px 0 0;font-size:15px}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
+
+/* round 2 */
+.top .eb{margin-bottom:8px}
+.reveal .svc{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal .svc .n{display:inline-block;opacity:0;transform:scale(.6);transition:opacity .4s .25s,transform .5s .25s cubic-bezier(.3,1.6,.5,1)}
+.reveal .svc.in,.reveal .svc.in .n{opacity:1;transform:none}
+.reveal .svc:nth-child(2),.reveal .svc:nth-child(2) .n{transition-delay:.18s}.reveal .svc:nth-child(2) .n{transition-delay:.43s}
+.reveal .svc:nth-child(3){transition-delay:.36s}.reveal .svc:nth-child(3) .n{transition-delay:.61s}
+@media(prefers-reduced-motion:reduce){.reveal .svc,.reveal .svc .n{opacity:1;transform:none;transition:none}}
+.logo{width:64px;height:32px;border-radius:8px;background:#fff;display:grid;place-items:center;flex:none;border:1px solid var(--rule)} .logo img{max-width:48px;max-height:20px}
+.tag b{font-size:12px}
+.kind{position:absolute;left:7px;top:7px;font-size:10.5px;line-height:1;font-weight:500;background:rgba(255,255,255,.94);color:var(--ink);border-radius:999px;padding:4px 8px}
+.pawtxt .lede{line-height:1.4} .eps{gap:4px;margin-top:18px} .eps li{padding-top:7px;line-height:1.3}
+@media(min-width:860px){.pawgrid{align-items:stretch;grid-template-columns:1fr 1.45fr}.pawv{contain:size;align-self:stretch;display:flex;justify-content:center;align-items:center;gap:10px;padding:14px;overflow:hidden}.pawv figure{height:100%;aspect-ratio:9/16;flex:0 1 auto;max-width:calc((100% - 20px)/3)}.pawv .ph{height:100%;width:100%;aspect-ratio:auto}}
+@media(max-width:859px){.pawv{grid-template-columns:repeat(3,1fr)}}
+/* palettes */
+.pg,.mini{--card:#f3ede4;--card2:#dcefe2;--acc:#b71f57;--btn:#96d1aa;--btnInk:#04202c;--band:#f3ede4;--warm:#f6e3d3;--line:#96d1aa;--ink:#233551;--pgbg:#fff;--hero:#fff}
+[data-pal=ink]{--card:#eef1f4;--acc:#2f5bff;--btn:#c6f36d;--btnInk:#0b1220;--band:#0b1220;--warm:#e4e9ff;--line:#2f5bff;--ink:#0b1220;--hero:#fff}
+[data-pal=clay]{--card:#f4ece1;--acc:#c2553b;--btn:#c2553b;--btnInk:#fff;--band:#efe1cf;--warm:#e9c9a6;--line:#c2553b;--ink:#2b2118;--pgbg:#fffaf4;--hero:#fffaf4}
+[data-pal=blush]{--card:#fbe9ea;--acc:#b71f57;--btn:#b71f57;--btnInk:#fff;--band:#f8d3d6;--warm:#f8b6ba;--line:#b71f57;--ink:#2a0f1a}
+[data-pal=pop]{--card:#efeaff;--acc:#ff5a3c;--btn:#ffd84d;--btnInk:#1d1742;--band:#1d1742;--warm:#ffd84d;--line:#ff5a3c;--ink:#1d1742}
+[data-pal=mono]{--card:#f1f1ef;--acc:#111;--btn:#111;--btnInk:#fff;--band:#111;--warm:#e6e6e2;--line:#111;--ink:#111}
+.pg{background:var(--pgbg)} .heroB{background:var(--hero)} .svc{background:var(--card)} .svc .n,.proc li::before,.eps li::before{color:var(--acc)} .btn{background:var(--btn);color:var(--btnInk)}
+.shopv{background:var(--band)} .pawv{background:var(--warm)} .proc li{border-top-color:var(--line)} .tag em{background:var(--acc)}
+[data-pal=ink] .shopv h2,[data-pal=pop] .shopv h2,[data-pal=mono] .shopv h2{color:#fff} [data-pal=ink] .shopv .lede,[data-pal=pop] .shopv .lede,[data-pal=mono] .shopv .lede{color:#d5d9e2} [data-pal=ink] .shopv .eb,[data-pal=pop] .shopv .eb,[data-pal=mono] .shopv .eb{color:#a9b0bf}
+[data-pal=ink] .tag em{background:#2f5bff} [data-pal=pop] .tag em{background:#ff5a3c}
+.pg h1,.pg h2,.pg h3,.proc b,.facts dd,.eps b,.faq summary,.lnk{color:var(--ink)} .lnk{border-color:var(--ink)}
+.pals{max-width:1180px;margin:20px auto 0;padding:0 20px} .palr{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.palc{all:unset;cursor:pointer;display:grid;gap:8px;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:10px;font-size:13px;color:#233551} .palc b{font-weight:500}
+.palc[aria-pressed=true]{outline:2px solid #233551;outline-offset:1px}
+.mini{display:grid;gap:5px;background:var(--pgbg);border-radius:10px;padding:8px;border:1px solid #eee}
+.mh{display:grid;gap:3px;justify-items:center;padding:4px 0} .mh i:first-child{width:70%;height:7px;border-radius:3px;background:var(--ink)} .mh i:last-child{width:34%;height:7px;border-radius:9px;background:var(--btn)}
+.mc{display:grid;grid-template-columns:repeat(3,1fr);gap:4px} .mc i{height:22px;border-radius:5px;background:var(--card);border-top:3px solid var(--acc)}
+.mb{height:16px;border-radius:5px;background:var(--band)} .sw{display:flex;gap:4px} .sw i{flex:1;height:10px;border-radius:3px}
+[data-pal=ink]{--hero:#0b1220}[data-pal=blush]{--hero:#fbe9ea}[data-pal=pop]{--hero:#efeaff}[data-pal=mono]{--hero:#f1f1ef}[data-pal=clay]{--hero:#f4ece1}
+[data-pal=ink] .heroBtxt h1{color:#fff}[data-pal=ink] .heroBtxt .lede{color:#cfd6e4}[data-pal=ink] .heroBtxt .eb{color:#c6f36d}[data-pal=ink] .heroB .plats li{background:transparent;color:#cfd6e4;border-color:#2a3550}
+[data-pal=pop] .heroBtxt .eb{color:#ff5a3c}[data-pal=blush] .heroBtxt .eb,[data-pal=clay] .heroBtxt .eb{color:var(--acc)}
+.mh{background:var(--hero);border-radius:6px}[data-pal=ink] .mh i:first-child{background:#fff}
+
+/* current hero, recreated for context */
+.keep{position:relative;margin:0 calc(-1*clamp(18px,4vw,48px));padding:0!important;min-height:560px;background:#17140c;overflow:hidden;display:flex;align-items:center;border:0!important}
+.keeptxt{position:relative;z-index:1;padding:80px clamp(24px,6vw,80px);max-width:720px}
+.keeptxt h1{color:#fff!important;font-size:clamp(40px,5.4vw,72px);line-height:.95;letter-spacing:-.05em}
+.keeptxt p{color:#f1efe8;font-size:18px;line-height:1.2;max-width:56ch;margin:0}
+.keepnote{position:absolute;right:14px;top:14px;z-index:2;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#17140c;background:#fff;border-radius:999px;padding:4px 10px}
+.strip{margin:0 calc(-1*clamp(18px,4vw,48px));padding:0 0 8px!important;background:var(--hero);border-bottom:0!important}
+.strip .marq{padding:22px 0 30px}
+.pv{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px} .pv button{cursor:pointer;font:500 14px "Space Grotesk",sans-serif;border:1px solid var(--rule);background:#fff;color:#233551;border-radius:999px;padding:8px 14px} .pv button[aria-pressed=true]{background:#233551;color:#fff;border-color:#233551}
+/* palette A matched to the hero: the hero's warm black, lime, and the grenadine of the dots */
+[data-pal=ember]{--card:#f3f1ea;--acc:#e0654c;--btn:#c6f36d;--btnInk:#17140c;--band:#17140c;--warm:#f6e7df;--line:#e0654c;--ink:#17140c;--hero:#17140c;--pgbg:#fff}
+[data-pal=ember] .shopv h2{color:#fff}[data-pal=ember] .shopv .lede{color:#e4e0d4}[data-pal=ember] .shopv .eb{color:#c6f36d}[data-pal=ember] .tag em{background:#e0654c}
+[data-pal=ink] .shopv .eb{color:#c6f36d}
+</style></head><body>
+<div class="intro"><h1>Social media management: with your current hero</h1><p>Your hero stays exactly as it is. Everything below it is the new layout. Switch between the two versions of palette A:</p><div class="pv"><button data-p="ink" aria-pressed="false">A · Ink and lime (as chosen)</button><button data-p="ember" aria-pressed="true">A · Ink and lime, matched to your hero</button></div></div>
+<div class="opt"><div class="pg" id="pg" data-pal="ember">
+<section class="keep"><div class="keepnote">Your current hero, unchanged</div>
+<div data-pillar-dots data-pillar="social" data-palette="grenadine-olive" data-fill="section"></div>
+<script>
+/*!
+ * MajorForm pillar dots
+ * Hero motion for the service pages. Every page plays the same three beats:
+ * dots drift (scatter), the right ones are identified, then they connect.
+ * Only the final shape changes per pillar:
+ *   performance  identified dots settle onto a rising trend and join into a growth line
+ *   social       dots link outward from an origin, like a post being shared
+ *   commerce     dots converge on one checkout point that grows with each arrival
+ *
+ * Usage: <div data-pillar-dots data-pillar="performance"></div> and include this script.
+ * Optional attributes:
+ *   data-palette   antwerp, blue-lemon, sea-lime, grenadine, grenadine-olive, old-rose,
+ *                  ocher-violet, pomegranate, scarlet, lilac (defaults per pillar below)
+ *   data-fill      "section" to fill the closest <section> (for Squarespace code blocks)
+ *   data-layout    "right" (default) keeps the motion right of a left-aligned headline; "full" uses the whole width
+ *   data-labels    "false" to hide, or three comma-separated labels to override the defaults
+ *   data-speed     playback speed, 1 = normal, 1.3 = about 30% faster through the three beats
+ */
+(function () {
+  "use strict";
+
+  // Sanzo Wada combinations, lifted for a dark ground. Field dots stay Cobalt Green on
+  // every pillar so the pages read as one family with the homepage (Wada 282, lilac).
+  var PALETTES = {
+    "antwerp": { bg: "#04202c", field: "#96d1aa", accent: "#ffefae", ring: "#2fc2b6", float: "#2fc2b6" },          // Wada 281
+    "blue-lemon": { bg: "#071a2e", field: "#96d1aa", accent: "#f8ed43", ring: "#e0713a", float: "#4a9be0" },       // Wada 333
+    "sea-lime": { bg: "#08191a", field: "#96d1aa", accent: "#c7d14f", ring: "#78cdd0", float: "#00b49b" },         // Wada 291
+    "grenadine": { bg: "#1a1214", field: "#96d1aa", accent: "#f48067", ring: "#b5decc", float: "#b5decc" },        // Wada 230
+    "grenadine-olive": { bg: "#16140b", field: "#96d1aa", accent: "#f48067", ring: "#c2bb52", float: "#b3ad45" },  // Wada 201
+    "old-rose": { bg: "#161117", field: "#a9bb88", accent: "#e07f8b", ring: "#c08fb6", float: "#c08fb6" },         // Wada 162
+    "ocher-violet": { bg: "#120e22", field: "#96d1aa", accent: "#d6b43e", ring: "#8f7fd8", float: "#8f7fd8" },     // Wada 156
+    "pomegranate": { bg: "#0b1d1b", field: "#96d1aa", accent: "#e0477f", ring: "#2bbcc2", float: "#2bbcc2" },      // Wada 271
+    "scarlet": { bg: "#1a1110", field: "#96d1aa", accent: "#e8505f", ring: "#e5773d", float: "#d1b0a7" },          // Wada 308
+    "lilac": { bg: "#15111a", field: "#a3cb94", accent: "#b277ae", ring: "#d2493a", float: "#b8924c" }             // Wada 282
+  };
+
+  var DEFAULTS = {
+    performance: { palette: "antwerp", labels: ["Observe", "Identify", "Connect"] },
+    social: { palette: "grenadine-olive", labels: ["Listen", "Engage", "Amplify"] },
+    commerce: { palette: "pomegranate", labels: ["Discover", "Consider", "Convert"] }
+  };
+
+  var LABEL_FONT = "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&display=swap";
+  var TAU = 6.283, LOOP = 13;
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function ease(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+  function ramp(t, a, b) { return ease((t - a) / (b - a)); }
+  function dot(ctx, x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
+  function line(ctx, ax, ay, bx, by, f) {
+    if (f <= 0) return;
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + (bx - ax) * f, ay + (by - ay) * f); ctx.stroke();
+  }
+  function dist2(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return dx * dx + dy * dy; }
+
+  // Pick k dots spread out across the field (best of a few random candidates each time).
+  function spread(dots, k, filter) {
+    var pool = dots.filter(filter), out = [];
+    while (out.length < k && pool.length) {
+      var best = null, bestD = -1;
+      for (var i = 0; i < 12; i++) {
+        var c = pool[Math.floor(Math.random() * pool.length)], d = Infinity;
+        for (var j = 0; j < out.length; j++) d = Math.min(d, dist2(c, out[j]));
+        if (d > bestD) { bestD = d; best = c; }
+      }
+      out.push(best);
+      pool.splice(pool.indexOf(best), 1);
+    }
+    return out;
+  }
+
+  var MODES = {
+    performance: {
+      select: function (s) {
+        var K = s.narrow ? 7 : 10, chosen = [];
+        for (var i = 0; i < K; i++) {
+          var q = i / (K - 1);
+          var ax = s.x0 + (s.x1 - s.x0) * q;
+          var ay = s.H * (0.8 - 0.6 * Math.pow(q, 1.25)) + Math.sin(q * 9) * s.H * 0.03;
+          var best = null, bd = Infinity;
+          s.dots.forEach(function (d) {
+            if (d.sel) return;
+            var dd = (d.x - ax) * (d.x - ax) + (d.y - ay) * (d.y - ay);
+            if (dd < bd) { bd = dd; best = d; }
+          });
+          best.sel = { q: q, ax: ax, ay: ay };
+          chosen.push(best);
+        }
+        return chosen;
+      },
+      draw: function (s, ctx, t) {
+        var conn = ramp(t, 6.2, 9.4), fade = 1 - ramp(t, 10.8, 11.8), n = s.chosen.length, shown = conn * (n - 1);
+        ctx.strokeStyle = s.C.accent; ctx.lineWidth = 1.3 * s.k; ctx.globalAlpha = 0.55 * fade;
+        for (var i = 0; i < n - 1; i++) {
+          var a = s.chosen[i], b = s.chosen[i + 1];
+          line(ctx, a.px, a.py, b.px, b.py, clamp(shown - i, 0, 1));
+        }
+        if (conn > 0 && fade > 0) {
+          var lead = s.chosen[Math.min(n - 1, Math.floor(shown))], p = (s.t * 0.9) % 1;
+          ctx.strokeStyle = s.C.ring; ctx.globalAlpha = (1 - p) * 0.6 * fade;
+          ctx.beginPath(); ctx.arc(lead.px, lead.py, lead.pr + p * 18 * s.k, 0, TAU); ctx.stroke();
+        }
+      },
+      snap: function (d, t) { return ramp(t, 5.4, 6.6) * (1 - ramp(t, 11, 12.4)); },
+      size: function (d) { return 3 + 6 * Math.pow(d.sel.q, 1.4); }
+    },
+
+    social: {
+      select: function (s) {
+        var left = s.x0 + (s.x1 - s.x0) * 0.1;
+        var chosen = spread(s.dots, s.narrow ? 9 : 14, function (d) { return d.x > left && d.y > s.H * 0.14 && d.y < s.H * 0.88; });
+        var centre = { x: (s.x0 + s.x1) / 2, y: s.H * 0.5 }, origin = chosen[0];
+        chosen.forEach(function (d) { if (dist2(d, centre) < dist2(origin, centre)) origin = d; });
+        // Prim's tree from the origin gives the share order, plus a few extra links for a web feel.
+        var inTree = [origin], rest = chosen.filter(function (d) { return d !== origin; }), edges = [];
+        while (rest.length) {
+          var bestA = null, bestB = null, bd = Infinity;
+          inTree.forEach(function (a) {
+            rest.forEach(function (b) { var dd = dist2(a, b); if (dd < bd) { bd = dd; bestA = a; bestB = b; } });
+          });
+          edges.push([bestA, bestB]); inTree.push(bestB); rest.splice(rest.indexOf(bestB), 1);
+        }
+        var extra = Math.round(chosen.length * 0.35);
+        for (var e = 0; e < extra; e++) {
+          var a = chosen[Math.floor(Math.random() * chosen.length)], near = null, nd = Infinity;
+          chosen.forEach(function (b) {
+            if (b === a || edges.some(function (x) { return (x[0] === a && x[1] === b) || (x[0] === b && x[1] === a); })) return;
+            var dd = dist2(a, b);
+            if (dd < nd) { nd = dd; near = b; }
+          });
+          if (near) edges.push([a, near]);
+        }
+        chosen.forEach(function (d) { d.sel = { deg: 0, reach: Infinity }; });
+        edges.forEach(function (x, i) {
+          x[0].sel.deg++; x[1].sel.deg++;
+          x[0].sel.reach = Math.min(x[0].sel.reach, i + 1);
+          x[1].sel.reach = Math.min(x[1].sel.reach, i + 1);
+        });
+        origin.sel.reach = 0; origin.sel.origin = true;
+        s.edges = edges; s.origin = origin;
+        return chosen;
+      },
+      draw: function (s, ctx, t) {
+        var conn = ramp(t, 6, 9.6), fade = 1 - ramp(t, 10.8, 11.8), shown = conn * s.edges.length;
+        ctx.strokeStyle = s.C.accent; ctx.lineWidth = 1.2 * s.k; ctx.globalAlpha = 0.5 * fade;
+        s.edges.forEach(function (x, i) {
+          line(ctx, x[0].px, x[0].py, x[1].px, x[1].py, clamp((shown - i) * 1.6, 0, 1));
+        });
+        var o = s.origin;
+        if (conn > 0 && fade > 0) {
+          for (var r = 0; r < 2; r++) {
+            var p = (s.t * 0.6 + r * 0.5) % 1;
+            ctx.strokeStyle = s.C.ring; ctx.globalAlpha = (1 - p) * 0.5 * fade;
+            ctx.beginPath(); ctx.arc(o.px, o.py, o.pr + p * 30 * s.k, 0, TAU); ctx.stroke();
+          }
+        }
+      },
+      snap: function () { return 0; },
+      size: function (d, s, t) {
+        if (d.sel.origin) return 8;
+        var at = 6 + (d.sel.reach / s.edges.length) * 3.6;
+        return 3 + Math.min(d.sel.deg, 4) * 1.1 * ramp(t, at - 0.2, at + 0.3);
+      }
+    },
+
+    commerce: {
+      stillTime: 8.7,
+      select: function (s) {
+        s.hub = { x: s.x0 + (s.x1 - s.x0) * 0.92, y: s.H * 0.52 };
+        var reach = (s.x1 - s.x0) * 0.25;
+        var chosen = spread(s.dots, s.narrow ? 7 : 11, function (d) {
+          return d.x > s.x0 + reach * 0.3 && d.x < s.hub.x - reach && d.y > s.H * 0.14 && d.y < s.H * 0.9;
+        });
+        chosen.sort(function (a, b) { return dist2(b, s.hub) - dist2(a, s.hub); });
+        chosen.forEach(function (d, i) { d.sel = { i: i, n: chosen.length }; });
+        s.pinged = {};
+        return chosen;
+      },
+      travel: function (d, t) { var st = 8 + (d.sel.i / d.sel.n) * 1.8; return ramp(t, st, st + 0.9); },
+      move: function (d, t) { return this.travel(d, t); },
+      draw: function (s, ctx, t) {
+        var conn = ramp(t, 6, 7.6), fade = 1 - ramp(t, 10.8, 11.8), self = this, arrived = 0;
+        ctx.strokeStyle = s.C.accent; ctx.lineWidth = 1.2 * s.k;
+        s.chosen.forEach(function (d, i) {
+          var tr = self.travel(d, t);
+          if (tr >= 1) arrived++;
+          if (tr >= 1 && !s.pinged[i]) { s.pinged[i] = true; s.rings.push({ t: 0 }); }
+          ctx.globalAlpha = 0.45 * fade * (1 - tr * 0.6);
+          var f = clamp(conn * 1.5 - (d.sel.i / d.sel.n) * 0.5, 0, 1);
+          line(ctx, d.x + (s.hub.x - d.x) * tr, d.y + (s.hub.y - d.y) * tr, s.hub.x, s.hub.y, f);
+        });
+        var hubIn = ramp(t, 5.6, 6.4) * fade;
+        var hr = (8.5 + 1.6 * arrived) * s.k * hubIn;
+        if (hr > 0) { ctx.fillStyle = s.C.accent; ctx.globalAlpha = hubIn; dot(ctx, s.hub.x, s.hub.y, hr); }
+        ctx.strokeStyle = s.C.ring; ctx.lineWidth = 1.5 * s.k;
+        s.rings = s.rings.filter(function (g) {
+          g.t += s.dt * 1.2;
+          if (g.t > 1) return false;
+          ctx.globalAlpha = (1 - g.t) * 0.7;
+          ctx.beginPath(); ctx.arc(s.hub.x, s.hub.y, hr + g.t * 22 * s.k, 0, TAU); ctx.stroke();
+          return true;
+        });
+      },
+      snap: function () { return 0; },
+      size: function (d, s, t) { return 3.8 * (1 - 0.4 * this.travel(d, t)); }
+    }
+  };
+
+  // Squarespace sections keep their background in .section-background, behind the content.
+  function resolveHost(el) {
+    if (el.dataset.fill !== "section") return el;
+    var section = el.closest("section");
+    if (!section) return el;
+    el.style.display = "none";
+    return section.querySelector(".section-background") || section;
+  }
+
+  function PillarDots(source) {
+    var ds = source.dataset;
+    var pillar = MODES[ds.pillar] ? ds.pillar : "performance";
+    var defaults = DEFAULTS[pillar];
+    var el = resolveHost(source);
+    var mode = MODES[pillar];
+    var s = { t: 0, dt: 0, phase: -1, rings: [], cycle: -1, chosen: null };
+    s.C = PALETTES[ds.palette] || PALETTES[defaults.palette];
+    var full = ds.layout === "full";
+    var speed = clamp(parseFloat(ds.speed) || 1, 0.25, 3);
+    var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (getComputedStyle(el).position === "static") el.style.position = "relative";
+    var canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.style.cssText = "position:absolute;top:0;left:0;width:100%;height:100%;display:block;pointer-events:none";
+    el.insertBefore(canvas, el.firstChild);
+    var ctx = canvas.getContext("2d");
+
+    var labelEls = [];
+    if (ds.labels !== "false") {
+      var names = ds.labels ? ds.labels.split(",").map(function (x) { return x.trim(); }) : defaults.labels;
+      if (!document.querySelector('link[href="' + LABEL_FONT + '"]')) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = LABEL_FONT;
+        document.head.appendChild(link);
+      }
+      var wrap = document.createElement("div");
+      wrap.setAttribute("aria-hidden", "true");
+      wrap.style.cssText = "position:absolute;left:20px;bottom:16px;z-index:1;display:flex;gap:10px;pointer-events:none;" +
+        "font:500 10px/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#efe6ee";
+      labelEls = names.slice(0, 3).map(function (text) {
+        var item = document.createElement("span");
+        item.style.cssText = "display:inline-flex;align-items:center;gap:5px;opacity:.4;transition:opacity .4s";
+        var mark = document.createElement("i");
+        mark.style.cssText = "width:5px;height:5px;border-radius:50%;background:currentColor;transition:background .4s";
+        item.appendChild(mark);
+        item.appendChild(document.createTextNode(text));
+        wrap.appendChild(item);
+        return item;
+      });
+      el.appendChild(wrap);
+    }
+
+    function setPhase(phase) {
+      s.phase = phase;
+      labelEls.forEach(function (item, i) {
+        item.style.opacity = i === phase ? "1" : ".4";
+        item.firstChild.style.background = i === phase ? s.C.ring : "currentColor";
+      });
+    }
+
+    function build() {
+      var r = el.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      s.W = Math.max(1, r.width); s.H = Math.max(1, r.height);
+      s.k = clamp(Math.min(s.W, s.H * 1.6) / 900, 0.55, 1.4);
+      canvas.width = Math.round(s.W * dpr); canvas.height = Math.round(s.H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      s.narrow = s.W < 760;
+      s.x0 = s.narrow || full ? s.W * 0.08 : s.W * 0.4;
+      s.x1 = s.W * 0.94;
+      var n = Math.round((s.x1 - s.x0 + 80) * s.H / (s.narrow ? 1500 : 2100));
+      s.dots = [];
+      for (var i = 0; i < n; i++) {
+        s.dots.push({
+          x: s.x0 - 60 + Math.random() * (s.x1 - s.x0 + 100), y: s.H * 0.06 + Math.random() * s.H * 0.88,
+          vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 0.5) * 10,
+          base: 0.9 + Math.random() * 1.3, seed: Math.random() * TAU
+        });
+      }
+      s.cycle = -1;
+      s.chosen = null; // the old selection pointed at dots that no longer exist
+    }
+
+    function select() {
+      s.dots.forEach(function (d) { d.sel = null; });
+      s.rings = [];
+      s.chosen = mode.select(s);
+    }
+
+    // Faint homepage wave field behind everything, for continuity across pages.
+    function field() {
+      var rows = 13, gap = s.W < 640 ? 13 : 16, cols = Math.ceil(s.W / gap) + 1;
+      ctx.fillStyle = s.C.field;
+      for (var r = 0; r < rows; r++) {
+        var kk = r / (rows - 1) - 0.5;
+        ctx.globalAlpha = 0.08 * (1 - Math.abs(kk));
+        for (var c = 0; c < cols; c++) {
+          var u = c / (cols - 1), dd = u - 0.56, sp = 0.25 + 0.75 * (1 - Math.exp(-(dd * dd) / 0.05));
+          dot(ctx, u * s.W, s.H * 0.5 + kk * s.H * 0.95 * sp + Math.sin(u * 5.6 + s.t * 0.5 + kk * 1.7) * s.H * 0.05, 1);
+        }
+      }
+    }
+
+    function draw() {
+      var t = s.t % LOOP, k = s.k, cycle = Math.floor(s.t / LOOP);
+      if (!s.chosen || (cycle !== s.cycle && t >= 2.8)) { s.cycle = cycle; select(); }
+      var phase = t < 3 ? 0 : t < 6 ? 1 : t < 11.5 ? 2 : 0;
+      if (phase !== s.phase) setPhase(phase);
+
+      ctx.globalAlpha = 1; ctx.fillStyle = s.C.bg; ctx.fillRect(0, 0, s.W, s.H);
+      field();
+
+      var still = ramp(t, 2.4, 3.4) * (1 - ramp(t, 11, 12.2)); // drift pauses while identifying and connecting
+      var dim = ramp(t, 3.4, 4.6) * (1 - ramp(t, 10.8, 12));
+      var drift = (1 - still) * s.dt;
+
+      ctx.fillStyle = s.C.field;
+      s.dots.forEach(function (d) {
+        d.x += d.vx * drift; d.y += d.vy * drift;
+        if (d.x < s.x0 - 70) d.x = s.x1 + 40; else if (d.x > s.x1 + 40) d.x = s.x0 - 70;
+        if (d.y < s.H * 0.04) d.y = s.H * 0.95; else if (d.y > s.H * 0.96) d.y = s.H * 0.05;
+        if (d.sel) return;
+        var edge = s.narrow || full ? 1 : ramp(d.x, s.x0 - 70, s.x0 + 30);
+        var sh = 0.55 + 0.45 * Math.sin(s.t * 1.8 + d.seed * 3);
+        ctx.globalAlpha = (0.3 + 0.45 * sh) * (1 - 0.6 * dim) * edge;
+        dot(ctx, d.x, d.y, d.base * k);
+      });
+
+      // Identified dots: work out positions, draw the connection layer, then the dots on top.
+      var idStart = 3.2, step = 2.2 / Math.max(1, s.chosen.length);
+      s.chosen.forEach(function (d, i) {
+        var lit = ramp(t, idStart + i * step, idStart + i * step + 0.35) * (1 - ramp(t, 11, 12.4));
+        var sn = mode.snap(d, t), mv = mode.move ? mode.move(d, t) : 0;
+        var x = d.x, y = d.y;
+        if (sn) { x += (d.sel.ax - d.x) * sn; y += (d.sel.ay - d.y) * sn; }
+        if (mv) { x = d.x + (s.hub.x - d.x) * mv; y = d.y + (s.hub.y - d.y) * mv; }
+        d.px = x; d.py = y; d.lit = lit; d.ti = idStart + i * step;
+        d.pr = (d.base + (mode.size(d, s, t) - d.base) * lit) * k;
+      });
+      mode.draw(s, ctx, t);
+      s.chosen.forEach(function (d) {
+        if (mode.move && mode.move(d, t) >= 1) return;
+        ctx.globalAlpha = 0.75 + 0.25 * d.lit;
+        ctx.fillStyle = d.lit > 0.5 ? s.C.accent : s.C.field;
+        dot(ctx, d.px, d.py, Math.max(0.8, d.pr));
+        var rt = (t - d.ti) / 0.7; // reticle ring closing in as each dot is identified
+        if (rt > 0 && rt < 1) {
+          ctx.strokeStyle = s.C.accent; ctx.lineWidth = 1.2 * k; ctx.globalAlpha = Math.sin(rt * Math.PI) * 0.8;
+          ctx.beginPath(); ctx.arc(d.px, d.py, d.pr + (1 - ease(rt)) * 22 * k + 3 * k, 0, TAU); ctx.stroke();
+        }
+      });
+
+      ctx.globalAlpha = 0.9; ctx.fillStyle = s.C.float;
+      dot(ctx, s.x0 - 20 + Math.sin(s.t * 0.4) * 20 * k, s.H * 0.86 + Math.cos(s.t * 0.3) * 10 * k, 4 * k);
+      ctx.globalAlpha = 1;
+    }
+
+    function still() { s.t = mode.stillTime || 9.9; s.dt = 0; s.chosen = null; draw(); }
+
+    var last = 0, visible = true;
+    function frame(now) {
+      var dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+      last = now;
+      if (visible && !document.hidden) { s.t += dt * speed; s.dt = dt * speed; draw(); }
+      requestAnimationFrame(frame);
+    }
+
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () { build(); if (reduced) still(); else draw(); }).observe(el);
+    } else {
+      window.addEventListener("resize", function () { build(); if (reduced) still(); else draw(); });
+    }
+    if (window.IntersectionObserver) {
+      // Safari can batch several entries into one callback; the last one is current.
+      new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; }).observe(el);
+    }
+    build();
+    // Draw one frame now, so blocks below the fold aren't blank before they scroll into view.
+    if (reduced) still(); else { draw(); requestAnimationFrame(frame); }
+  }
+
+  function mountAll() {
+    var els = document.querySelectorAll("[data-pillar-dots]");
+    for (var i = 0; i < els.length; i++) {
+      if (!els[i].__pillarDots) { els[i].__pillarDots = true; new PillarDots(els[i]); }
+    }
+  }
+
+  window.PillarDots = { mountAll: mountAll, palettes: PALETTES };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountAll);
+  else mountAll();
+})();
+</script>
+<div class="keeptxt"><h1>Your Brand,<br>Made for Social.</h1><p>MajorForm is a Singapore-based social media agency bringing together strategy, content creation and social media management to help brands build a distinctive, consistent presence across TikTok, Instagram and beyond.</p></div></section>
+<section class="strip"><div class="marq"><div class="track"><figure class="gv m" tabindex="0"><div class="ph"><video src="v/sunday-bedding-ig-video.mp4" poster="v/sunday-bedding-ig-video.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/mbold-event-recap-final.mp4" poster="v/mbold-event-recap-final.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/pp-v1-about-pawpal-r2.mp4" poster="v/pp-v1-about-pawpal-r2.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/affiliate-v2-nobo-soy.mp4" poster="v/affiliate-v2-nobo-soy.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/ripple-co-reel.mp4" poster="v/ripple-co-reel.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/tgc-brand-film.mp4" poster="v/tgc-brand-film.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/yourpafon-video-1.mp4" poster="v/yourpafon-video-1.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/soundpeats-wumahdakota-r1.mp4" poster="v/soundpeats-wumahdakota-r1.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/affiliate-v3-kupaa.mp4" poster="v/affiliate-v3-kupaa.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/pp-v4-rest-paws-ep-1.mp4" poster="v/pp-v4-rest-paws-ep-1.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/urban-company-4.mp4" poster="v/urban-company-4.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/mbold-shirley-zul-final.mp4" poster="v/mbold-shirley-zul-final.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/sunday-bedding-ig-video.mp4" poster="v/sunday-bedding-ig-video.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/mbold-event-recap-final.mp4" poster="v/mbold-event-recap-final.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/pp-v1-about-pawpal-r2.mp4" poster="v/pp-v1-about-pawpal-r2.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/affiliate-v2-nobo-soy.mp4" poster="v/affiliate-v2-nobo-soy.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/ripple-co-reel.mp4" poster="v/ripple-co-reel.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/tgc-brand-film.mp4" poster="v/tgc-brand-film.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/yourpafon-video-1.mp4" poster="v/yourpafon-video-1.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/soundpeats-wumahdakota-r1.mp4" poster="v/soundpeats-wumahdakota-r1.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/affiliate-v3-kupaa.mp4" poster="v/affiliate-v3-kupaa.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/pp-v4-rest-paws-ep-1.mp4" poster="v/pp-v4-rest-paws-ep-1.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/urban-company-4.mp4" poster="v/urban-company-4.jpg" muted loop playsinline preload="none"></video></div></figure><figure class="gv m" tabindex="0"><div class="ph"><video src="v/mbold-shirley-zul-final.mp4" poster="v/mbold-shirley-zul-final.jpg" muted loop playsinline preload="none"></video></div></figure></div></div></section>
+
+<section><div class="top"><div><p class="eb">What we handle</p><h2>Full-service social media management in Singapore</h2></div><p class="lede sm">We plan, film, edit and post social content for consumer brands, service-based businesses and even personal brands.</p></div><div class="svcs reveal"><article class="svc"><span class="n">01</span><h3>Content strategy</h3><p>Content pillars, posting cadence and platform priorities, planned around your goals and audience.</p></article><article class="svc"><span class="n">02</span><h3>Content production</h3><p>Short-form video, carousels, UGC-style reels and ad creatives, made for the platform they're going on.</p></article><article class="svc"><span class="n">03</span><h3>Posting and reporting</h3><p>Scheduling, posting and a monthly review, with what we learn fed into the next month's content.</p></article></div></section>
+
+<section><div class="top"><div><p class="eb">Our work</p><h2>Social content that tells your story</h2></div><p class="lede sm">Shot and edited in-house for organic posts and paid ads. Tap the story on the left to skip ahead. Hover over any video to see the brand.</p></div>
+<div class="work"><div class="story" id="story" data-list='[{"n": "mbold-event-recap-final", "b": "MBold", "c": "Event recap"}, {"n": "yourpafon-video-1", "b": "Yourpafon", "c": "Fashion film"}, {"n": "wumahdakota-taobao-r2", "b": "Taobao", "c": "Creator video"}, {"n": "im-v7-bootcamp", "b": "IM", "c": "Programme promo"}, {"n": "ripple-co-reel", "b": "Ripple+ Home", "c": "Product reel"}]' tabindex="0" aria-label="Story reel: tap the right side for the next video, the left side for the previous one">
+<video id="sv" src="v/mbold-event-recap-final.mp4" poster="v/mbold-event-recap-final.jpg" muted playsinline preload="metadata"></video>
+<div class="sbars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<div class="shead"><b id="sb">MBold</b><span id="sc">Event recap</span></div>
+<button class="snd big" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div><figure class="gv" tabindex="0"><div class="ph"><video src="v/sunday-bedding-ig-video.mp4" poster="v/sunday-bedding-ig-video.jpg" muted loop playsinline preload="none"></video><span class="hov"><b>Sunday Bedding</b><span>Bedroom reset reel</span></span><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div></figure><figure class="gv" tabindex="0"><div class="ph"><video src="v/mbold-rick-roland-final.mp4" poster="v/mbold-rick-roland-final.jpg" muted loop playsinline preload="none"></video><span class="hov"><b>MBold</b><span>Member story</span></span><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div></figure><figure class="gv" tabindex="0"><div class="ph"><video src="v/soundpeats-wumahdakota-r1.mp4" poster="v/soundpeats-wumahdakota-r1.jpg" muted loop playsinline preload="none"></video><span class="hov"><b>SoundPeats</b><span>Creator collab</span></span><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div></figure><figure class="gv" tabindex="0"><div class="ph"><video src="v/urban-company-4.mp4" poster="v/urban-company-4.jpg" muted loop playsinline preload="none"></video><span class="hov"><b>Urban Company</b><span>Short ad</span></span><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div></figure><figure class="gv" tabindex="0"><div class="ph"><video src="v/mbold-shirley-zul-final.mp4" poster="v/mbold-shirley-zul-final.jpg" muted loop playsinline preload="none"></video><span class="hov"><b>MBold</b><span>Member story</span></span><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div></figure><figure class="gv" tabindex="0"><div class="ph"><video src="v/im-v3-secondary-r2.mp4" poster="v/im-v3-secondary-r2.jpg" muted loop playsinline preload="none"></video><span class="hov"><b>IM</b><span>Explainer</span></span><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div></figure><figure class="gv" tabindex="0"><div class="ph"><video src="v/pp-v10-cat-expo-2.mp4" poster="v/pp-v10-cat-expo-2.jpg" muted loop playsinline preload="none"></video><span class="hov"><b>PawPal</b><span>Event vlog</span></span><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div></figure><figure class="gv" tabindex="0"><div class="ph"><video src="v/tgc-stain-remover.mp4" poster="v/tgc-stain-remover.jpg" muted loop playsinline preload="none"></video><span class="hov"><b>The Generation Clean</b><span>Laundry</span></span><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div></figure></div></section>
+
+<section class="cs tgc"><div class="cshead"><div><p class="eb">Case study · The Generation Clean</p><h2>Room by room, for Instagram and Meta ads</h2>
+<p class="lede sm">The Generation Clean curates safe, non-toxic essentials for the home and family. We handled concept, storyboarding, shooting and editing for a series showing each product in the part of the home it's made for.</p>
+<dl class="facts"><div><dt>Services</dt><dd>Video production, Meta ads</dd></div><div><dt>Market</dt><dd>Singapore</dd></div><div><dt>Videos</dt><dd>6</dd></div></dl>
+<a class="lnk">Read The Generation Clean case study &rarr;</a></div>
+<div class="tgcimg"><img src="v/tgc-hero.jpg" alt="The Generation Clean products at home"></div></div>
+<div class="rooms"><figure class="gv room" tabindex="0"><div class="ph"><video src="v/tgc-brand-film.mp4" poster="v/tgc-brand-film.jpg" muted loop playsinline preload="none"></video><span class="hov"><b>The Generation Clean</b><span>Whole home</span></span><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div></figure><figure class="gv room" tabindex="0"><div class="ph"><video src="v/tgc-all-purpose.mp4" poster="v/tgc-all-purpose.jpg" muted loop playsinline preload="none"></video><span class="hov"><b>The Generation Clean</b><span>Kitchen and dining</span></span><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div></figure><figure class="gv room" tabindex="0"><div class="ph"><video src="v/tgc-floor-cleaner.mp4" poster="v/tgc-floor-cleaner.jpg" muted loop playsinline preload="none"></video><span class="hov"><b>The Generation Clean</b><span>Living room</span></span><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div></figure><figure class="gv room" tabindex="0"><div class="ph"><video src="v/tgc-stain-remover.mp4" poster="v/tgc-stain-remover.jpg" muted loop playsinline preload="none"></video><span class="hov"><b>The Generation Clean</b><span>Laundry</span></span><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div></figure><figure class="gv room" tabindex="0"><div class="ph"><video src="v/tgc-baby-shampoo.mp4" poster="v/tgc-baby-shampoo.jpg" muted loop playsinline preload="none"></video><span class="hov"><b>The Generation Clean</b><span>Bathtime</span></span><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div></figure><figure class="gv room" tabindex="0"><div class="ph"><video src="v/tgc-personal-care.mp4" poster="v/tgc-personal-care.jpg" muted loop playsinline preload="none"></video><span class="hov"><b>The Generation Clean</b><span>Personal care</span></span><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button></div></figure></div></section>
+
+<section class="shopv"><div class="top"><div><p class="eb">Shoppable video</p><h2>Affiliate videos that sell the product</h2></div><p class="lede sm">Short demos that show a product being unboxed, used and enjoyed, made to sit next to a shop link.</p></div>
+<div class="shops"><figure class="gv sp" tabindex="0"><div class="ph"><video src="v/affiliate-v1-dji-mic.mp4" poster="v/affiliate-v1-dji-mic.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button><div class="tag"><span class="logo"><img src="v/logo-dji.png" alt="DJI Mic Mini logo"></span><span><b>DJI Mic Mini</b><small>Unboxing and features</small></span><em>Shop</em></div></div></figure><figure class="gv sp" tabindex="0"><div class="ph"><video src="v/affiliate-v2-nobo-soy.mp4" poster="v/affiliate-v2-nobo-soy.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button><div class="tag"><span class="logo"><img src="v/logo-nobo.png" alt="nobo Soy Milk logo"></span><span><b>nobo Soy Milk</b><small>Recipe demo</small></span><em>Shop</em></div></div></figure><figure class="gv sp" tabindex="0"><div class="ph"><video src="v/affiliate-v3-kupaa.mp4" poster="v/affiliate-v3-kupaa.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button><div class="tag"><span class="logo"><img src="v/logo-kupaa.png" alt="Kūpaa logo"></span><span><b>Kūpaa</b><small>Product demo</small></span><em>Shop</em></div></div></figure></div></section>
+
+<section class="cs paw"><div class="pawgrid"><div class="pawtxt"><p class="eb">Case study · PawPal</p><h2>A brand story, a series and an event, all on one feed</h2>
+<p class="lede sm">For PawPal we made content in three shapes: a brand story about why PawPal started, an episodic series and on-the-ground event coverage.</p>
+<ol class="eps"><li><b>Brand profile</b><span>About PawPal</span></li><li><b>Series</b><span>Rest Paws, episode 1</span></li><li><b>Event</b><span>Cat expo vlog</span></li></ol><a class="lnk">Read the PawPal case study &rarr;</a></div>
+<div class="pawv"><figure class="gv p1" tabindex="0"><div class="ph"><video src="v/pp-v1-about-pawpal-r2.mp4" poster="v/pp-v1-about-pawpal-r2.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button><span class="kind">Brand profile</span></div></figure><figure class="gv p2" tabindex="0"><div class="ph"><video src="v/pp-v4-rest-paws-ep-1.mp4" poster="v/pp-v4-rest-paws-ep-1.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button><span class="kind">Series</span></div></figure><figure class="gv p3" tabindex="0"><div class="ph"><video src="v/pp-v10-cat-expo-2.mp4" poster="v/pp-v10-cat-expo-2.jpg" muted loop playsinline preload="none"></video><button class="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 5 6m0-6-5 6"/></svg></button><span class="kind">Event</span></div></figure></div></div></section>
+
+<section><p class="eb">How it works</p><h2>We are an end-to-end social partner</h2><ol class="proc"><li><b>Foundation</b><span>Positioning, audience, competitors and goals, then pillars, cadence and your first content calendar.</span></li><li><b>Production</b><span>Video, carousels, statics and captions for each platform. You review, we refine, it goes live on schedule.</span></li><li><b>Iteration</b><span>Each cycle we look at what worked and why, and feed it into the next round.</span></li></ol></section>
+<section class="two"><div><p class="eb">FAQ</p><h2>Social media management questions</h2></div><div class="faq"><details open><summary>Can I order content without committing to a full retainer?</summary><p>Yes. You can commission one-off content packs or work with us month to month.</p></details><details><summary>Do you make short-form video for TikTok and Reels that works as ads?</summary><p>Yes. Every video is scripted, shot and edited with the hook, engagement and conversion in mind.</p></details><details><summary>What's included in a typical package?</summary><p>A strategy call, creative brief, content calendar, scripting, production, editing and performance recommendations.</p></details><details><summary>How do you measure performance?</summary><p>Platform analytics such as Meta Ads Manager and TikTok: views, click-through rates, engagement and conversions.</p></details></div></section></div></div><script>{
+const vs=[...document.querySelectorAll('video')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.35});
+vs.forEach(v=>io.observe(v));
+const btns=[...document.querySelectorAll('.snd')];
+btns.forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',e=>{e.stopPropagation();const v=b.parentElement.querySelector('video'),on=v.muted;vs.forEach(x=>x.muted=true);btns.forEach(x=>x.setAttribute('aria-pressed','false'));if(on){v.muted=false;b.setAttribute('aria-pressed','true');v.play().catch(()=>{})}})});
+// story player
+const st=document.getElementById('story');
+if(st){const L=JSON.parse(st.dataset.list),v=st.querySelector('video'),bars=[...st.querySelectorAll('.sbars b')],sb=st.querySelector('#sb'),sc=st.querySelector('#sc');let i=0;const MAX=8;
+ const go=k=>{i=(k+L.length)%L.length;const s=L[i];v.src='v/'+s.n+'.mp4';v.poster='v/'+s.n+'.jpg';sb.textContent=s.b;sc.textContent=s.c;bars.forEach((b,j)=>b.style.width=j<i?'100%':'0');v.play().catch(()=>{})};
+ v.addEventListener('timeupdate',()=>{const d=Math.min(MAX,v.duration||MAX),p=Math.min(1,v.currentTime/d);bars[i].style.width=p*100+'%';if(p>=1)go(i+1)});
+ v.addEventListener('ended',()=>go(i+1));
+ st.addEventListener('click',e=>{if(e.target.closest('.snd'))return;const r=st.getBoundingClientRect();go(e.clientX-r.left<r.width/3?i-1:i+1)});
+ st.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});}
+
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.35});
+document.querySelectorAll('.reveal .svc').forEach(x=>rv.observe(x));
+const pg=document.getElementById('pg'),pcs=[...document.querySelectorAll('.pv button')];
+pcs.forEach(b=>{b.setAttribute('aria-pressed',b.dataset.p===pg.dataset.pal);b.addEventListener('click',()=>{pg.dataset.pal=b.dataset.p;pcs.forEach(x=>x.setAttribute('aria-pressed',x===b))})});
+}
+</script></body></html>
