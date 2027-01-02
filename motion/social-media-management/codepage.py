@@ -56,7 +56,7 @@ pre{{margin:0;padding:14px;max-height:180px;overflow:auto;font:12.5px/1.5 ui-mon
 <header class="top"><div class="in"><h1>Social Media Management: code blocks</h1>
 <p>Your hero stays exactly as it is. Everything here goes below it: upload the videos, update the page settings, paste the header code, then add the eight blocks top to bottom, each in its own section. Remove the old sections below the hero as you replace them. Your closing "Talk to our strategists" section can stay.</p>
 <p><a href="preview.html">Open the full-page preview</a></p></div></header>
-<main><div class="note"><b>Before going live:</b> brand names Taobao, Ripple+ Home and SoundPeats are read from file names, so please confirm them.</div>
+<main>
 {"".join(sec(*s) for s in steps)}</main>
 <script>
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{{const t=document.getElementById(b.dataset.target).textContent;

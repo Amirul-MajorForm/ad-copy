@@ -21,7 +21,7 @@ URL = SITE + "/social-media-management-singapore-2026"
 TGC_URL = SITE + "/our-work/the-generation-clean-attitude-social-media-video-majorform-2026"
 PAWPAL_URL = SITE + "/our-work/pawpal-social-media-pet-brand-singapore-2026"
 
-# name -> (brand, what it is). Brands marked "confirm" are read from file names and still need checking.
+# name -> (brand, what it is). All brand names confirmed.
 M = {
     "smm-sunday-bedding": ("Sunday Bedding", "Bedroom reset reel"), "smm-mbold-recap": ("MBold", "Event recap"),
     "smm-mbold-rick": ("MBold", "Member story"), "smm-mbold-shirley": ("MBold", "Member story"),
@@ -35,7 +35,7 @@ M = {
     "tgc-floor-cleaner": ("The Generation Clean", "Living room"), "tgc-stain-remover": ("The Generation Clean", "Laundry"),
     "tgc-baby-shampoo": ("The Generation Clean", "Bathtime"), "tgc-personal-care": ("The Generation Clean", "Personal care"),
 }
-CONFIRM = ["Taobao", "Ripple+ Home", "SoundPeats"]
+CONFIRM = []  # all brand names confirmed
 STRIP = ["smm-sunday-bedding", "smm-mbold-recap", "smm-pawpal-brand", "smm-nobo", "smm-ripple", "tgc-brand-film",
          "smm-yourpafon", "smm-soundpeats", "smm-kupaa", "smm-pawpal-series", "smm-urban-company", "smm-mbold-shirley"]
 STORY = ["smm-mbold-recap", "smm-yourpafon", "smm-taobao", "smm-im-bootcamp", "smm-ripple"]
@@ -416,7 +416,7 @@ def main():
         ".ht p{margin:0;color:#f1efe8;font-size:18px;line-height:1.2;max-width:56ch}.band,.sec{padding:80px max(16px,calc(50% - 560px))}.sec+.sec{padding-top:0}"
         "</style><body>" + hero + body + header().split("-->", 1)[1].replace("/s/", "v/") + "</body></html>")
     print("blocks:", {k: f"{len(h) // 1024} KB" for k, h in live.items()}, "| header", len(header()) // 1024, "KB")
-    print("still needed:", gaps + [f"confirm brand names: {', '.join(CONFIRM)}"])
+    print("still needed:", gaps + ([f"confirm brand names: {', '.join(CONFIRM)}"] if CONFIRM else []) or "nothing")
 
 if __name__ == "__main__":
     main()
