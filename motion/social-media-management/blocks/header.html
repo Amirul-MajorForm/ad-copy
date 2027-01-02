@@ -1,0 +1,181 @@
+<!-- MajorForm Social Media Management page header. Paste into Page Settings > Advanced > Page Header Code Injection,
+     below the pillar dots code if that lives here too. Schema (Service, breadcrumbs, FAQs word for word), the script that
+     matches block headings to your site's H2 size, and the video player. -->
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://www.majorform.co/social-media-management-singapore-2026/#service",
+    "name": "Social media management",
+    "serviceType": "Social media management",
+    "url": "https://www.majorform.co/social-media-management-singapore-2026",
+    "provider": {
+      "@id": "https://www.majorform.co/#organization"
+    },
+    "description": "Strategy, content creation and social media management for consumer brands, service-based businesses and personal brands: content pillars and calendars, short-form video, carousels and ad creatives, posting and monthly reporting.",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Singapore"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Social media management services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Content strategy",
+            "description": "Content pillars, posting cadence and platform priorities, planned around your goals and audience."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Content production",
+            "description": "Short-form video, carousels, UGC-style reels and ad creatives, made for the platform they're going on."
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Posting and reporting",
+            "description": "Scheduling, posting and a monthly review, with what we learn fed into the next month's content."
+          }
+        }
+      ]
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.majorform.co/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Social media management",
+        "item": "https://www.majorform.co/social-media-management-singapore-2026"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://www.majorform.co/social-media-management-singapore-2026/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I order content without committing to a full retainer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can commission one-off content packs or work with us month to month."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you make short-form video for TikTok and Reels that works as ads?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every video is scripted, shot and edited with the hook, engagement and conversion in mind."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What's included in a typical package?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A strategy call, creative brief, content calendar, scripting, production, editing and performance recommendations."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do you measure performance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Platform analytics such as Meta Ads Manager and TikTok: views, click-through rates, engagement and conversions."
+        }
+      }
+    ]
+  }
+]
+</script>
+<script>
+(function () {
+  if (window.mfCaseH2) return; window.mfCaseH2 = true;
+  function measure() {
+    var host = document.querySelector(".sqs-block-content"); if (!host) return;
+    var probe = document.createElement("div"); probe.className = "sqs-html-content"; probe.style.cssText = "position:absolute;visibility:hidden;left:-9999px";
+    probe.innerHTML = "<h2>Ag</h2>"; host.appendChild(probe);
+    var cs = getComputedStyle(probe.firstChild), root = document.documentElement.style;
+    root.setProperty("--mf-h2", cs.fontSize); root.setProperty("--mf-h2-font", cs.fontFamily);
+    root.setProperty("--mf-h2-weight", cs.fontWeight); root.setProperty("--mf-h2-ls", cs.letterSpacing === "normal" ? "0" : cs.letterSpacing);
+    probe.remove();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", measure); else measure();
+  window.addEventListener("resize", measure);
+})();
+</script>
+<script>
+/* MajorForm Social Media Management page.
+   Plays each video silently while it is on screen, runs the sound buttons (one video at a time), the story reel and the
+   service cards rising in. Without this script the videos keep their normal controls and the cards stay visible. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) document.documentElement.classList.add("msm-js");
+  function run() {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var vs = [].slice.call(document.querySelectorAll(".msm video"));
+    var btns = [].slice.call(document.querySelectorAll(".msm .msm-snd"));
+    vs.forEach(function (v) { v.removeAttribute("controls"); v.muted = true; });
+    btns.forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var v = b.parentNode.querySelector("video"), on = v.muted;
+        vs.forEach(function (x) { x.muted = true; }); btns.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        if (on) { v.muted = false; b.setAttribute("aria-pressed", "true"); var pr = v.play(); if (pr) pr.catch(function () {}); }
+      });
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { var pr = en.target.play(); if (pr) pr.catch(function () {}); } else en.target.pause(); });
+    }, { threshold: 0.35 });
+    vs.forEach(function (v) { io.observe(v); });
+    [].forEach.call(document.querySelectorAll(".msm-story"), function (st) {
+      var L = JSON.parse(st.getAttribute("data-list")), v = st.querySelector("video"), bars = st.querySelectorAll(".msm-bars b"),
+          hb = st.querySelector(".msm-shead b"), hs = st.querySelector(".msm-shead span"), i = 0, MAX = 8;
+      v.loop = false;
+      function go(k) {
+        i = (k + L.length) % L.length; var s = L[i];
+        v.src = s.s; if (s.p) v.poster = s.p; else v.removeAttribute("poster");
+        hb.textContent = s.b; hs.textContent = s.c; v.setAttribute("aria-label", s.b + ": " + s.c);
+        for (var j = 0; j < bars.length; j++) bars[j].style.width = j < i ? "100%" : "0";
+        var pr = v.play(); if (pr) pr.catch(function () {});
+      }
+      v.addEventListener("timeupdate", function () {
+        var d = Math.min(MAX, v.duration || MAX), pc = Math.min(1, v.currentTime / d);
+        bars[i].style.width = pc * 100 + "%"; if (pc >= 1) go(i + 1);
+      });
+      v.addEventListener("ended", function () { go(i + 1); });
+      st.addEventListener("click", function (ev) {
+        if (ev.target.closest(".msm-snd")) return;
+        var r = st.getBoundingClientRect(); go(ev.clientX - r.left < r.width / 3 ? i - 1 : i + 1);
+      });
+      st.addEventListener("keydown", function (ev) { if (ev.key === "ArrowRight") go(i + 1); if (ev.key === "ArrowLeft") go(i - 1); });
+    });
+    var rv = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("msm-in"); rv.unobserve(en.target); } });
+    }, { threshold: 0.35 });
+    [].forEach.call(document.querySelectorAll(".msm--handle .msm-svc"), function (c) { rv.observe(c); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
+</script>

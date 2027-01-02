@@ -1,0 +1,22 @@
+Upload each file through a link: select text > link > File > upload. Keep the names exactly as below (lowercase).
+They are then served at /s/<name>.mp4, which is what the blocks point to.
+
+smm-dji-mic.mp4   (3.9 MB)
+smm-im-bootcamp.mp4   (6.5 MB)
+smm-im-explainer.mp4   (3.3 MB)
+smm-kupaa.mp4   (5.6 MB)
+smm-mbold-recap.mp4   (9.1 MB)
+smm-mbold-rick.mp4   (12.3 MB)
+smm-mbold-shirley.mp4   (8.0 MB)
+smm-nobo.mp4   (4.0 MB)
+smm-pawpal-brand.mp4   (4.9 MB)
+smm-pawpal-event.mp4   (5.4 MB)
+smm-pawpal-series.mp4   (6.9 MB)
+smm-ripple.mp4   (2.5 MB)
+smm-soundpeats.mp4   (4.0 MB)
+smm-sunday-bedding.mp4   (7.4 MB)
+smm-taobao.mp4   (3.6 MB)
+smm-urban-company.mp4   (0.6 MB)
+smm-yourpafon.mp4   (7.5 MB)
+
+Already uploaded for The Generation Clean case study (no need to upload again): tgc-brand-film.mp4, tgc-all-purpose.mp4, tgc-floor-cleaner.mp4, tgc-stain-remover.mp4, tgc-baby-shampoo.mp4, tgc-personal-care.mp4

@@ -1,0 +1,53 @@
+<!-- MajorForm Social Media Management: what we handle, three service cards that rise in as you scroll.
+     Paste into its own Squarespace Code block, with Display Source turned off. No scripts. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600&family=Space+Grotesk:wght@400;500&display=swap">
+<style>
+  .msm { --ink: #0b1220; --text: #3d4350; --muted: #6b7180; --rule: rgba(11, 18, 32, .14); --card: #eef1f4; --acc: #2f5bff; --lime: #c6f36d;
+    container-type: inline-size; font-family: "Space Grotesk", system-ui, sans-serif; color: var(--text); font-size: 16px; line-height: 1.5; }
+  .msm * { box-sizing: border-box; }
+  .msm h2, .msm h3, .msm p, .msm ul, .msm ol, .msm li, .msm dl, .msm dd, .msm figure { margin: 0 !important; }
+  .msm .msm-h2 { color: var(--ink); font-family: var(--mf-h2-font, "DM Sans", "Helvetica Neue", Arial, sans-serif); font-weight: var(--mf-h2-weight, 600);
+    font-size: var(--mf-h2, clamp(28px, 4cqi, 42px)); letter-spacing: var(--mf-h2-ls, -.03em); line-height: 1.05; text-transform: none; text-wrap: balance; }
+  .msm .msm-eb { margin-bottom: 8px !important; font-size: 11.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .msm .msm-lede { font-size: 16px; line-height: 1.4; max-width: 52ch; text-wrap: pretty; }
+  /* heading and intro side by side; the intro starts level with the top of the heading */
+  .msm .msm-top { display: grid; gap: 12px 48px; margin-bottom: 24px; }
+  @container (min-width: 860px) { .msm .msm-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .msm .msm-top > .msm-lede { padding-top: 24px; } }
+  .msm .msm-lnk { display: inline-block; margin-top: 20px; color: var(--ink) !important; font-weight: 500; text-decoration: none !important; border-bottom: 1px solid currentColor; }
+  .msm .msm-lnk:hover { color: var(--acc) !important; }
+  .msm a:focus-visible, .msm button:focus-visible, .msm figure:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+  /* videos: 9:16, posters first, played by the header script while on screen */
+  .msm .msm-ph { position: relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #dfe3e8; }
+  .msm .msm-ph video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .msm .msm-snd { position: absolute; right: 7px; bottom: 7px; z-index: 3; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(11, 18, 32, .55); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform .15s; }
+  .msm .msm-snd[hidden] { display: none; }
+  .msm .msm-snd::before { content: ""; position: absolute; inset: -9px; }
+  .msm .msm-snd:hover { transform: scale(1.08); }
+  .msm .msm-snd .msm-on, .msm .msm-snd[aria-pressed="true"] .msm-off { display: none; }
+  .msm .msm-snd[aria-pressed="true"] .msm-on { display: inline; }
+  .msm .msm-snd[aria-pressed="true"] { background: var(--lime); color: var(--ink); }
+  /* brand and description appear on hover, or on tap on phones */
+  .msm .msm-hov { position: absolute; left: 7px; top: 7px; max-width: calc(100% - 14px); display: grid; padding: 4px 8px; border-radius: 9px;
+    background: rgba(255, 255, 255, .94); font-size: 10.5px; line-height: 1.15; color: var(--text); opacity: 0; transform: translateY(-6px);
+    transition: opacity .2s, transform .2s; pointer-events: none; }
+  .msm .msm-hov b { font-size: 11.5px; font-weight: 500; color: var(--ink); }
+  .msm figure:hover .msm-hov, .msm figure:focus-within .msm-hov { opacity: 1; transform: none; }
+  .msm figure { outline: 0; }
+  @media (prefers-reduced-motion: reduce) { .msm *, .msm *::before { animation: none !important; transition: none !important; } }
+
+  .msm--handle .msm-svcs { display: grid; gap: 14px; }
+  @container (min-width: 760px) { .msm--handle .msm-svcs { grid-template-columns: repeat(3, 1fr); } }
+  .msm--handle .msm-svc { background: var(--card); border-radius: 18px; padding: 22px; }
+  .msm--handle .msm-n { display: inline-block; font: 600 14px "DM Sans", sans-serif; color: var(--acc); }
+  .msm--handle h3 { margin: 6px 0 6px !important; font: 600 20px/1.15 "DM Sans", sans-serif; color: var(--ink); letter-spacing: -.01em; text-transform: none; }
+  .msm--handle .msm-svc p { font-size: 15px; line-height: 1.45; }
+  /* the header script adds msm-js to the page; only then do the cards start hidden and rise in one after another */
+  .msm-js .msm--handle .msm-svc { opacity: 0; transform: translateY(24px); transition: opacity .6s cubic-bezier(.2, .7, .2, 1), transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .msm-js .msm--handle .msm-n { opacity: 0; transform: scale(.6); transition: opacity .4s .25s, transform .5s .25s cubic-bezier(.3, 1.6, .5, 1); }
+  .msm-js .msm--handle .msm-svc.msm-in, .msm-js .msm--handle .msm-svc.msm-in .msm-n { opacity: 1; transform: none; }
+  .msm-js .msm--handle .msm-svc:nth-child(2) { transition-delay: .18s; } .msm-js .msm--handle .msm-svc:nth-child(2) .msm-n { transition-delay: .43s; }
+  .msm-js .msm--handle .msm-svc:nth-child(3) { transition-delay: .36s; } .msm-js .msm--handle .msm-svc:nth-child(3) .msm-n { transition-delay: .61s; }
+  @media (prefers-reduced-motion: reduce) { .msm-js .msm--handle .msm-svc, .msm-js .msm--handle .msm-n { opacity: 1; transform: none; } }
+</style>
+<div class="msm msm--handle"><div class="msm-top"><div><p class="msm-eb">What we handle</p><h2 class="msm-h2">Full-service social media management in Singapore</h2></div><p class="msm-lede">We plan, film, edit and post social content for consumer brands, service-based businesses and even personal brands.</p></div><div class="msm-svcs"><article class="msm-svc"><span class="msm-n">01</span><h3>Content strategy</h3><p>Content pillars, posting cadence and platform priorities, planned around your goals and audience.</p></article><article class="msm-svc"><span class="msm-n">02</span><h3>Content production</h3><p>Short-form video, carousels, UGC-style reels and ad creatives, made for the platform they&#x27;re going on.</p></article><article class="msm-svc"><span class="msm-n">03</span><h3>Posting and reporting</h3><p>Scheduling, posting and a monthly review, with what we learn fed into the next month&#x27;s content.</p></article></div></div>

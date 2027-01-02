@@ -1,0 +1,47 @@
+<!-- MajorForm Social Media Management: FAQs (the same text is in the FAQ schema in the page header).
+     Paste into its own Squarespace Code block, with Display Source turned off. No scripts. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600&family=Space+Grotesk:wght@400;500&display=swap">
+<style>
+  .msm { --ink: #0b1220; --text: #3d4350; --muted: #6b7180; --rule: rgba(11, 18, 32, .14); --card: #eef1f4; --acc: #2f5bff; --lime: #c6f36d;
+    container-type: inline-size; font-family: "Space Grotesk", system-ui, sans-serif; color: var(--text); font-size: 16px; line-height: 1.5; }
+  .msm * { box-sizing: border-box; }
+  .msm h2, .msm h3, .msm p, .msm ul, .msm ol, .msm li, .msm dl, .msm dd, .msm figure { margin: 0 !important; }
+  .msm .msm-h2 { color: var(--ink); font-family: var(--mf-h2-font, "DM Sans", "Helvetica Neue", Arial, sans-serif); font-weight: var(--mf-h2-weight, 600);
+    font-size: var(--mf-h2, clamp(28px, 4cqi, 42px)); letter-spacing: var(--mf-h2-ls, -.03em); line-height: 1.05; text-transform: none; text-wrap: balance; }
+  .msm .msm-eb { margin-bottom: 8px !important; font-size: 11.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .msm .msm-lede { font-size: 16px; line-height: 1.4; max-width: 52ch; text-wrap: pretty; }
+  /* heading and intro side by side; the intro starts level with the top of the heading */
+  .msm .msm-top { display: grid; gap: 12px 48px; margin-bottom: 24px; }
+  @container (min-width: 860px) { .msm .msm-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .msm .msm-top > .msm-lede { padding-top: 24px; } }
+  .msm .msm-lnk { display: inline-block; margin-top: 20px; color: var(--ink) !important; font-weight: 500; text-decoration: none !important; border-bottom: 1px solid currentColor; }
+  .msm .msm-lnk:hover { color: var(--acc) !important; }
+  .msm a:focus-visible, .msm button:focus-visible, .msm figure:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+  /* videos: 9:16, posters first, played by the header script while on screen */
+  .msm .msm-ph { position: relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #dfe3e8; }
+  .msm .msm-ph video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .msm .msm-snd { position: absolute; right: 7px; bottom: 7px; z-index: 3; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(11, 18, 32, .55); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform .15s; }
+  .msm .msm-snd[hidden] { display: none; }
+  .msm .msm-snd::before { content: ""; position: absolute; inset: -9px; }
+  .msm .msm-snd:hover { transform: scale(1.08); }
+  .msm .msm-snd .msm-on, .msm .msm-snd[aria-pressed="true"] .msm-off { display: none; }
+  .msm .msm-snd[aria-pressed="true"] .msm-on { display: inline; }
+  .msm .msm-snd[aria-pressed="true"] { background: var(--lime); color: var(--ink); }
+  /* brand and description appear on hover, or on tap on phones */
+  .msm .msm-hov { position: absolute; left: 7px; top: 7px; max-width: calc(100% - 14px); display: grid; padding: 4px 8px; border-radius: 9px;
+    background: rgba(255, 255, 255, .94); font-size: 10.5px; line-height: 1.15; color: var(--text); opacity: 0; transform: translateY(-6px);
+    transition: opacity .2s, transform .2s; pointer-events: none; }
+  .msm .msm-hov b { font-size: 11.5px; font-weight: 500; color: var(--ink); }
+  .msm figure:hover .msm-hov, .msm figure:focus-within .msm-hov { opacity: 1; transform: none; }
+  .msm figure { outline: 0; }
+  @media (prefers-reduced-motion: reduce) { .msm *, .msm *::before { animation: none !important; transition: none !important; } }
+
+  .msm--faq .msm-fg { display: grid; gap: 24px; }
+  @container (min-width: 860px) { .msm--faq .msm-fg { grid-template-columns: .8fr 1.2fr; } }
+  .msm--faq details { border-top: 1px solid var(--rule); padding: 14px 0; } .msm--faq details:last-child { border-bottom: 1px solid var(--rule); }
+  .msm--faq summary { position: relative; display: block; cursor: pointer; list-style: none; padding-right: 32px; font-weight: 500; color: var(--ink); }
+  .msm--faq summary::-webkit-details-marker { display: none; }
+      .msm--faq summary::after { content: "+"; position: absolute; right: 4px; top: 0; font-size: 20px; line-height: 1.1; color: var(--acc); transition: transform .2s; } .msm--faq details[open] summary::after { transform: rotate(45deg); }
+  .msm--faq details p { margin-top: 8px !important; font-size: 15px; line-height: 1.45; max-width: 60ch; }
+</style>
+<div class="msm msm--faq"><div class="msm-fg"><div><p class="msm-eb">FAQ</p><h2 class="msm-h2">Social media management questions</h2></div><div><details open><summary><span>Can I order content without committing to a full retainer?</span></summary><p>Yes. You can commission one-off content packs or work with us month to month.</p></details><details><summary><span>Do you make short-form video for TikTok and Reels that works as ads?</span></summary><p>Yes. Every video is scripted, shot and edited with the hook, engagement and conversion in mind.</p></details><details><summary><span>What&#x27;s included in a typical package?</span></summary><p>A strategy call, creative brief, content calendar, scripting, production, editing and performance recommendations.</p></details><details><summary><span>How do you measure performance?</span></summary><p>Platform analytics such as Meta Ads Manager and TikTok: views, click-through rates, engagement and conversions.</p></details></div></div></div>
