@@ -1,6 +1,15 @@
 Upload each file through a link: select text > link > File > upload. Keep the names exactly as below (lowercase).
 They are then served at /s/<name>.mp4, which is what the blocks point to.
 
+The Generation Clean (6, still to upload; also used on The Generation Clean case study page):
+tgc-all-purpose.mp4   (2.3 MB)
+tgc-baby-shampoo.mp4   (2.6 MB)
+tgc-brand-film.mp4   (6.7 MB)
+tgc-floor-cleaner.mp4   (2.5 MB)
+tgc-personal-care.mp4   (3.5 MB)
+tgc-stain-remover.mp4   (3.8 MB)
+
+Social media page (17, already uploaded and live):
 smm-dji-mic.mp4   (3.9 MB)
 smm-im-bootcamp.mp4   (6.5 MB)
 smm-im-explainer.mp4   (3.3 MB)
@@ -18,5 +27,3 @@ smm-sunday-bedding.mp4   (7.4 MB)
 smm-taobao.mp4   (3.6 MB)
 smm-urban-company.mp4   (0.6 MB)
 smm-yourpafon.mp4   (7.5 MB)
-
-Already uploaded for The Generation Clean case study (no need to upload again): tgc-brand-film.mp4, tgc-all-purpose.mp4, tgc-floor-cleaner.mp4, tgc-stain-remover.mp4, tgc-baby-shampoo.mp4, tgc-personal-care.mp4

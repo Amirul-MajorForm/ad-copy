@@ -5,8 +5,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(HERE, "block
 rd = lambda n: open(os.path.join(B, n)).read()
 vids = sorted(f for f in os.listdir(os.path.join(HERE, "videos")) if f.endswith(".mp4"))
 steps = [
- ("upload", "Step 0", "Upload the 17 new videos",
-  "Download each file (link below), then upload it through a link on any page: select some text, add a link, choose <strong>File</strong> and upload. Keep each name exactly as it is (lowercase). The blocks play them from <code>/s/&lt;name&gt;.mp4</code>. The six videos from The Generation Clean are already uploaded, so skip those.", rd("uploads.txt"), "Upload list"),
+ ("upload", "Step 0", "Upload the six videos from The Generation Clean",
+  "Download each file (link below), then upload it through a link on any page: select some text, add a link, choose <strong>File</strong> and upload. Keep each name exactly as it is (lowercase). The blocks play them from <code>/s/&lt;name&gt;.mp4</code>. Your 17 social media videos are already live. Only the six from The Generation Clean are left, and the case study page uses the same files.", rd("uploads.txt"), "Upload list"),
  ("settings", "Step 1", "Page settings",
   "Open <strong>Page Settings</strong> on the Social Media Management page and update the SEO title and description. The URL and your hero stay as they are.", rd("page-settings.txt"), "Copy each line into Page Settings"),
  ("header", "Step 2", "Page header: schema, heading size and video player",
@@ -26,7 +26,7 @@ def sec(k, eb, t, where, code, bar):
     if k == "upload":
         gh = "https://github.com/Amirul-MajorForm/ad-copy/tree/claude/compassionate-albattani-o9megx/motion/social-media-management/videos"
         extra = (f'<p class="where">The files are in your repo: <a href="{gh}" target="_blank" rel="noopener">motion/social-media-management/videos</a> (open each one and use the download button).</p>'
-                 '<ul class="dl">' + "".join(f'<li><b>{v}</b><span>{os.path.getsize(os.path.join(HERE, "videos", v)) / 1e6:.1f} MB</span></li>' for v in vids) + "</ul>")
+                 '<ul class="dl">' + "".join(f'<li><b>{v}</b><span>{os.path.getsize(os.path.join(HERE, "videos", v)) / 1e6:.1f} MB</span></li>' for v in vids if v.startswith("tgc-")) + "</ul>")
     return f'''<section class="blk" id="{k}"><div class="blk-head"><div><div class="eyebrow">Social media management · {eb}</div><h2>{t}</h2></div>
 <button type="button" class="copy" data-target="code-{k}">Copy code</button></div><p class="where">{where}</p>{extra}
 <div class="codebox"><div class="codebar"><span>{bar} · {max(1, len(code) // 1024)} KB</span><button type="button" class="expand" data-target="code-{k}" aria-expanded="false">Show all</button></div>

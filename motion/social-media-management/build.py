@@ -396,12 +396,14 @@ def main():
     open(os.path.join(OUT, "page-settings.txt"), "w").write(
         f"URL slug:        /social-media-management-singapore-2026 (unchanged)\nSEO title:       {SEO_TITLE}\nSEO description: {SEO_DESC}\n"
         "Hero:            keep as it is (H1 \"Your Brand, Made for Social.\")\n")
-    new = sorted(n for n in M if n.startswith("smm-"))
+    new = sorted(n for n in M if n.startswith("smm-")); tgc = sorted(TGC)
+    size = lambda n: f"{os.path.getsize(os.path.join(VIDS, n + '.mp4')) / 1e6:.1f} MB"
     open(os.path.join(OUT, "uploads.txt"), "w").write(
         "Upload each file through a link: select text > link > File > upload. Keep the names exactly as below (lowercase).\n"
         "They are then served at /s/<name>.mp4, which is what the blocks point to.\n\n"
-        + "\n".join(f"{n}.mp4   ({os.path.getsize(os.path.join(VIDS, n + '.mp4')) / 1e6:.1f} MB)" for n in new)
-        + "\n\nAlready uploaded for The Generation Clean case study (no need to upload again): " + ", ".join(n + ".mp4" for n in TGC) + "\n")
+        "The Generation Clean (6, still to upload; also used on The Generation Clean case study page):\n"
+        + "\n".join(f"{n}.mp4   ({size(n)})" for n in tgc)
+        + "\n\nSocial media page (17, already uploaded and live):\n" + "\n".join(f"{n}.mp4   ({size(n)})" for n in new) + "\n")
     # preview: the current hero for context, then the blocks with section colours
     snippet = open(os.path.join(HERE, "..", "pillar-dots", "social-snippet.html")).read().split("-->", 1)[1]
     bands = {"strip": DARK_HERO, "shop": BAND}
