@@ -17,7 +17,7 @@ blocks = [("01-strip.html", "Video strip", "Add a new section <strong>directly u
  ("03-work.html", "Our work: story reel and videos", "New section, white background. This replaces the empty \"Our Work\" section."),
  ("04-tgc.html", "The Generation Clean case study", "New section, white background."),
  ("05-shop.html", "Shoppable videos", "New section. Set its background colour to <strong>#0b1220</strong>."),
- ("06-paw.html", "PawPal case study", "New section, white background. The case study link is left out until you send me the PawPal page address."),
+ ("06-paw.html", "PawPal case study", "New section, white background."),
  ("07-proc.html", "How it works", "New section, white background. This replaces the old \"Our Process\" section."),
  ("08-faq.html", "FAQs", "New section, white background. This replaces the old FAQ section. The same questions and answers are in the schema from step 2, so if you edit one, tell me and I'll update both.")]
 for i, (f, t, w) in enumerate(blocks): steps.append((f[3:-5], f"Step {i + 3}", t, w + " Paste into a Code block with <strong>Display Source</strong> turned off.", rd(f), "Paste into a Code block"))
@@ -56,7 +56,7 @@ pre{{margin:0;padding:14px;max-height:180px;overflow:auto;font:12.5px/1.5 ui-mon
 <header class="top"><div class="in"><h1>Social Media Management: code blocks</h1>
 <p>Your hero stays exactly as it is. Everything here goes below it: upload the videos, update the page settings, paste the header code, then add the eight blocks top to bottom, each in its own section. Remove the old sections below the hero as you replace them. Your closing "Talk to our strategists" section can stay.</p>
 <p><a href="preview.html">Open the full-page preview</a></p></div></header>
-<main><div class="note"><b>Before going live:</b> brand names IM, Taobao, Ripple+ Home and SoundPeats are read from file names, so please confirm them. The PawPal case study link is left out until you send the page address.</div>
+<main><div class="note"><b>Before going live:</b> brand names Taobao, Ripple+ Home and SoundPeats are read from file names, so please confirm them.</div>
 {"".join(sec(*s) for s in steps)}</main>
 <script>
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{{const t=document.getElementById(b.dataset.target).textContent;

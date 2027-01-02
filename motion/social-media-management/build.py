@@ -19,15 +19,15 @@ OUT = os.path.join(HERE, "blocks")
 SITE = "https://www.majorform.co"
 URL = SITE + "/social-media-management-singapore-2026"
 TGC_URL = SITE + "/our-work/the-generation-clean-attitude-social-media-video-majorform-2026"
-PAWPAL_URL = None  # still needed: the PawPal case study address
+PAWPAL_URL = SITE + "/our-work/pawpal-social-media-pet-brand-singapore-2026"
 
 # name -> (brand, what it is). Brands marked "confirm" are read from file names and still need checking.
 M = {
     "smm-sunday-bedding": ("Sunday Bedding", "Bedroom reset reel"), "smm-mbold-recap": ("MBold", "Event recap"),
     "smm-mbold-rick": ("MBold", "Member story"), "smm-mbold-shirley": ("MBold", "Member story"),
     "smm-soundpeats": ("SoundPeats", "Creator collab"), "smm-yourpafon": ("Yourpafon", "Fashion film"),
-    "smm-urban-company": ("Urban Company", "Short ad"), "smm-im-explainer": ("IM", "Explainer"),
-    "smm-im-bootcamp": ("IM", "Programme promo"), "smm-taobao": ("Taobao", "Creator video"),
+    "smm-urban-company": ("Urban Company", "Short ad"), "smm-im-explainer": ("Ikigai Math", "Explainer"),
+    "smm-im-bootcamp": ("Ikigai Math", "Programme promo"), "smm-taobao": ("Taobao", "Creator video"),
     "smm-ripple": ("Ripple+ Home", "Product reel"),
     "smm-pawpal-brand": ("PawPal", "Brand profile"), "smm-pawpal-series": ("PawPal", "Series"), "smm-pawpal-event": ("PawPal", "Event"),
     "smm-dji-mic": ("DJI Mic Mini", "Unboxing and features"), "smm-nobo": ("nobo Soy Milk", "Recipe demo"), "smm-kupaa": ("Kūpaa", "Product demo"),
@@ -35,7 +35,7 @@ M = {
     "tgc-floor-cleaner": ("The Generation Clean", "Living room"), "tgc-stain-remover": ("The Generation Clean", "Laundry"),
     "tgc-baby-shampoo": ("The Generation Clean", "Bathtime"), "tgc-personal-care": ("The Generation Clean", "Personal care"),
 }
-CONFIRM = ["IM", "Taobao", "Ripple+ Home", "SoundPeats"]
+CONFIRM = ["Taobao", "Ripple+ Home", "SoundPeats"]
 STRIP = ["smm-sunday-bedding", "smm-mbold-recap", "smm-pawpal-brand", "smm-nobo", "smm-ripple", "tgc-brand-film",
          "smm-yourpafon", "smm-soundpeats", "smm-kupaa", "smm-pawpal-series", "smm-urban-company", "smm-mbold-shirley"]
 STORY = ["smm-mbold-recap", "smm-yourpafon", "smm-taobao", "smm-im-bootcamp", "smm-ripple"]
